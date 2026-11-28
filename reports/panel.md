@@ -1,4 +1,4 @@
-# Panel del sistema · 28/11/2026 07:51 UTC
+# Panel del sistema · 28/11/2026 22:48 UTC
 
 ## Cartera
 
@@ -30,7 +30,7 @@ Próximas aportaciones: 100 € el día 1 de cada mes. Siguiente fase al superar
 
 ## Cuenta paper (Alpaca)
 
-Capital gestionado 1,102 $ · posiciones 771 $ · actualizado 2026-11-28 07:51 UTC
+Capital gestionado 1,102 $ · posiciones 771 $ · actualizado 2026-11-28 22:48 UTC
 
 | Activo | Real | Objetivo | Diferencia |
 |---|---|---|---|
@@ -61,8 +61,8 @@ Capital gestionado 1,102 $ · posiciones 771 $ · actualizado 2026-11-28 07:51 U
 
 ## Investigación
 
-- Pruebas acumuladas (listón del Sharpe deflactado): **226**
-- Ideas cribadas: 14 · pasaron el cribado: 0
-- Últimas fichas: [patrones_graficos](../research/fichas/patrones_graficos.md), [2026-11-26-propuesta-sma200-apalancados](../research/fichas/2026-11-26-propuesta-sma200-apalancados.md), [2026-11-26-cortos-cripto-corto_ruptura_bajista](../research/fichas/2026-11-26-cortos-cripto-corto_ruptura_bajista.md), [2026-11-26-cortos-cripto-corto_rebote](../research/fichas/2026-11-26-cortos-cripto-corto_rebote.md), [2026-11-26-cortos-cripto-corto_debilidad_relativa](../research/fichas/2026-11-26-cortos-cripto-corto_debilidad_relativa.md)
+- Pruebas acumuladas (listón del Sharpe deflactado): **231**
+- Ideas cribadas: 16 · pasaron el cribado: 1
+- Últimas fichas: [patrones_graficos](../research/fichas/patrones_graficos.md), [2026-11-28-vaa-g4](../research/fichas/2026-11-28-vaa-g4.md), [2026-11-28-momentum-transversal-cripto](../research/fichas/2026-11-28-momentum-transversal-cripto.md), [2026-11-26-propuesta-sma200-apalancados](../research/fichas/2026-11-26-propuesta-sma200-apalancados.md), [2026-11-26-cortos-cripto-corto_ruptura_bajista](../research/fichas/2026-11-26-cortos-cripto-corto_ruptura_bajista.md)
 - Informes: [laboratorio](laboratorio/ultimo.md) · [laboratorio táctico](laboratorio/tactico.md) · [auditor](auditor/ultimo.md) · [señales](senales.md)
 

@@ -18,9 +18,9 @@
 | ✅ | SOL-USD | Solana | crypto | 2020-04-10 | 2026-11-27 | 2423 | 71.5803 | +0.91% | yahoo |
 | ✅ | EURUSD=X | EUR/USD | forex | 2003-12-01 | 2026-11-27 | 5966 | 1.0972 | +0.02% | yahoo |
 | ✅ | GBPUSD=X | GBP/USD | forex | 2003-12-01 | 2026-11-27 | 5978 | 1.3107 | -0.04% | yahoo |
-| ✅ | JPY=X | USD/JPY | forex | 1996-10-30 | 2026-11-27 | 7800 | 159.2810 | +0.04% | yahoo |
-| ✅ | AUDUSD=X | AUD/USD | forex | 2006-05-16 | 2026-11-27 | 5342 | 0.6636 | +0.12% | yahoo |
-| ✅ | CHF=X | USD/CHF | forex | 2003-09-17 | 2026-11-27 | 6032 | 0.8345 | +0.40% | yahoo |
+| ✅ | JPY=X | USD/JPY | forex | 1996-10-30 | 2026-11-28 | 7801 | 159.5150 | +0.15% | yahoo |
+| ✅ | AUDUSD=X | AUD/USD | forex | 2006-05-16 | 2026-11-28 | 5343 | 0.6651 | +0.22% | yahoo |
+| ✅ | CHF=X | USD/CHF | forex | 2003-09-17 | 2026-11-28 | 6033 | 0.8357 | +0.14% | yahoo |
 | ✅ | BIL | Letras del Tesoro 1-3 meses (liquidez) | cash | 2007-05-30 | 2026-11-27 | 4907 | 91.6700 | +0.03% | yahoo |
 
 ## Avisos de los últimos 30 días
