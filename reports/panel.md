@@ -1,4 +1,4 @@
-# Panel del sistema · 28/11/2026 22:48 UTC
+# Panel del sistema · 29/11/2026 07:51 UTC
 
 ## Cartera
 
@@ -30,7 +30,7 @@ Próximas aportaciones: 100 € el día 1 de cada mes. Siguiente fase al superar
 
 ## Cuenta paper (Alpaca)
 
-Capital gestionado 1,102 $ · posiciones 771 $ · actualizado 2026-11-28 22:48 UTC
+Capital gestionado 1,102 $ · posiciones 771 $ · actualizado 2026-11-29 07:50 UTC
 
 | Activo | Real | Objetivo | Diferencia |
 |---|---|---|---|
