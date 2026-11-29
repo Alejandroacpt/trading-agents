@@ -16,11 +16,11 @@
 | ✅ | BTC-USD | Bitcoin | crypto | 2014-09-17 | 2026-11-28 | 4456 | 59,321.4219 | -0.91% | yahoo |
 | ✅ | ETH-USD | Ethereum | crypto | 2017-11-09 | 2026-11-28 | 3307 | 1,645.9910 | -0.91% | yahoo |
 | ✅ | SOL-USD | Solana | crypto | 2020-04-10 | 2026-11-28 | 2424 | 70.4583 | -1.57% | yahoo |
-| ✅ | EURUSD=X | EUR/USD | forex | 2003-12-01 | 2026-11-27 | 5966 | 1.0972 | +0.02% | yahoo |
-| ✅ | GBPUSD=X | GBP/USD | forex | 2003-12-01 | 2026-11-27 | 5978 | 1.3107 | -0.04% | yahoo |
-| ✅ | JPY=X | USD/JPY | forex | 1996-10-30 | 2026-11-28 | 7801 | 159.5150 | +0.15% | yahoo |
-| ✅ | AUDUSD=X | AUD/USD | forex | 2006-05-16 | 2026-11-28 | 5343 | 0.6651 | +0.22% | yahoo |
-| ✅ | CHF=X | USD/CHF | forex | 2003-09-17 | 2026-11-28 | 6033 | 0.8357 | +0.14% | yahoo |
+| ✅ | EURUSD=X | EUR/USD | forex | 2003-12-01 | 2026-11-29 | 5967 | 1.0939 | -0.31% | yahoo |
+| ✅ | GBPUSD=X | GBP/USD | forex | 2003-12-01 | 2026-11-29 | 5979 | 1.3106 | -0.01% | yahoo |
+| ✅ | JPY=X | USD/JPY | forex | 1996-10-30 | 2026-11-29 | 7801 | 159.4970 | +0.14% | yahoo |
+| ✅ | AUDUSD=X | AUD/USD | forex | 2006-05-16 | 2026-11-29 | 5343 | 0.6650 | +0.22% | yahoo |
+| ✅ | CHF=X | USD/CHF | forex | 2003-09-17 | 2026-11-29 | 6033 | 0.8355 | +0.12% | yahoo |
 | ✅ | BIL | Letras del Tesoro 1-3 meses (liquidez) | cash | 2007-05-30 | 2026-11-27 | 4907 | 91.6700 | +0.03% | yahoo |
 
 ## Avisos de los últimos 30 días
