@@ -1,5 +1,5 @@
 {
- "fecha": "2026-11-25T18:41+00:00",
+ "fecha": "2026-11-29T10:02+00:00",
  "tipo": "tactico",
  "estrategias": [
   {
@@ -18,14 +18,14 @@
     "Drawdown máximo",
     "Bate al SPY (test)"
    ],
-   "sharpe": -1.1401,
-   "sharpe_test": -1.9688,
-   "cagr": -0.4335,
-   "max_dd": -0.9786,
-   "operaciones": 2243,
-   "aciertos": 0.2051,
-   "cagr_test": -0.5189,
-   "cagr_spy_test": 0.1352
+   "sharpe": -1.1438,
+   "sharpe_test": -1.9766,
+   "cagr": -0.4342,
+   "max_dd": -0.979,
+   "operaciones": 2246,
+   "aciertos": 0.2048,
+   "cagr_test": -0.52,
+   "cagr_spy_test": 0.1409
   },
   {
    "id": "tac_reversion_horaria__cripto",
@@ -43,14 +43,14 @@
     "Drawdown máximo",
     "Bate al SPY (test)"
    ],
-   "sharpe": -6.0471,
-   "sharpe_test": -7.8098,
-   "cagr": -0.7146,
+   "sharpe": -6.0523,
+   "sharpe_test": -7.8181,
+   "cagr": -0.7147,
    "max_dd": -0.9994,
-   "operaciones": 6929,
-   "aciertos": 0.4009,
-   "cagr_test": -0.757,
-   "cagr_spy_test": 0.1352
+   "operaciones": 6938,
+   "aciertos": 0.4007,
+   "cagr_test": -0.7572,
+   "cagr_spy_test": 0.1409
   },
   {
    "id": "tac_momentum_horario__cripto",
@@ -68,14 +68,14 @@
     "Drawdown máximo",
     "Bate al SPY (test)"
    ],
-   "sharpe": -3.4375,
-   "sharpe_test": -4.5989,
-   "cagr": -0.7691,
+   "sharpe": -3.4266,
+   "sharpe_test": -4.5644,
+   "cagr": -0.768,
    "max_dd": -0.9998,
-   "operaciones": 6715,
-   "aciertos": 0.2192,
-   "cagr_test": -0.8229,
-   "cagr_spy_test": 0.1352
+   "operaciones": 6729,
+   "aciertos": 0.2196,
+   "cagr_test": -0.8206,
+   "cagr_spy_test": 0.1409
   },
   {
    "id": "tac_ruptura_tendencia__cripto",
@@ -93,14 +93,14 @@
     "Drawdown máximo",
     "Bate al SPY (test)"
    ],
-   "sharpe": 0.2645,
-   "sharpe_test": 0.3333,
-   "cagr": 0.0347,
+   "sharpe": 0.2642,
+   "sharpe_test": 0.3326,
+   "cagr": 0.0346,
    "max_dd": -0.4478,
    "operaciones": 387,
    "aciertos": 0.2997,
-   "cagr_test": 0.0554,
-   "cagr_spy_test": 0.1352
+   "cagr_test": 0.0552,
+   "cagr_spy_test": 0.1409
   },
   {
    "id": "tac_retroceso_tendencia__cripto",
@@ -118,14 +118,14 @@
     "Drawdown máximo",
     "Bate al SPY (test)"
    ],
-   "sharpe": -0.8122,
-   "sharpe_test": -1.4202,
-   "cagr": -0.1075,
+   "sharpe": -0.8115,
+   "sharpe_test": -1.4169,
+   "cagr": -0.1073,
    "max_dd": -0.5905,
    "operaciones": 1247,
    "aciertos": 0.571,
-   "cagr_test": -0.1712,
-   "cagr_spy_test": 0.1352
+   "cagr_test": -0.1705,
+   "cagr_spy_test": 0.1409
   },
   {
    "id": "tac_momentum_tendencia__cripto",
@@ -143,14 +143,14 @@
     "Drawdown máximo",
     "Bate al SPY (test)"
    ],
-   "sharpe": 0.1289,
-   "sharpe_test": 0.3779,
-   "cagr": -0.0127,
+   "sharpe": 0.1287,
+   "sharpe_test": 0.377,
+   "cagr": -0.0126,
    "max_dd": -0.5792,
    "operaciones": 945,
    "aciertos": 0.2931,
-   "cagr_test": 0.0723,
-   "cagr_spy_test": 0.1352
+   "cagr_test": 0.0719,
+   "cagr_spy_test": 0.1409
   },
   {
    "id": "tac_ruptura_horaria__acciones",
@@ -166,14 +166,14 @@
     "Drawdown máximo",
     "Bate al SPY (test)"
    ],
-   "sharpe": 0.4177,
-   "sharpe_test": -0.5805,
-   "cagr": 0.0533,
+   "sharpe": 0.4211,
+   "sharpe_test": -0.5695,
+   "cagr": 0.0539,
    "max_dd": -0.3174,
-   "operaciones": 1083,
-   "aciertos": 0.2964,
-   "cagr_test": -0.0906,
-   "cagr_spy_test": 0.1352
+   "operaciones": 1084,
+   "aciertos": 0.2961,
+   "cagr_test": -0.0891,
+   "cagr_spy_test": 0.1409
   },
   {
    "id": "tac_reversion_horaria__acciones",
@@ -191,14 +191,14 @@
     "Drawdown máximo",
     "Bate al SPY (test)"
    ],
-   "sharpe": -0.8276,
-   "sharpe_test": -1.218,
-   "cagr": -0.1171,
+   "sharpe": -0.8198,
+   "sharpe_test": -1.1979,
+   "cagr": -0.1161,
    "max_dd": -0.5665,
-   "operaciones": 5223,
-   "aciertos": 0.4993,
-   "cagr_test": -0.1635,
-   "cagr_spy_test": 0.1352
+   "operaciones": 5225,
+   "aciertos": 0.4995,
+   "cagr_test": -0.161,
+   "cagr_spy_test": 0.1409
   },
   {
    "id": "tac_momentum_horario__acciones",
@@ -214,14 +214,14 @@
     "Drawdown máximo",
     "Bate al SPY (test)"
    ],
-   "sharpe": 0.3214,
-   "sharpe_test": 0.1997,
-   "cagr": 0.0385,
+   "sharpe": 0.3319,
+   "sharpe_test": 0.2277,
+   "cagr": 0.0402,
    "max_dd": -0.3034,
    "operaciones": 2632,
    "aciertos": 0.3902,
-   "cagr_test": 0.019,
-   "cagr_spy_test": 0.1352
+   "cagr_test": 0.0233,
+   "cagr_spy_test": 0.1409
   },
   {
    "id": "tac_ruptura_tendencia__acciones",
@@ -234,14 +234,14 @@
     "Sharpe deflactado (DSR)",
     "Bate al SPY (test)"
    ],
-   "sharpe": 0.9409,
-   "sharpe_test": 0.2657,
-   "cagr": 0.1404,
+   "sharpe": 0.9394,
+   "sharpe_test": 0.2627,
+   "cagr": 0.14,
    "max_dd": -0.135,
    "operaciones": 316,
    "aciertos": 0.4367,
-   "cagr_test": 0.0258,
-   "cagr_spy_test": 0.1352
+   "cagr_test": 0.0254,
+   "cagr_spy_test": 0.1409
   },
   {
    "id": "tac_retroceso_tendencia__acciones",
@@ -259,14 +259,14 @@
     "Drawdown máximo",
     "Bate al SPY (test)"
    ],
-   "sharpe": -0.259,
-   "sharpe_test": -0.7594,
-   "cagr": -0.0323,
+   "sharpe": -0.2588,
+   "sharpe_test": -0.7581,
+   "cagr": -0.0322,
    "max_dd": -0.2605,
    "operaciones": 1637,
    "aciertos": 0.6035,
-   "cagr_test": -0.0792,
-   "cagr_spy_test": 0.1352
+   "cagr_test": -0.0789,
+   "cagr_spy_test": 0.1409
   },
   {
    "id": "tac_momentum_tendencia__acciones",
@@ -277,14 +277,14 @@
    "fallos": [
     "Sharpe deflactado (DSR)"
    ],
-   "sharpe": 0.9616,
-   "sharpe_test": 0.9926,
-   "cagr": 0.1319,
+   "sharpe": 0.9675,
+   "sharpe_test": 1.0093,
+   "cagr": 0.1328,
    "max_dd": -0.2033,
    "operaciones": 520,
    "aciertos": 0.3769,
-   "cagr_test": 0.1222,
-   "cagr_spy_test": 0.1352
+   "cagr_test": 0.1244,
+   "cagr_spy_test": 0.1409
   }
  ]
 }

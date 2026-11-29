@@ -1,5 +1,5 @@
 {
- "fecha": "2026-11-25T18:40+00:00",
+ "fecha": "2026-11-29T10:00+00:00",
  "tipo": "diario",
  "estrategias": [
   {
@@ -13,14 +13,14 @@
     "Drawdown máximo",
     "Bate al SPY (test)"
    ],
-   "sharpe": 0.4769,
-   "sharpe_test": 0.4581,
+   "sharpe": 0.4768,
+   "sharpe_test": 0.4578,
    "cagr": 0.0559,
    "max_dd": -0.4298,
    "operaciones": 790,
    "aciertos": 0.4051,
    "cagr_test": 0.0711,
-   "cagr_spy_test": 0.1347
+   "cagr_spy_test": 0.1362
   },
   {
    "id": "lab_ruptura_canal__renta_variable",
@@ -33,14 +33,14 @@
     "Sharpe deflactado (DSR)",
     "Bate al SPY (test)"
    ],
-   "sharpe": 0.4473,
-   "sharpe_test": 0.3297,
+   "sharpe": 0.4472,
+   "sharpe_test": 0.3296,
    "cagr": 0.0458,
    "max_dd": -0.2811,
    "operaciones": 332,
    "aciertos": 0.512,
    "cagr_test": 0.0514,
-   "cagr_spy_test": 0.1347
+   "cagr_spy_test": 0.1362
   },
   {
    "id": "lab_momentum_mensual__renta_variable",
@@ -52,14 +52,14 @@
     "Sharpe deflactado (DSR)",
     "Bate al SPY (test)"
    ],
-   "sharpe": 0.6132,
-   "sharpe_test": 0.4452,
-   "cagr": 0.0808,
+   "sharpe": 0.6173,
+   "sharpe_test": 0.4594,
+   "cagr": 0.0813,
    "max_dd": -0.2353,
    "operaciones": 58,
    "aciertos": 0.5172,
-   "cagr_test": 0.08,
-   "cagr_spy_test": 0.1347
+   "cagr_test": 0.0822,
+   "cagr_spy_test": 0.1362
   },
   {
    "id": "lab_multi_horizonte__renta_variable",
@@ -71,14 +71,14 @@
     "Sharpe deflactado (DSR)",
     "Bate al SPY (test)"
    ],
-   "sharpe": 0.5888,
-   "sharpe_test": 0.455,
-   "cagr": 0.0675,
+   "sharpe": 0.5918,
+   "sharpe_test": 0.4654,
+   "cagr": 0.0679,
    "max_dd": -0.2627,
    "operaciones": 104,
    "aciertos": 0.4135,
-   "cagr_test": 0.0726,
-   "cagr_spy_test": 0.1347
+   "cagr_test": 0.074,
+   "cagr_spy_test": 0.1362
   },
   {
    "id": "lab_reversion_rsi2__renta_variable",
@@ -95,13 +95,13 @@
     "Bate al SPY (test)"
    ],
    "sharpe": 0.302,
-   "sharpe_test": -0.0507,
+   "sharpe_test": -0.0564,
    "cagr": 0.0222,
    "max_dd": -0.1179,
    "operaciones": 954,
-   "aciertos": 0.6625,
-   "cagr_test": 0.0217,
-   "cagr_spy_test": 0.1347
+   "aciertos": 0.6604,
+   "cagr_test": 0.0215,
+   "cagr_spy_test": 0.1362
   },
   {
    "id": "lab_tendencia_media__bonos",
@@ -118,14 +118,14 @@
     "Sharpe deflactado (DSR)",
     "Bate al SPY (test)"
    ],
-   "sharpe": 0.0962,
-   "sharpe_test": -0.1747,
+   "sharpe": 0.0959,
+   "sharpe_test": -0.177,
    "cagr": 0.0159,
    "max_dd": -0.1608,
    "operaciones": 308,
    "aciertos": 0.3994,
-   "cagr_test": 0.0129,
-   "cagr_spy_test": 0.1347
+   "cagr_test": 0.0128,
+   "cagr_spy_test": 0.1362
   },
   {
    "id": "lab_ruptura_canal__bonos",
@@ -142,14 +142,14 @@
     "Sharpe deflactado (DSR)",
     "Bate al SPY (test)"
    ],
-   "sharpe": 0.2767,
-   "sharpe_test": 0.1292,
-   "cagr": 0.0259,
+   "sharpe": 0.2753,
+   "sharpe_test": 0.1253,
+   "cagr": 0.0258,
    "max_dd": -0.1038,
    "operaciones": 103,
    "aciertos": 0.4854,
-   "cagr_test": 0.0315,
-   "cagr_spy_test": 0.1347
+   "cagr_test": 0.0313,
+   "cagr_spy_test": 0.1362
   },
   {
    "id": "lab_momentum_mensual__bonos",
@@ -172,8 +172,8 @@
    "max_dd": -0.1616,
    "operaciones": 29,
    "aciertos": 0.5517,
-   "cagr_test": 0.0178,
-   "cagr_spy_test": 0.1347
+   "cagr_test": 0.0179,
+   "cagr_spy_test": 0.1362
   },
   {
    "id": "lab_multi_horizonte__bonos",
@@ -190,14 +190,14 @@
     "Sharpe deflactado (DSR)",
     "Bate al SPY (test)"
    ],
-   "sharpe": 0.2142,
-   "sharpe_test": -0.3333,
+   "sharpe": 0.2135,
+   "sharpe_test": -0.3348,
    "cagr": 0.0232,
    "max_dd": -0.1263,
    "operaciones": 43,
    "aciertos": 0.4419,
-   "cagr_test": 0.0062,
-   "cagr_spy_test": 0.1347
+   "cagr_test": 0.0061,
+   "cagr_spy_test": 0.1362
   },
   {
    "id": "lab_reversion_rsi2__bonos",
@@ -213,14 +213,14 @@
     "Sharpe con costes x2",
     "Sharpe deflactado (DSR)"
    ],
-   "sharpe": -0.1688,
-   "sharpe_test": -0.2479,
-   "cagr": 0.0074,
+   "sharpe": -0.1656,
+   "sharpe_test": -0.2365,
+   "cagr": 0.0075,
    "max_dd": -0.0738,
    "operaciones": 296,
-   "aciertos": 0.598,
-   "cagr_test": 0.0211,
-   "cagr_spy_test": 0.1347
+   "aciertos": 0.6014,
+   "cagr_test": 0.0213,
+   "cagr_spy_test": 0.1362
   },
   {
    "id": "lab_tendencia_media__materias_primas",
@@ -235,14 +235,14 @@
     "Drawdown máximo",
     "Bate al SPY (test)"
    ],
-   "sharpe": 0.2799,
-   "sharpe_test": 0.5258,
+   "sharpe": 0.2798,
+   "sharpe_test": 0.5256,
    "cagr": 0.0407,
    "max_dd": -0.3944,
    "operaciones": 503,
    "aciertos": 0.3579,
    "cagr_test": 0.0889,
-   "cagr_spy_test": 0.1347
+   "cagr_spy_test": 0.1362
   },
   {
    "id": "lab_ruptura_canal__materias_primas",
@@ -253,14 +253,14 @@
    "fallos": [
     "Sharpe deflactado (DSR)"
    ],
-   "sharpe": 0.5257,
-   "sharpe_test": 0.817,
+   "sharpe": 0.5256,
+   "sharpe_test": 0.8166,
    "cagr": 0.0674,
    "max_dd": -0.2746,
    "operaciones": 180,
    "aciertos": 0.4444,
    "cagr_test": 0.1183,
-   "cagr_spy_test": 0.1347
+   "cagr_spy_test": 0.1362
   },
   {
    "id": "lab_momentum_mensual__materias_primas",
@@ -275,34 +275,33 @@
     "Drawdown máximo",
     "Bate al SPY (test)"
    ],
-   "sharpe": 0.3931,
-   "sharpe_test": 0.5934,
-   "cagr": 0.0588,
+   "sharpe": 0.3999,
+   "sharpe_test": 0.6094,
+   "cagr": 0.0598,
    "max_dd": -0.4202,
    "operaciones": 66,
    "aciertos": 0.303,
-   "cagr_test": 0.1013,
-   "cagr_spy_test": 0.1347
+   "cagr_test": 0.1038,
+   "cagr_spy_test": 0.1362
   },
   {
    "id": "lab_multi_horizonte__materias_primas",
    "nombre": "Tendencia multi-horizonte · Materias primas",
    "mercado": "materias_primas",
    "tipo": "diario",
-   "veredicto": "RECHAZADA",
+   "veredicto": "OBSERVACIÓN",
    "fallos": [
-    "Sharpe walk-forward",
     "Sharpe deflactado (DSR)",
     "Drawdown máximo"
    ],
-   "sharpe": 0.4266,
-   "sharpe_test": 0.6933,
-   "cagr": 0.059,
+   "sharpe": 0.4316,
+   "sharpe_test": 0.7044,
+   "cagr": 0.0596,
    "max_dd": -0.4074,
    "operaciones": 103,
    "aciertos": 0.3689,
-   "cagr_test": 0.1094,
-   "cagr_spy_test": 0.1347
+   "cagr_test": 0.111,
+   "cagr_spy_test": 0.1362
   },
   {
    "id": "lab_reversion_rsi2__materias_primas",
@@ -319,14 +318,14 @@
     "Sharpe deflactado (DSR)",
     "Bate al SPY (test)"
    ],
-   "sharpe": -0.2102,
-   "sharpe_test": -0.0725,
-   "cagr": 0.0013,
+   "sharpe": -0.2038,
+   "sharpe_test": -0.0565,
+   "cagr": 0.0016,
    "max_dd": -0.2571,
    "operaciones": 456,
-   "aciertos": 0.5702,
-   "cagr_test": 0.0212,
-   "cagr_spy_test": 0.1347
+   "aciertos": 0.568,
+   "cagr_test": 0.022,
+   "cagr_spy_test": 0.1362
   },
   {
    "id": "lab_tendencia_media__cripto",
@@ -337,14 +336,14 @@
    "fallos": [
     "Drawdown máximo"
    ],
-   "sharpe": 1.284,
-   "sharpe_test": 0.9404,
-   "cagr": 0.7347,
+   "sharpe": 1.2834,
+   "sharpe_test": 0.9398,
+   "cagr": 0.7339,
    "max_dd": -0.6375,
    "operaciones": 193,
    "aciertos": 0.3938,
-   "cagr_test": 0.417,
-   "cagr_spy_test": 0.1347
+   "cagr_test": 0.4165,
+   "cagr_spy_test": 0.1362
   },
   {
    "id": "lab_ruptura_canal__cripto",
@@ -353,16 +352,17 @@
    "tipo": "diario",
    "veredicto": "OBSERVACIÓN",
    "fallos": [
+    "Sharpe deflactado (DSR)",
     "Drawdown máximo"
    ],
-   "sharpe": 1.1738,
-   "sharpe_test": 1.0355,
-   "cagr": 0.5681,
+   "sharpe": 1.1732,
+   "sharpe_test": 1.0349,
+   "cagr": 0.5675,
    "max_dd": -0.6201,
    "operaciones": 84,
    "aciertos": 0.5119,
-   "cagr_test": 0.4424,
-   "cagr_spy_test": 0.1347
+   "cagr_test": 0.4418,
+   "cagr_spy_test": 0.1362
   },
   {
    "id": "lab_momentum_mensual__cripto",
@@ -374,14 +374,14 @@
     "Sharpe deflactado (DSR)",
     "Drawdown máximo"
    ],
-   "sharpe": 1.1026,
-   "sharpe_test": 0.6162,
-   "cagr": 0.6099,
+   "sharpe": 1.1021,
+   "sharpe_test": 0.6158,
+   "cagr": 0.6093,
    "max_dd": -0.6924,
    "operaciones": 16,
    "aciertos": 0.5625,
-   "cagr_test": 0.2283,
-   "cagr_spy_test": 0.1347
+   "cagr_test": 0.228,
+   "cagr_spy_test": 0.1362
   },
   {
    "id": "lab_multi_horizonte__cripto",
@@ -392,14 +392,14 @@
    "fallos": [
     "Sharpe deflactado (DSR)"
    ],
-   "sharpe": 1.1738,
-   "sharpe_test": 0.6814,
-   "cagr": 0.6296,
+   "sharpe": 1.1728,
+   "sharpe_test": 0.6805,
+   "cagr": 0.6286,
    "max_dd": -0.5809,
    "operaciones": 22,
    "aciertos": 0.3636,
-   "cagr_test": 0.2549,
-   "cagr_spy_test": 0.1347
+   "cagr_test": 0.2544,
+   "cagr_spy_test": 0.1362
   },
   {
    "id": "lab_reversion_rsi2__cripto",
@@ -417,13 +417,13 @@
     "Bate al SPY (test)"
    ],
    "sharpe": 0.123,
-   "sharpe_test": -0.0542,
+   "sharpe_test": -0.0541,
    "cagr": 0.0197,
    "max_dd": -0.377,
    "operaciones": 232,
    "aciertos": 0.6121,
-   "cagr_test": -0.0075,
-   "cagr_spy_test": 0.1347
+   "cagr_test": -0.0074,
+   "cagr_spy_test": 0.1362
   },
   {
    "id": "lab_tendencia_media__forex",
@@ -441,14 +441,14 @@
     "Drawdown máximo",
     "Bate al SPY (test)"
    ],
-   "sharpe": 0.1919,
-   "sharpe_test": -0.0322,
-   "cagr": 0.0215,
+   "sharpe": 0.1903,
+   "sharpe_test": -0.0396,
+   "cagr": 0.0214,
    "max_dd": -0.2509,
    "operaciones": 1600,
    "aciertos": 0.3631,
-   "cagr_test": 0.0224,
-   "cagr_spy_test": 0.1347
+   "cagr_test": 0.022,
+   "cagr_spy_test": 0.1362
   },
   {
    "id": "lab_ruptura_canal__forex",
@@ -466,14 +466,14 @@
     "Drawdown máximo",
     "Bate al SPY (test)"
    ],
-   "sharpe": 0.09,
-   "sharpe_test": -0.1335,
-   "cagr": 0.0131,
+   "sharpe": 0.0883,
+   "sharpe_test": -0.1418,
+   "cagr": 0.013,
    "max_dd": -0.2314,
    "operaciones": 538,
    "aciertos": 0.3643,
-   "cagr_test": 0.018,
-   "cagr_spy_test": 0.1347
+   "cagr_test": 0.0177,
+   "cagr_spy_test": 0.1362
   },
   {
    "id": "lab_momentum_mensual__forex",
@@ -491,14 +491,14 @@
     "Drawdown máximo",
     "Bate al SPY (test)"
    ],
-   "sharpe": -0.025,
-   "sharpe_test": -0.1311,
+   "sharpe": -0.0253,
+   "sharpe_test": -0.1323,
    "cagr": 0.0043,
    "max_dd": -0.3265,
    "operaciones": 166,
    "aciertos": 0.3072,
    "cagr_test": 0.0169,
-   "cagr_spy_test": 0.1347
+   "cagr_spy_test": 0.1362
   },
   {
    "id": "lab_multi_horizonte__forex",
@@ -515,14 +515,14 @@
     "Sharpe deflactado (DSR)",
     "Bate al SPY (test)"
    ],
-   "sharpe": 0.1248,
-   "sharpe_test": -0.2834,
+   "sharpe": 0.1243,
+   "sharpe_test": -0.2853,
    "cagr": 0.015,
    "max_dd": -0.1682,
    "operaciones": 418,
    "aciertos": 0.3397,
-   "cagr_test": 0.0129,
-   "cagr_spy_test": 0.1347
+   "cagr_test": 0.0128,
+   "cagr_spy_test": 0.1362
   },
   {
    "id": "lab_reversion_rsi2__forex",
@@ -538,14 +538,14 @@
     "Sharpe con costes x2",
     "Sharpe deflactado (DSR)"
    ],
-   "sharpe": -0.2474,
-   "sharpe_test": -0.4419,
-   "cagr": 0.0031,
+   "sharpe": -0.246,
+   "sharpe_test": -0.4321,
+   "cagr": 0.0032,
    "max_dd": -0.1745,
    "operaciones": 680,
    "aciertos": 0.5779,
-   "cagr_test": 0.0205,
-   "cagr_spy_test": 0.1347
+   "cagr_test": 0.0207,
+   "cagr_spy_test": 0.1362
   },
   {
    "id": "lab_carry_divisas__forex",
@@ -559,14 +559,14 @@
     "Sharpe deflactado (DSR)",
     "Drawdown máximo"
    ],
-   "sharpe": 0.2281,
-   "sharpe_test": 0.4638,
-   "cagr": 0.0245,
+   "sharpe": 0.2269,
+   "sharpe_test": 0.4581,
+   "cagr": 0.0244,
    "max_dd": -0.2661,
    "operaciones": 19,
    "aciertos": 0.4737,
-   "cagr_test": 0.0519,
-   "cagr_spy_test": 0.1347
+   "cagr_test": 0.0516,
+   "cagr_spy_test": 0.1362
   }
  ]
 }
