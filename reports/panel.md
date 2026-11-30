@@ -1,10 +1,10 @@
-# Panel del sistema · 30/11/2026 08:15 UTC
+# Panel del sistema · 30/11/2026 23:17 UTC
 
 ## Cartera
 
 | Cartera total | Aportado | Resultado | Caída desde máximo | Fase |
 |---|---|---|---|---|
-| **1.005 €** | 1.000 € | 5 € (+0,5 %) | +0,0 % | agresiva: 70% táctico / 30% estructural |
+| **999 €** | 1.000 € | -1 € (-0,1 %) | -0,5 % | agresiva: 30% táctico / 70% estructural |
 
 ![Cartera](panel/cartera.png)
 
@@ -14,50 +14,50 @@ Próximas aportaciones: 100 € el día 1 de cada mes. Siguiente fase al superar
 
 | Motor | Valor | Kill-switch | Estrategias |
 |---|---|---|---|
-| ⚡ Táctico (paper) | 702 € | NORMAL | Momentum con tendencia diaria (media sesión) (observacion) |
-| 🧱 Estructural | 303 € | NORMAL | Tendencia en cripto + control de volatilidad (aprobada) |
+| ⚡ Táctico (paper) | 697 € | NORMAL | Momentum con tendencia diaria (media sesión) (observacion) |
+| 🧱 Estructural | 0 € | NORMAL | Tendencia en cripto + control de volatilidad (aprobada) |
 
 ## Posiciones
 
 | Activo | Importe | Entrada | Stop | Resultado | Desde |
 |---|---|---|---|---|---|
-| ⚡ XLF | 171 € | 56.98 | 54.76 | +0,3 % | 2026-11-27 |
-| ⚡ XLY | 178 € | 117.90 | 111.96 | +1,7 % | 2026-11-24 |
-| ⚡ XLRE | 178 € | 43.32 | 42.21 | +1,9 % | 2026-11-24 |
-| ⚡ JNJ | 175 € | 276.35 | 263.84 | -0,3 % | 2026-11-24 |
+| ⚡ XLF | 170 € | 56.98 | 54.76 | -0,3 % | 2026-11-27 |
+| ⚡ XLY | 178 € | 117.90 | 111.96 | +2,0 % | 2026-11-24 |
+| ⚡ XLRE | 176 € | 43.32 | 42.30 | +0,9 % | 2026-11-24 |
+| ⚡ JNJ | 172 € | 276.35 | 263.84 | -2,0 % | 2026-11-24 |
 
-**Stops reales en Alpaca:** XLF 54.76, XLY 111.96, XLRE 42.21, JNJ 263.84
+**Stops reales en Alpaca:** XLF 54.76, XLY 111.96, XLRE 42.30, JNJ 263.84
 
 ## Cuenta paper (Alpaca)
 
-Capital gestionado 1,099 $ · posiciones 772 $ · actualizado 2026-11-30 08:15 UTC
+Capital gestionado 1,088 $ · posiciones 766 $ · actualizado 2026-11-30 23:17 UTC
 
 | Activo | Real | Objetivo | Diferencia |
 |---|---|---|---|
-| JNJ | +17,4 % | +17,4 % | +0,0 % |
-| XLF | +17,0 % | +17,1 % | -0,0 % |
-| XLRE | +17,9 % | +17,8 % | +0,1 % |
-| XLY | +18,0 % | +17,7 % | +0,3 % |
+| JNJ | +17,4 % | +24,6 % | -7,2 % ⚠️ |
+| XLF | +17,1 % | +24,4 % | -7,3 % ⚠️ |
+| XLRE | +17,8 % | +25,3 % | -7,5 % ⚠️ |
+| XLY | +18,1 % | +25,6 % | -7,5 % ⚠️ |
 
 ## Estrategias en vivo (último auditor)
 
 | Motor | Estrategia | Estado | Días | Resultado en vivo | Caída en vivo | Backtest: CAGR / Sharpe / peor caída | Semáforo |
 |---|---|---|---|---|---|---|---|
-| estructural | Tendencia en cripto + control de volatilidad | aprobada | 0 | +0,0 % | +0,0 % | +43,6 % / 1,28 / -40 % | ⚪ POCOS DATOS |
-| táctico | Momentum con tendencia diaria (media sesión) | observacion | 0 | +0,0 % | +0,0 % | +13,2 % / 0,96 / -20 % | ⚪ POCOS DATOS |
+| estructural | Tendencia en cripto + control de volatilidad | aprobada | 5 | +0,1 % | +0,0 % | +43,5 % / 1,28 / -40 % | ⚪ POCOS DATOS |
+| táctico | Momentum con tendencia diaria (media sesión) | observacion | 2 | +0,3 % | +0,0 % | +13,3 % / 0,97 / -20 % | ⚪ POCOS DATOS |
 
 ## Últimas órdenes
 
 | Fecha (UTC) | Activo | Acción | Importe | Estado |
 |---|---|---|---|---|
-| 2026-11-24 10:41 | TLT | cerrar | 59 $ | filled |
-| 2026-11-24 10:41 | VGK | cerrar | 100 $ | filled |
-| 2026-11-24 18:58 | JNJ | comprar | 192 $ | filled |
-| 2026-11-24 18:58 | TSLA | comprar | 117 $ | filled |
 | 2026-11-24 18:58 | XLRE | comprar | 192 $ | filled |
 | 2026-11-24 18:58 | XLY | comprar | 192 $ | filled |
 | 2026-11-25 18:44 | TSLA | cerrar | 115 $ | filled |
 | 2026-11-25 21:57 | XLF | comprar | 186 $ | filled |
+| 2026-11-30 23:17 | JNJ | comprar | 79 $ | error |
+| 2026-11-30 23:17 | XLF | comprar | 80 $ | error |
+| 2026-11-30 23:17 | XLRE | comprar | 82 $ | error |
+| 2026-11-30 23:17 | XLY | comprar | 82 $ | error |
 
 ## Investigación
 

@@ -2,26 +2,26 @@
 
 | Estado | Ticker | Activo | Clase | Desde | Hasta | Días | Último cierre | Var. día | Fuente |
 |---|---|---|---|---|---|---|---|---|---|
-| ✅ | SPY | S&P 500 | equity | 1993-01-29 | 2026-11-27 | 8516 | 728.3200 | +1.62% | yahoo |
-| ✅ | QQQ | Nasdaq 100 | equity | 1999-03-10 | 2026-11-27 | 6974 | 650.9900 | +2.69% | yahoo |
-| ✅ | VGK | Europa | equity | 2005-03-10 | 2026-11-27 | 5465 | 85.9100 | +1.13% | yahoo |
-| ✅ | EWJ | Japón | equity | 1996-03-18 | 2026-11-27 | 7725 | 89.0700 | +2.09% | yahoo |
-| ✅ | EEM | Emergentes | equity | 2003-04-14 | 2026-11-27 | 5945 | 58.1000 | +3.01% | yahoo |
-| ✅ | IEF | Tesoro EEUU 7-10 años | bonds | 2002-07-30 | 2026-11-27 | 6123 | 91.6600 | -0.43% | yahoo |
-| ✅ | TLT | Tesoro EEUU 20+ años | bonds | 2002-07-30 | 2026-11-27 | 6123 | 81.2700 | -1.18% | yahoo |
-| ✅ | GLD | Oro | commodities | 2004-11-18 | 2026-11-27 | 5541 | 334.4000 | +2.12% | yahoo |
-| ✅ | SLV | Plata | commodities | 2006-04-28 | 2026-11-27 | 5179 | 39.4000 | +6.20% | yahoo |
-| ✅ | USO | Petróleo (ETF) | commodities | 2006-04-10 | 2026-11-27 | 5192 | 137.7700 | -1.52% | yahoo |
-| ✅ | DBC | Cesta de materias primas | commodities | 2006-02-06 | 2026-11-27 | 5236 | 29.5500 | +0.96% | yahoo |
+| ✅ | SPY | S&P 500 | equity | 1993-01-29 | 2026-11-30 | 8517 | 732.9200 | +0.63% | yahoo |
+| ✅ | QQQ | Nasdaq 100 | equity | 1999-03-10 | 2026-11-30 | 6975 | 658.1500 | +1.10% | yahoo |
+| ✅ | VGK | Europa | equity | 2005-03-10 | 2026-11-30 | 5466 | 85.4600 | -0.52% | yahoo |
+| ✅ | EWJ | Japón | equity | 1996-03-18 | 2026-11-30 | 7726 | 89.9300 | +0.97% | yahoo |
+| ✅ | EEM | Emergentes | equity | 2003-04-14 | 2026-11-30 | 5946 | 59.7600 | +2.86% | yahoo |
+| ✅ | IEF | Tesoro EEUU 7-10 años | bonds | 2002-07-30 | 2026-11-30 | 6124 | 91.6300 | -0.03% | yahoo |
+| ✅ | TLT | Tesoro EEUU 20+ años | bonds | 2002-07-30 | 2026-11-30 | 6124 | 81.5100 | +0.30% | yahoo |
+| ✅ | GLD | Oro | commodities | 2004-11-18 | 2026-11-30 | 5542 | 332.1500 | -0.67% | yahoo |
+| ✅ | SLV | Plata | commodities | 2006-04-28 | 2026-11-30 | 5180 | 38.8000 | -1.52% | yahoo |
+| ✅ | USO | Petróleo (ETF) | commodities | 2006-04-10 | 2026-11-30 | 5193 | 137.4700 | -0.22% | yahoo |
+| ✅ | DBC | Cesta de materias primas | commodities | 2006-02-06 | 2026-11-30 | 5237 | 29.3700 | -0.61% | yahoo |
 | ✅ | BTC-USD | Bitcoin | crypto | 2014-09-17 | 2026-11-29 | 4457 | 59,959.4844 | +1.08% | yahoo |
 | ✅ | ETH-USD | Ethereum | crypto | 2017-11-09 | 2026-11-29 | 3308 | 1,654.6525 | +0.53% | yahoo |
 | ✅ | SOL-USD | Solana | crypto | 2020-04-10 | 2026-11-29 | 2425 | 71.3433 | +1.26% | yahoo |
-| ✅ | EURUSD=X | EUR/USD | forex | 2003-12-01 | 2026-11-29 | 5967 | 1.0939 | -0.31% | yahoo |
-| ✅ | GBPUSD=X | GBP/USD | forex | 2003-12-01 | 2026-11-29 | 5979 | 1.3106 | -0.01% | yahoo |
-| ✅ | JPY=X | USD/JPY | forex | 1996-10-30 | 2026-11-29 | 7801 | 159.4970 | +0.14% | yahoo |
-| ✅ | AUDUSD=X | AUD/USD | forex | 2006-05-16 | 2026-11-29 | 5343 | 0.6650 | +0.22% | yahoo |
-| ✅ | CHF=X | USD/CHF | forex | 2003-09-17 | 2026-11-29 | 6033 | 0.8355 | +0.12% | yahoo |
-| ✅ | BIL | Letras del Tesoro 1-3 meses (liquidez) | cash | 2007-05-30 | 2026-11-27 | 4907 | 91.6700 | +0.03% | yahoo |
+| ✅ | EURUSD=X | EUR/USD | forex | 2003-12-01 | 2026-11-30 | 5967 | 1.0889 | -0.76% | yahoo |
+| ✅ | GBPUSD=X | GBP/USD | forex | 2003-12-01 | 2026-11-30 | 5979 | 1.3042 | -0.50% | yahoo |
+| ✅ | JPY=X | USD/JPY | forex | 1996-10-30 | 2026-11-30 | 7801 | 159.6160 | +0.21% | yahoo |
+| ✅ | AUDUSD=X | AUD/USD | forex | 2006-05-16 | 2026-11-30 | 5343 | 0.6618 | -0.28% | yahoo |
+| ✅ | CHF=X | USD/CHF | forex | 2003-09-17 | 2026-11-30 | 6033 | 0.8412 | +0.80% | yahoo |
+| ✅ | BIL | Letras del Tesoro 1-3 meses (liquidez) | cash | 2007-05-30 | 2026-11-30 | 4908 | 91.6700 | +0.00% | yahoo |
 
 ## Avisos de los últimos 30 días
 
@@ -44,8 +44,4 @@ Informativo: incidencias antiguas (cierres de mercado, saltos reales, huecos de 
 
 ## Descargas no guardadas
 
-- **EURUSD=X**: se mantienen los datos anteriores (la descarga termina antes (2026-11-27) que lo guardado (2026-11-29))
-- **GBPUSD=X**: se mantienen los datos anteriores (la descarga termina antes (2026-11-27) que lo guardado (2026-11-29))
-- **JPY=X**: se mantienen los datos anteriores (la descarga termina antes (2026-11-27) que lo guardado (2026-11-29))
-- **AUDUSD=X**: se mantienen los datos anteriores (la descarga termina antes (2026-11-27) que lo guardado (2026-11-29))
-- **CHF=X**: se mantienen los datos anteriores (la descarga termina antes (2026-11-27) que lo guardado (2026-11-29))
+Ninguna: todas las descargas se guardaron.

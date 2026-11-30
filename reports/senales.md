@@ -1,6 +1,6 @@
-# Señales y cartera · 2026-11-30T08:15+00:00 UTC
+# Señales y cartera · 2026-11-30T23:17+00:00 UTC
 
-**Cartera virtual:** 303 € (inicio 2026-11-23 con 300 €) · máximo 303 € · kill-switch **NORMAL**
+**Cartera virtual:** 0 € (inicio 2026-11-23 con -3 €) · máximo 0 € · kill-switch **NORMAL**
 
 ## Reparto entre estrategias
 
@@ -12,7 +12,7 @@
 
 | Activo | Modelo | Ejecutable | Importe |
 |---|---|---|---|
-| Liquidez | 100,0 % | 100,0 % | 300 € |
+| Liquidez | 100,0 % | 100,0 % | -3 € |
 
 *Modelo: lo que piden las estrategias tras el agente de riesgo. Ejecutable: máximo de posiciones y mínimo en € para poco capital.*
 
@@ -22,27 +22,27 @@
 
 | Activo | Fecha | Cierre | Día | En cartera de |
 |---|---|---|---|---|
-| SPY S&P 500 | 2026-11-27 | 728,32 | +1.6% | — |
-| QQQ Nasdaq 100 | 2026-11-27 | 650,99 | +2.7% | — |
-| VGK Europa | 2026-11-27 | 85,91 | +1.1% | — |
-| EWJ Japón | 2026-11-27 | 89,07 | +2.1% | — |
-| EEM Emergentes | 2026-11-27 | 58,10 | +3.0% | — |
+| SPY S&P 500 | 2026-11-30 | 732,92 | +0.6% | — |
+| QQQ Nasdaq 100 | 2026-11-30 | 658,15 | +1.1% | — |
+| VGK Europa | 2026-11-30 | 85,46 | -0.5% | — |
+| EWJ Japón | 2026-11-30 | 89,93 | +1.0% | — |
+| EEM Emergentes | 2026-11-30 | 59,76 | +2.9% | — |
 
 ### Bonos
 
 | Activo | Fecha | Cierre | Día | En cartera de |
 |---|---|---|---|---|
-| IEF Tesoro EEUU 7-10 años | 2026-11-27 | 91,66 | -0.4% | — |
-| TLT Tesoro EEUU 20+ años | 2026-11-27 | 81,27 | -1.2% | — |
+| IEF Tesoro EEUU 7-10 años | 2026-11-30 | 91,63 | -0.0% | — |
+| TLT Tesoro EEUU 20+ años | 2026-11-30 | 81,51 | +0.3% | — |
 
 ### Materias primas
 
 | Activo | Fecha | Cierre | Día | En cartera de |
 |---|---|---|---|---|
-| GLD Oro | 2026-11-27 | 334,40 | +2.1% | — |
-| SLV Plata | 2026-11-27 | 39,40 | +6.2% | — |
-| USO Petróleo (ETF) | 2026-11-27 | 137,77 | -1.5% | — |
-| DBC Cesta de materias primas | 2026-11-27 | 29,55 | +1.0% | — |
+| GLD Oro | 2026-11-30 | 332,15 | -0.7% | — |
+| SLV Plata | 2026-11-30 | 38,80 | -1.5% | — |
+| USO Petróleo (ETF) | 2026-11-30 | 137,47 | -0.2% | — |
+| DBC Cesta de materias primas | 2026-11-30 | 29,37 | -0.6% | — |
 
 ### Cripto
 
@@ -56,11 +56,11 @@
 
 | Activo | Fecha | Cierre | Día | En cartera de |
 |---|---|---|---|---|
-| EURUSD=X EUR/USD | 2026-11-29 | 1,0939 | -0.3% | — |
-| GBPUSD=X GBP/USD | 2026-11-29 | 1,3106 | -0.0% | — |
-| JPY=X USD/JPY | 2026-11-29 | 159,50 | +0.1% | — |
-| AUDUSD=X AUD/USD | 2026-11-29 | 0,6650 | +0.2% | — |
-| CHF=X USD/CHF | 2026-11-29 | 0,8355 | +0.1% | — |
+| EURUSD=X EUR/USD | 2026-11-30 | 1,0889 | -0.8% | — |
+| GBPUSD=X GBP/USD | 2026-11-30 | 1,3042 | -0.5% | — |
+| JPY=X USD/JPY | 2026-11-30 | 159,62 | +0.2% | — |
+| AUDUSD=X AUD/USD | 2026-11-30 | 0,6618 | -0.3% | — |
+| CHF=X USD/CHF | 2026-11-30 | 0,8412 | +0.8% | — |
 
 *Forex: ninguna estrategia activa opera divisas (la TSMOM fue rechazada).*
 

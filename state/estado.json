@@ -1,15 +1,15 @@
 {
-  "actualizado": "2026-11-30T08:15+00:00",
-  "fecha_datos": "2026-11-29",
-  "capital_eur": 300.0,
+  "actualizado": "2026-11-30T23:17+00:00",
+  "fecha_datos": "2026-11-30",
+  "capital_eur": -2.6200000000000045,
   "cartera": {},
   "precios_ref": {},
   "detalle": {},
   "kill_switch": "NORMAL",
   "virtual": {
     "inicio": "2026-11-23",
-    "valor": 302.62,
-    "maximo": 302.75,
+    "valor": 0.0,
+    "maximo": 0.0,
     "historial": [
       [
         "2026-11-23",
@@ -41,7 +41,7 @@
       ],
       [
         "2026-11-30",
-        302.62
+        0.0
       ]
     ]
   },

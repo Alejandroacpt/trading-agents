@@ -1,9 +1,9 @@
 {
   "aportaciones": [],
   "total": {
-    "valor": 1004.8,
+    "valor": 999.46,
     "maximo": 1004.8,
-    "drawdown": 0.0,
+    "drawdown": -0.0053,
     "historial": [
       [
         "2026-11-24",
@@ -31,14 +31,21 @@
       ],
       [
         "2026-11-30",
-        1004.8
+        999.46
       ]
     ]
   },
   "candidata": null,
   "fase": 0,
   "reparto": {
-    "tactico": 0.7,
-    "estructural": 0.3
-  }
+    "tactico": 0.3,
+    "estructural": 0.7
+  },
+  "reclamo_cripto_eur": 0.0,
+  "transferencias": [
+    {
+      "id": "bc-2026-11-30T23:17+00:00-0",
+      "valor_eur": 302.62
+    }
+  ]
 }
