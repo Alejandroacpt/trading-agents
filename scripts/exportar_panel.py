@@ -177,7 +177,7 @@ def main() -> int:
          "descripcion": "Operaciones de días a semanas en acciones y ETFs de EEUU (velas de media sesión)."},
         {"id": "estructural", "nombre": "Motor estructural", "valor": num(v_est.get("valor"), 2),
          "resultado_eur": num((v_est.get("valor") or 0) - cap_e, 2),
-         "resultado_pct": num((v_est.get("valor") or 0) / cap_e - 1 if cap_e else 0),
+         "resultado_pct": num((v_est.get("valor") or 0) / cap_e - 1 if cap_e and cap_e > 0 else 0),
          "parte": cartera["reparto"].get("estructural"), "modo": "paper",
          "operaciones": None, "abiertas": len(est.get("cartera") or {}),
          "caida": num((v_est.get("valor") or 0) / v_est["maximo"] - 1 if v_est.get("maximo") else 0),

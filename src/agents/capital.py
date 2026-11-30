@@ -17,6 +17,15 @@ Cada aportación se reparte entre los motores con la fase vigente: el
 estructural la recibe como liquidez y el táctico como "unidades" (como
 un fondo: unidades = importe / valor liquidativo).
 
+BOLSA COMÚN (decisión de Alejandro, 30 nov 2026; config capital.bolsa_comun):
+el reparto de la fase es el peso OBJETIVO del motor estructural (cripto),
+que tiene prioridad. Lo que la cripto no usa (tendencia bajista = liquidez)
+pasa cada día al motor táctico, que lo invierte en sus operaciones; cuando
+la cripto vuelve a pedir dinero, el táctico lo devuelve (sus posiciones se
+reducen en proporción). Así la cartera nunca tiene un motor parado mientras
+el otro tiene operaciones. Las transferencias quedan en capital.json
+("transferencias") y el táctico las aplica a sus unidades.
+
 Estado compartido: state/capital.json (lo escribe el pipeline diario).
 """
 
@@ -130,3 +139,35 @@ def actualizar_total(estado: dict, valor_total: float, aportado_hoy: float, hoy:
                        "drawdown": round(valor_total / maximo - 1, 4) if maximo else 0.0,
                        "historial": historial[-800:]}
     return estado
+
+
+# ----------------------------------------------------------------------
+# Bolsa común entre motores
+# ----------------------------------------------------------------------
+
+def transferencia_bolsa_comun(valor_estructural: float, valor_total: float, parte_estructural: float,
+                              exposicion: float, minimo_eur: float = 5.0) -> float:
+    """Euros que el estructural pasa al táctico hoy (negativo = el táctico se los devuelve).
+
+    El estructural necesita parte_estructural x total x exposición (lo que la
+    cripto quiere invertido); el resto de lo que tiene sobra y pasa al táctico.
+    Diferencias menores que minimo_eur no se mueven (evita apuntes diminutos)."""
+    necesita = max(valor_total, 0.0) * parte_estructural * min(max(exposicion, 0.0), 1.0)
+    t = valor_estructural - necesita
+    return round(t, 2) if abs(t) >= minimo_eur else 0.0
+
+
+def transferencias_pendientes(estado: dict, aplicadas: list[str] | None) -> float:
+    """Suma de las transferencias que el táctico aún no ha aplicado."""
+    hechas = set(aplicadas or [])
+    return float(sum(t["valor_eur"] for t in estado.get("transferencias", []) if t["id"] not in hechas))
+
+
+def registrar_transferencia(estado: dict, importe: float, hoy: str | None = None) -> str:
+    """Apunta una transferencia al táctico (se guardan las 200 últimas)."""
+    hoy = hoy or datetime.now(timezone.utc).isoformat(timespec="minutes")
+    lista = estado.setdefault("transferencias", [])
+    tid = f"bc-{hoy}-{len(lista)}"
+    lista.append({"id": tid, "valor_eur": round(float(importe), 2)})
+    estado["transferencias"] = lista[-200:]
+    return tid

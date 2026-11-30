@@ -97,8 +97,8 @@ def mensaje_resumen(estado: dict, modelo: dict, reparto: dict, capital: float, v
                     aportado: float | None = None) -> str:
     v = estado["virtual"]
     inicial = capital
-    rent = v["valor"] / inicial - 1
-    dd = v["valor"] / v["maximo"] - 1
+    rent = v["valor"] / inicial - 1 if inicial and inicial > 0 else 0.0
+    dd = v["valor"] / v["maximo"] - 1 if v.get("maximo") else 0.0
     lineas = []
     if total:
         ganancia = total["valor"] - aportado if aportado else None

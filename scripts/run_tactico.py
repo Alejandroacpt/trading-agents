@@ -138,12 +138,21 @@ def main() -> int:
         unidades = {e: ajuste["valor_eur"] / len(ids) / liquidativo[e] for e in ids}
         ajustes.append(ajuste["id"])
         avisos_capital.append(f"Cambio de fase: motor táctico ajustado a {_eur(ajuste['valor_eur'])}")
+    # Bolsa común: dinero que la cripto no usa (positivo) o que pide de vuelta (negativo)
+    for tr in estado_capital.get("transferencias", []):
+        if tr["id"] in ajustes:
+            continue
+        for e in ids:
+            unidades[e] = max(unidades[e] + tr["valor_eur"] / len(ids) / liquidativo[e], 0.0)
+        ajustes.append(tr["id"])
+        avisos_capital.append(f"Bolsa común: {_eur(abs(tr['valor_eur']))} "
+                              + ("llegan del motor estructural" if tr["valor_eur"] > 0 else "vuelven al motor estructural"))
     for a in avisos_capital:
         print(a)
 
     estado = {"actualizado": datetime.now(timezone.utc).isoformat(timespec="minutes"),
               "modo": conf.get("modo", "simulacion"), "reparto_fase": parte["tactico"],
-              "unidades": unidades, "aportaciones": aplicadas, "ajustes": ajustes,
+              "unidades": unidades, "aportaciones": aplicadas, "ajustes": ajustes[-1000:],
               "estrategias": {}, "posiciones": {}, "pendientes": {},
               "cerradas": list(previo.get("cerradas", []))}
     riesgo_conf = conf["riesgo"]

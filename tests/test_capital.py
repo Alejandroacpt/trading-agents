@@ -103,3 +103,44 @@ def test_frente_a_spy():
     peor = r_spy - 0.0005           # misma volatilidad, menos rentabilidad
     assert frente_a_spy(mejor, "2022-01-01", precios)["margen"] > 0
     assert frente_a_spy(peor, "2022-01-01", precios)["margen"] < 0
+
+
+# ---------------------------------------------------------------- bolsa común
+
+def test_bolsa_comun_cripto_en_liquidez_pasa_todo_al_tactico():
+    from src.agents import capital as c
+    # cripto sin invertir: los 300 € del estructural pasan al táctico
+    assert c.transferencia_bolsa_comun(300.0, 1000.0, 0.7, 0.0) == 300.0
+    # la cripto quiere el 100 % de su 70 %: el táctico devuelve 400 €
+    assert c.transferencia_bolsa_comun(300.0, 1000.0, 0.7, 1.0) == -400.0
+    # diferencias pequeñas no se mueven
+    assert c.transferencia_bolsa_comun(701.0, 1000.0, 0.7, 1.0) == 0.0
+
+
+def test_transferencias_pendientes_y_registro():
+    from src.agents import capital as c
+    estado = {}
+    t1 = c.registrar_transferencia(estado, 300.0, "2026-11-30T10:00")
+    c.registrar_transferencia(estado, -50.0, "2026-12-01T10:00")
+    assert c.transferencias_pendientes(estado, []) == 250.0
+    assert c.transferencias_pendientes(estado, [t1]) == -50.0
+
+
+def test_transferir_saca_liquidez_sin_tocar_lo_invertido():
+    from src.agents import cartera_virtual as cv
+    v = {"valor": 300.0, "maximo": 310.0, "pesos_derivados": {"BTC-USD": 0.5}, "drawdown": 0.0}
+    cv.transferir(v, 150.0)                       # salen los 150 € de liquidez
+    assert v["valor"] == 150.0 and abs(v["pesos_derivados"]["BTC-USD"] - 1.0) < 1e-12
+    assert abs(v["maximo"] - 155.0) < 1e-9          # misma caída desde máximo (−3,2 %)
+    cv.transferir(v, 150.0)                       # todo fuera: sin división por cero
+    assert v["valor"] == 0.0 and v["pesos_derivados"] == {} and v["drawdown"] == 0.0
+
+
+def test_objetivo_combinado_escala_el_tactico_con_la_transferencia_pendiente():
+    from src.agents import ejecucion
+    est = {"virtual": {"valor": 0.0}, "cartera": {}}
+    tac = {"valor_total_eur": 700.0, "posiciones": {"a": {"activo": "XLF", "importe_eur": 175.0, "estrategia": "s"}},
+           "pendientes": {}}
+    pesos, total = ejecucion.objetivo_combinado(est, tac, True, transferencia_pendiente=300.0)
+    assert total == 1000.0
+    assert abs(pesos["XLF"] - 0.25) < 1e-12        # 175 € x (1000/700) = 250 € = 25 % del total

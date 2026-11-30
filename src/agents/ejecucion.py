@@ -32,13 +32,17 @@ def ticker_comun(activo: str) -> str:
     return activo.replace("/", "-")
 
 
-def objetivo_combinado(estructural: dict, tactico: dict | None, incluir_tactico: bool) -> tuple[dict, float]:
+def objetivo_combinado(estructural: dict, tactico: dict | None, incluir_tactico: bool,
+                       transferencia_pendiente: float = 0.0) -> tuple[dict, float]:
     """Cartera objetivo única de los dos motores.
 
     Devuelve ({ticker: peso sobre el total}, valor total en €).
     - Estructural: pesos de su cartera ejecutable x valor del motor.
     - Táctico: posiciones abiertas + compras pendientes (se ejecutan en la
       próxima apertura) - ventas pendientes.
+    - transferencia_pendiente: euros de la bolsa común que el estructural ya ha
+      soltado (o pedido) y el táctico aún no ha aplicado: sus importes se
+      escalan en proporción, para que la suma siga siendo la cartera total.
     """
     importes: dict[str, float] = {}
     v_est = float(estructural["virtual"]["valor"])
@@ -47,6 +51,8 @@ def objetivo_combinado(estructural: dict, tactico: dict | None, incluir_tactico:
     v_tac = 0.0
     if tactico and incluir_tactico:
         v_tac = float(tactico.get("valor_total_eur", 0.0))
+        escala = (v_tac + transferencia_pendiente) / v_tac if v_tac > 0 else 1.0
+        v_tac += transferencia_pendiente
         tac: dict[tuple, float] = {}
         for p in tactico.get("posiciones", {}).values():
             k = (p.get("estrategia", ""), ticker_comun(p["activo"]))
@@ -58,7 +64,7 @@ def objetivo_combinado(estructural: dict, tactico: dict | None, incluir_tactico:
             else:
                 tac[k] = 0.0
         for (_, t), x in tac.items():
-            importes[t] = importes.get(t, 0.0) + x
+            importes[t] = importes.get(t, 0.0) + x * max(escala, 0.0)
     total = v_est + v_tac
     pesos = {t: x / total for t, x in importes.items() if x > 0 and total > 0}
     return pesos, total

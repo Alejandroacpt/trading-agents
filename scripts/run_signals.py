@@ -72,6 +72,9 @@ def main() -> int:
     tac = json.loads(ruta_tac.read_text(encoding="utf-8")) if ruta_tac.exists() else {}
     valor_tactico = tac.get("valor_total_eur", conf_capital["inicial_eur"] * parte["tactico"])
     valor_tactico += sum(x * parte["tactico"] for _, x in gestor_capital.pendientes(conf_capital, tac.get("aportaciones")))
+    # Bolsa común: transferencias que el táctico aún no ha aplicado (ya salieron del estructural)
+    valor_tactico += gestor_capital.transferencias_pendientes(estado_capital, tac.get("ajustes"))
+    bolsa_comun = bool(conf_capital.get("bolsa_comun"))
     nuevas = gestor_capital.pendientes(conf_capital, estado_capital.get("aportaciones"))
     estado_capital.setdefault("aportaciones", []).extend(f for f, _ in nuevas)
     gestor_capital.actualizar_total(estado_capital, virtual["valor"] + valor_tactico, sum(x for _, x in nuevas), hoy)
@@ -83,20 +86,51 @@ def main() -> int:
     if cambio_fase:
         parte = gestor_capital.reparto(fases, fase)
         objetivo_est = total["valor"] * parte["estructural"]
-        if previo is not None:
+        if bolsa_comun:
+            pass   # con bolsa común el reparto se ajusta solo con las transferencias diarias (abajo)
+        elif previo is not None:
             cartera_virtual.aportar(previo, objetivo_est - virtual["valor"], f"cambio-fase-{hoy}")
             virtual = cartera_virtual.actualizar_valor(previo, cierres, previo["capital_eur"])
             capital = previo["capital_eur"]
-        estado_capital["ajuste_tactico"] = {"id": f"cambio-fase-{hoy}", "valor_eur": round(total["valor"] * parte["tactico"], 2)}
+        if not bolsa_comun:
+            estado_capital["ajuste_tactico"] = {"id": f"cambio-fase-{hoy}", "valor_eur": round(total["valor"] * parte["tactico"], 2)}
         mensaje_fase = (f"🔀 Cambio de fase: cartera total {total['valor']:,.0f} €. Nuevo reparto: "
                         f"{parte['tactico']:.0%} táctico / {parte['estructural']:.0%} estructural.").replace(",", ".")
     estado_capital["reparto"] = parte
     factor, kill = riesgo.factor_kill_switch(total["drawdown"], sistema)
-    sistema["capital_eur"] = virtual["valor"]          # importes mínimos de la cartera ejecutable
+    # Con bolsa común el estructural se dimensiona sobre su parte NOMINAL de la cartera total
+    # (p. ej. 70 %), aunque ahora tenga menos dinero porque lo ha pasado al táctico.
+    nominal = total["valor"] * parte["estructural"] if bolsa_comun else virtual["valor"]
+    sistema["capital_eur"] = nominal                    # importes mínimos de la cartera ejecutable
     modelo = riesgo.cartera_modelo(senales, reparto, sistema, factor)
 
     # 3) Cartera ejecutable
-    ejecutable = riesgo.cartera_ejecutable(modelo, sistema).to_dict()
+    ejecutable_nominal = riesgo.cartera_ejecutable(modelo, sistema)
+    mensaje_bolsa = None
+    if bolsa_comun:
+        # Lo que la cripto no quiere invertido pasa al táctico; si quiere más, el táctico lo devuelve.
+        exposicion = float(ejecutable_nominal.clip(lower=0).sum())
+        t = gestor_capital.transferencia_bolsa_comun(virtual["valor"], total["valor"], parte["estructural"], exposicion)
+        if t:
+            cartera_virtual.transferir(virtual, t)
+            capital -= t
+            valor_tactico += t
+            if not seco:
+                gestor_capital.registrar_transferencia(estado_capital, t)
+            sentido = "del estructural (cripto) al táctico" if t > 0 else "del táctico al estructural (cripto)"
+            print(f"Bolsa común: {abs(t):.2f} € pasan {sentido} (la cripto quiere invertido el {exposicion:.0%} de su parte)")
+            mensaje_bolsa = (f"🔄 Bolsa común: {abs(t):,.0f} € pasan {sentido}. La cripto quiere invertido el "
+                             f"{exposicion:.0%} de su {parte['estructural']:.0%} de la cartera.").replace(",", ".")
+        # Pesos sobre lo que el estructural tiene de verdad (solo la cripto que quiere)
+        if virtual["valor"] > 0 and nominal > 0:
+            reales = ejecutable_nominal * nominal / virtual["valor"]
+            if reales.sum() > 1:
+                reales = reales / reales.sum()
+            ejecutable = reales.to_dict()
+        else:
+            ejecutable = {}
+    else:
+        ejecutable = ejecutable_nominal.to_dict()
 
     # Explicaciones de cada posición
     detalle = {}
@@ -128,6 +162,8 @@ def main() -> int:
     mensajes_sonoros = []
     if mensaje_fase:
         mensajes_sonoros.append(mensaje_fase)
+    if mensaje_bolsa and abs(t) >= 0.05 * total["valor"]:
+        mensajes_sonoros.append(mensaje_bolsa)      # solo se avisa de los traspasos grandes
     if previo is None:
         mensajes_sonoros.append(alertas.mensaje_cartera_inicial(ejecutable, virtual["valor"], detalle))
         cambios = alertas.detectar_cambios({}, ejecutable, 0.0)

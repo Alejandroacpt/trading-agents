@@ -96,8 +96,24 @@ def actualizar_valor(estado: dict | None, cierres: dict, capital_inicial: float)
     valor = v["valor"] * (1 + rent_total)
     derivados = {t: x / (1 + rent_total) for t, x in valores.items()} if (1 + rent_total) > 0 else {}
     maximo = max(v["maximo"], valor)
-    return {"valor": valor, "maximo": maximo, "drawdown": valor / maximo - 1,
+    return {"valor": valor, "maximo": maximo, "drawdown": valor / maximo - 1 if maximo > 0 else 0.0,
             "pesos_derivados": derivados, "inicio": v["inicio"], "historial": v.get("historial", [])}
+
+
+def transferir(virtual: dict, importe: float) -> dict:
+    """Saca (importe > 0) o mete (importe < 0) liquidez del motor estructural por la
+    bolsa común. Como una aportación: mueve valor y máximo a la vez (no es ganancia ni
+    pérdida) y reescala los pesos actuales, que son fracciones del valor. El máximo se
+    escala en proporción, para que la caída desde máximo del motor no cambie."""
+    previo = virtual["valor"]
+    nuevo = max(previo - importe, 0.0)
+    f = previo / nuevo if nuevo > 0 else 0.0
+    caida = previo / virtual["maximo"] - 1 if virtual.get("maximo", 0) > 0 and previo > 0 else 0.0
+    virtual["pesos_derivados"] = {t: w * f for t, w in virtual.get("pesos_derivados", {}).items()} if nuevo > 0 else {}
+    virtual["valor"] = nuevo
+    virtual["maximo"] = nuevo / (1 + caida) if nuevo > 0 else 0.0
+    virtual["drawdown"] = caida if nuevo > 0 else 0.0
+    return virtual
 
 
 def coste_cambio(antes: dict, despues: dict, clases: dict) -> float:

@@ -15,13 +15,23 @@ capital:
   aportacion_mensual_eur: 100       # compromiso de Alejandro (24 nov 2026)
   primera_aportacion: "2026-12-01"
   dia_aportacion: 1
+  # BOLSA COMÚN (decisión de Alejandro, 30 nov 2026): la cartera nunca deja un motor
+  # parado. La cripto (estructural) tiene prioridad hasta su parte de la fase; lo que no
+  # usa (tendencia bajista = liquidez) pasa cada día al táctico, que lo invierte en sus
+  # operaciones, y vuelve a la cripto cuando su tendencia gira. Simulación oct-2020 a
+  # nov-2026 con 70 % cripto: 28,7 % anual y caída −32 % (frente a 24,2 % y −30 % con
+  # cada motor por separado, que dejaba la mitad del dinero parado de media).
+  bolsa_comun: true
 
 # FASES (plan v2). Cambio de fase solo si el capital total pasa el umbral
 # durante `histeresis_dias` días seguidos.
 fases:
   histeresis_dias: 20
   tramos:
-    - {nombre: "agresiva",   hasta_eur: 5000,  tactico: 0.70, estructural: 0.30}
+    # Con bolsa común, "estructural" es el peso OBJETIVO de la cripto (con prioridad) y el
+    # táctico usa todo lo demás. Fase agresiva: 70 % cripto (decisión de Alejandro, 30 nov 2026;
+    # antes 70 % táctico / 30 % cripto).
+    - {nombre: "agresiva",   hasta_eur: 5000,  tactico: 0.30, estructural: 0.70}
     - {nombre: "intermedia", hasta_eur: 20000, tactico: 0.50, estructural: 0.50}
     - {nombre: "largo plazo", hasta_eur: null, tactico: 0.20, estructural: 0.80}
 
@@ -37,7 +47,7 @@ estrategias:
     peso_riesgo: 1.0
 
 riesgo:
-  tope_cripto: 1.0             # el motor es 100 % cripto en esta fase (≈30 % de la cartera total)
+  tope_cripto: 1.0             # el motor es 100 % cripto en esta fase (hasta el 70 % de la cartera total)
   tope_por_activo: 0.50        # máximo 50 % del motor en un solo activo
   ventana_volatilidad: 252     # días para medir la volatilidad de cada estrategia
   kill_switch:

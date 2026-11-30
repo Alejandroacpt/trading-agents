@@ -81,6 +81,8 @@ def cartera_ejecutable(modelo: pd.Series, sistema: dict) -> pd.Series:
     """
     conf = sistema["cartera_ejecutable"]
     capital = sistema["capital_eur"]
+    if capital <= 0:
+        return pd.Series(dtype=float)
     tope = sistema["riesgo"]["tope_por_activo"]
     minimo = conf["minimo_posicion_eur"] / capital
     objetivo = modelo.clip(lower=0).sum()
