@@ -1,55 +1,55 @@
 {
   "modo": "paper",
   "fuente_capital": "presupuesto",
-  "capital_gestionado_usd": 1097.58,
-  "equity_cuenta_usd": 100004.03,
-  "valor_posiciones_usd": 769.42,
+  "capital_gestionado_usd": 1093.26,
+  "equity_cuenta_usd": 100000.97,
+  "valor_posiciones_usd": 766.36,
   "posiciones": {
-    "JNJ": 190.62,
-    "XLF": 186.37,
-    "XLRE": 195.88,
-    "XLY": 196.56
+    "JNJ": 188.71,
+    "XLF": 185.99,
+    "XLRE": 194.61,
+    "XLY": 197.05
   },
   "detalle_posiciones": {
     "JNJ": {
       "qty": 0.696338,
       "avg_entry_price": 275.714,
-      "current_price": 273.7359,
-      "market_value": 190.612575,
+      "current_price": 271.0,
+      "market_value": 188.707465,
       "cost_basis": 191.99,
-      "unrealized_pl": -1.377425,
-      "unrealized_plpc": -0.00717
+      "unrealized_pl": -3.282535,
+      "unrealized_plpc": -0.0171
     },
     "XLF": {
       "qty": 3.26586,
       "avg_entry_price": 57.06,
-      "current_price": 57.065,
-      "market_value": 186.366329,
+      "current_price": 56.95,
+      "market_value": 185.990755,
       "cost_basis": 186.35,
-      "unrealized_pl": 0.016329,
-      "unrealized_plpc": 9e-05
+      "unrealized_pl": -0.359245,
+      "unrealized_plpc": -0.00193
     },
     "XLRE": {
       "qty": 4.445242,
       "avg_entry_price": 43.19,
-      "current_price": 44.065,
-      "market_value": 195.879587,
+      "current_price": 43.78,
+      "market_value": 194.612693,
       "cost_basis": 191.99,
-      "unrealized_pl": 3.889587,
-      "unrealized_plpc": 0.02026
+      "unrealized_pl": 2.622693,
+      "unrealized_plpc": 0.01366
     },
     "XLY": {
       "qty": 1.635238,
       "avg_entry_price": 117.408,
-      "current_price": 120.2,
-      "market_value": 196.555584,
+      "current_price": 120.5,
+      "market_value": 197.046155,
       "cost_basis": 191.99,
-      "unrealized_pl": 4.565584,
-      "unrealized_plpc": 0.02378
+      "unrealized_pl": 5.056155,
+      "unrealized_plpc": 0.02634
     }
   },
   "eurusd": 1.093853,
-  "actualizado": "2026-11-30T20:09+00:00",
+  "actualizado": "2026-11-30T21:57+00:00",
   "historial": [
     [
       "2026-11-24",
@@ -77,7 +77,7 @@
     ],
     [
       "2026-11-30",
-      100004.03
+      100000.97
     ]
   ],
   "incluye_tactico": true,
@@ -89,9 +89,9 @@
   },
   "aportacion_invertida": null,
   "objetivo": {
-    "XLRE": 0.1782,
-    "XLY": 0.178,
-    "JNJ": 0.1719,
+    "XLY": 0.1786,
+    "XLRE": 0.1766,
+    "JNJ": 0.1717,
     "XLF": 0.1704
   }
 }
