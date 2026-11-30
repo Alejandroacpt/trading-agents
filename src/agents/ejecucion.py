@@ -51,7 +51,9 @@ def objetivo_combinado(estructural: dict, tactico: dict | None, incluir_tactico:
     v_tac = 0.0
     if tactico and incluir_tactico:
         v_tac = float(tactico.get("valor_total_eur", 0.0))
-        escala = (v_tac + transferencia_pendiente) / v_tac if v_tac > 0 else 1.0
+        # Dinero que entra: las posiciones crecen en proporción (como una aportación).
+        # Dinero que sale hacia la cripto: sale de la liquidez libre, las posiciones no se tocan.
+        escala = (v_tac + transferencia_pendiente) / v_tac if v_tac > 0 and transferencia_pendiente > 0 else 1.0
         v_tac += transferencia_pendiente
         tac: dict[tuple, float] = {}
         for p in tactico.get("posiciones", {}).values():

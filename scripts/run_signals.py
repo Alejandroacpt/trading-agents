@@ -111,6 +111,23 @@ def main() -> int:
         # Lo que la cripto no quiere invertido pasa al táctico; si quiere más, el táctico lo devuelve.
         exposicion = float(ejecutable_nominal.clip(lower=0).sum())
         t = gestor_capital.transferencia_bolsa_comun(virtual["valor"], total["valor"], parte["estructural"], exposicion)
+        reclamo = 0.0
+        if t < 0:
+            # Sin cierres forzados: solo la liquidez libre del táctico (descontando lo ya traspasado
+            # y aún no aplicado); el resto llegará cuando sus posiciones se cierren solas.
+            libre = (gestor_capital.liquidez_libre_tactico(tac)
+                     + gestor_capital.transferencias_pendientes(estado_capital, tac.get("ajustes")))
+            pedido = -t
+            t = -round(min(pedido, max(libre, 0.0)), 2)
+            reclamo = round(pedido + t, 2)
+            if t > -5:
+                t = 0.0
+                reclamo = round(pedido, 2)
+            if reclamo > 0:
+                print(f"Bolsa común: la cripto espera {reclamo:.2f} € que están en posiciones del táctico "
+                      "(llegarán cuando se cierren por sus stops o salidas)")
+        if not seco:
+            estado_capital["reclamo_cripto_eur"] = reclamo
         if t:
             cartera_virtual.transferir(virtual, t)
             capital -= t

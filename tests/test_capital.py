@@ -144,3 +144,15 @@ def test_objetivo_combinado_escala_el_tactico_con_la_transferencia_pendiente():
     pesos, total = ejecucion.objetivo_combinado(est, tac, True, transferencia_pendiente=300.0)
     assert total == 1000.0
     assert abs(pesos["XLF"] - 0.25) < 1e-12        # 175 € x (1000/700) = 250 € = 25 % del total
+
+
+def test_sin_cierres_forzados_la_devolucion_no_reduce_posiciones():
+    from src.agents import capital as c
+    tac = {"valor_total_eur": 1000.0,
+           "posiciones": {"a": {"activo": "XLF", "importe_eur": 600.0, "estrategia": "s"}},
+           "pendientes": {"b": {"activo": "XLY", "accion": "comprar", "importe_eur": 100.0}}}
+    assert c.liquidez_libre_tactico(tac) == 300.0          # 1000 - 600 en posiciones - 100 comprometidos
+    est = {"virtual": {"valor": 0.0}, "cartera": {}}
+    pesos, total = ejecucion.objetivo_combinado(est, tac, True, transferencia_pendiente=-300.0)
+    assert total == 700.0
+    assert abs(pesos["XLF"] * total - 600.0) < 1e-9       # la posición conserva sus 600 €

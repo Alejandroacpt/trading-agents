@@ -184,8 +184,15 @@ def main() -> int:
         velas_mercado = laboratorio.velas_de(fam, mercado)
         for pos in res.abiertas:
             clave = f"{eid}|{pos['activo']}|{pos['entrada']}"
+            # Bolsa común sin cierres forzados: cada posición guarda las unidades del fondo con que
+            # se dimensionó. Si entra dinero (aportación o traspaso de la cripto), crece como antes;
+            # si la cripto pide dinero de vuelta, NO se reduce: solo se le pasa la liquidez libre y lo
+            # que vayan liberando las posiciones al cerrarse por sus propios stops y salidas.
+            previa = (previo.get("posiciones") or {}).get(clave) or {}
+            base = max(float(previa.get("unidades_base", 0.0)), unidades[eid]) if previa else unidades[eid]
+            importe = pos["peso"] * liquidativo[eid] * base
             estado["posiciones"][clave] = {**pos, "entrada": str(pos["entrada"]), "estrategia": eid,
-                                           "importe_eur": round(pos["peso"] * valor, 2)}
+                                           "importe_eur": round(importe, 2), "unidades_base": base}
             if clave not in claves_previas:
                 caida = pos["stop"] / pos["precio_entrada"] - 1
                 mensajes.append(
@@ -212,6 +219,10 @@ def main() -> int:
                     mensajes.append(f"⚡🛑 STOP TOCADO {pos['activo']} (motor táctico): se vende ya\n"
                                     f"Estrategia: {etiqueta}\nStop: {_precio(pos['stop'])}")
         # Señales nuevas: se avisan en cuanto aparecen (se ejecutan en la próxima apertura)
+        # Liquidez real del motor: lo que no está en posiciones, menos lo que la cripto ha pedido
+        # y aún no ha recibido (tiene prioridad sobre las entradas nuevas).
+        invertido = sum(p["importe_eur"] for p in estado["posiciones"].values() if p["estrategia"] == eid)
+        invertido += float(estado_capital.get("reclamo_cripto_eur", 0.0) or 0.0) / len(ids)
         n_abiertas = len(res.abiertas)
         for pend in res.pendientes:
             clave = f"{eid}|{pend['activo']}|{pend['accion']}"

@@ -21,6 +21,10 @@ capital:
   # operaciones, y vuelve a la cripto cuando su tendencia gira. Simulación oct-2020 a
   # nov-2026 con 70 % cripto: 28,7 % anual y caída −32 % (frente a 24,2 % y −30 % con
   # cada motor por separado, que dejaba la mitad del dinero parado de media).
+  # SIN CIERRES FORZADOS (Alejandro, 30 nov 2026): cuando la cripto gira al alza, el táctico
+  # no vende nada para dárselo; le pasa su liquidez libre y lo que liberen sus posiciones al
+  # cerrarse por sus propios stops y salidas (mientras tanto no abre posiciones nuevas con ese
+  # dinero). Simulado: 26,7 % anual, caída −26 % (frente a 28,7 % y −32 % vendiendo en el acto).
   bolsa_comun: true
 
 # FASES (plan v2). Cambio de fase solo si el capital total pasa el umbral

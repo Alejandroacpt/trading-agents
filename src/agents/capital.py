@@ -25,6 +25,11 @@ la cripto vuelve a pedir dinero, el táctico lo devuelve (sus posiciones se
 reducen en proporción). Así la cartera nunca tiene un motor parado mientras
 el otro tiene operaciones. Las transferencias quedan en capital.json
 ("transferencias") y el táctico las aplica a sus unidades.
+SIN CIERRES FORZADOS (Alejandro, 30 nov 2026): cuando la cripto pide dinero,
+el táctico solo le pasa su liquidez libre; lo que falte queda como
+"reclamo_cripto_eur" y se cubre con lo que liberen las posiciones al
+cerrarse por sus propios stops y salidas (el táctico no abre posiciones
+nuevas con ese dinero).
 
 Estado compartido: state/capital.json (lo escribe el pipeline diario).
 """
@@ -171,3 +176,12 @@ def registrar_transferencia(estado: dict, importe: float, hoy: str | None = None
     lista.append({"id": tid, "valor_eur": round(float(importe), 2)})
     estado["transferencias"] = lista[-200:]
     return tid
+
+
+def liquidez_libre_tactico(tactico: dict) -> float:
+    """Euros del táctico que no están en posiciones abiertas ni comprometidos en compras pendientes."""
+    valor = float(tactico.get("valor_total_eur", 0.0) or 0.0)
+    posiciones = sum(float(p.get("importe_eur", 0.0)) for p in (tactico.get("posiciones") or {}).values())
+    compras = sum(float(p.get("importe_eur", 0.0)) for p in (tactico.get("pendientes") or {}).values()
+                  if p.get("accion") == "comprar")
+    return max(valor - posiciones - compras, 0.0)
