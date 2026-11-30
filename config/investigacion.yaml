@@ -24,6 +24,26 @@ acciones:
   - BITI   # Bitcoin inverso x1 (desde jun-2022)
   - SBIT   # Bitcoin inverso x2 (desde abr-2024)
   - SETH   # Ether inverso x1
+  # Fase de crecimiento rápido (petición de Alejandro, 30 nov 2026: caída máx. hasta 50 %)
+  # Mercado chino desde Alpaca (ETFs y ADRs que cotizan en EEUU)
+  - KWEB   # internet chino
+  - FXI    # grandes empresas chinas
+  - MCHI   # China amplio (MSCI China)
+  - CQQQ   # tecnología china
+  - ASHR   # acciones A de China continental (CSI 300)
+  - YINN   # China x3 (muy volátil)
+  - BABA   # Alibaba (ADR)
+  - PDD    # PDD Holdings (ADR)
+  - JD     # JD.com (ADR)
+  - BIDU   # Baidu (ADR)
+  - NIO    # NIO (ADR)
+  # Salidas a bolsa (empresas recién cotizadas)
+  - IPO    # Renaissance IPO ETF
+  - FPX    # First Trust US Equity Opportunities (IPOs y spin-offs)
+  # x2 (menos desgaste que los x3) y alta beta
+  - QLD    # Nasdaq-100 x2
+  - SSO    # S&P 500 x2
+  - ARKK   # innovación disruptiva (muy volátil)
 cripto: []
 
 # Forex intradía: velas de 1 hora de Dukascopy (gratis, sin cuenta ni datos personales).
