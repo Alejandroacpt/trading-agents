@@ -86,7 +86,7 @@ def mensaje_kill_switch(anterior: str, actual: str, drawdown: float) -> str | No
         "MITAD": f"⚠️ KILL-SWITCH: la cartera virtual cae un {_pct(-drawdown, 0)} desde su máximo. "
                  "La exposición se reduce a la mitad.",
         "PAUSA": f"🛑 KILL-SWITCH: la cartera virtual cae un {_pct(-drawdown, 0)} desde su máximo. "
-                 "Todo a liquidez hasta revisión manual.",
+                 "Todo a liquidez hasta revisión manual.\n🟠 DECISIÓN: hay que revisar qué ha pasado antes de volver a operar.",
         "NORMAL": "✅ Kill-switch desactivado: la cartera se ha recuperado. Exposición normal.",
     }
     return textos[actual]

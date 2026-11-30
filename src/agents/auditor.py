@@ -213,5 +213,5 @@ def resumen_telegram(a: dict) -> str:
           f"Semana: {e['alertas']} alertas, {e['ordenes']} órdenes paper ({e['errores']} errores)"]
     alarmas = [f for f in a["estrategias"] if f["semaforo"].startswith(("🔴", "🟠"))]
     if alarmas:
-        L += [""] + [f"⚠️ {f['nombre'].split(' (')[0]}: {f['motivo']}" for f in alarmas]
+        L += [""] + [f"🟠 DECISIÓN · {f['nombre'].split(' (')[0]}: {f['motivo']}" for f in alarmas]
     return "\n".join(L)

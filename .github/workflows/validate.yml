@@ -1,5 +1,7 @@
 # Revalida todas las estrategias con los datos más recientes y guarda el
-# informe en reports/validacion/. Se ejecuta el día 1 de cada mes y también
+# informe en reports/validacion/. Después pasa el RADAR mensual: repasa todas las
+# estrategias programadas y marca las que vuelven a funcionar (reports/radar.md).
+# Se ejecuta el día 1 de cada mes y también
 # a mano: pestaña Actions -> "Validar estrategias" -> Run workflow
 name: Validar estrategias
 
@@ -18,7 +20,7 @@ concurrency:
 jobs:
   validar:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -28,11 +30,16 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Validar estrategias
         run: python scripts/run_validation.py
+      - name: Radar de estrategias
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python scripts/radar.py
       - name: Guardar el informe
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add reports/validacion research
+          git add reports/validacion reports/radar.md reports/radar.json research
           if git diff --cached --quiet; then
             echo "Sin cambios"
           else

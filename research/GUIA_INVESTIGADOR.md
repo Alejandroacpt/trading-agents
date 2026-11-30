@@ -8,7 +8,8 @@ Esta guía es la fuente de verdad de cómo trabaja; la tarea programada solo apu
 Encontrar cada semana ideas nuevas (de cualquier fuente, académica o no) que puedan mejorar lo que ya opera:
 hasta 10 se criban rápido y como mucho 3 pasan a la validación completa.
 Alejandro quiere **crecer el capital de forma agresiva** mientras la cartera total sea < 5.000 € (fase
-agresiva: 70 % táctico / 30 % estructural, con 100 €/mes de aportación). Por eso:
+agresiva con **bolsa común** desde el 30 nov 2026: la cripto tiene prioridad sobre el 70 % de la cartera y el
+táctico usa todo lo que la cripto no invierte, sin cierres forzados; 100 €/mes de aportación). Por eso:
 
 - **El listón es el SPY.** El validador exige batir a comprar y mantener SPY en el periodo de test (más
   rentabilidad, o un Sharpe al menos 0,2 mejor). En la fase agresiva lo que interesa es la **rentabilidad**:
@@ -142,7 +143,23 @@ En la ficha apunta siempre la fuente y el enlace.
 
 ## Procedimiento (embudo)
 
+0. **Radar mensual (desde el 30 nov 2026; va PRIMERO).** El día 1 de cada mes `scripts/radar.py` repasa todas
+   las estrategias ya programadas con sus parámetros de siempre y escribe `reports/radar.md`. Alejandro quiere
+   que se reconsideren siempre las opciones: una estrategia que hoy no sirve puede volver a funcionar cuando
+   cambie el momento del mercado. Con cada **candidata** del radar (Sharpe ≥ 1 en 12 meses, bate al SPY en ese
+   tiempo, Sharpe positivo en todo su histórico):
+   - Si es una familia que el laboratorio semanal ya valida (renta variable, bonos, materias primas, cripto,
+     forex, táctico en acciones/cripto), **no se repite la prueba**: se usa el veredicto del último laboratorio.
+   - Si no (familias con `laboratorio: False`, mercados de investigación), se valida entera con su rejilla de
+     siempre; cuenta dentro de las 3 validaciones de la semana.
+   - Se le propone a Alejandro solo si queda APROBADA y mejora la cartera, o si queda en OBSERVACIÓN fallando
+     solo el Sharpe deflactado y el radar muestra que su momento es ahora: en ese caso se explica con
+     honestidad (rentabilidad a largo plazo, peor caída, cuánto tiempo suele durar su buena racha) y se deja
+     claro que es una apuesta de régimen. La propuesta va en el aviso con el prefijo **🟠 DECISIÓN**.
+   - Las **que pierden fuelle** (operan y llevan 12 meses con Sharpe negativo): mira por qué (mercado sin
+     tendencia, coste, datos) y explícalo en el aviso. Nunca se retiran solas.
 1. **Leer el estado** (sin gastar de más):
+   - `reports/radar.md` (radar del mes)
    - `reports/laboratorio/ultimo.md` y `reports/laboratorio/tactico.md`
    - `reports/auditor/ultimo.md`
    - `research/registro_pruebas.csv` y `research/cribado.csv` (qué se ha probado ya; no repetir ideas)
@@ -183,7 +200,8 @@ En la ficha apunta siempre la fuente y el enlace.
 8. **Avisar a Alejandro** lanzando el workflow de notificación:
     `gh api -X POST repos/Alejandroacpt/trading-agents/actions/workflows/notificar.yml/dispatches -f ref=main -f "inputs[mensaje]=<resumen>"`
     Resumen breve: cuántas ideas cribadas (y de qué fuentes), cuáles pasaron (con su correlación con lo que
-    opera), veredicto de las validadas y si hay algo que proponer.
+    opera), veredicto de las validadas y si hay algo que proponer. Si hay algo que Alejandro tiene que decidir,
+    la línea empieza por **🟠 DECISIÓN** y dice exactamente qué opciones tiene (así sabe cuándo intervenir).
 
 ## Reglas que no se rompen
 

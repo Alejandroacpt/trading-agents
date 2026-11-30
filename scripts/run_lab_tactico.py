@@ -104,8 +104,12 @@ def main() -> int:
     for v in orden[:6]:
         msg.append(f"{ICONO[v['veredicto']['decision']]} {v['estrategia']['nombre']}: Sharpe test "
                    f"{_n(v['periodos']['test'].get('sharpe'))}, {v['periodos']['completo'].get('operaciones', 0)} operaciones")
+    aprobadas = [v for v in orden if v["veredicto"]["decision"] == "APROBADA"]
+    if aprobadas:
+        msg += ["", "🟠 DECISIÓN · aprobadas por el validador (decides tú si se activan): "
+                + "; ".join(v["estrategia"]["nombre"] for v in aprobadas)]
     if "--sin-telegram" not in sys.argv:
-        telegram.send_message("\n".join(msg), silencioso=not any(v["veredicto"]["decision"] == "APROBADA" for v in orden))
+        telegram.send_message("\n".join(msg), silencioso=not aprobadas)
     return 0
 
 

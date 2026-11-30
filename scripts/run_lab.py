@@ -152,7 +152,8 @@ def main() -> int:
         msg.append(f"{ICONO[vd['decision']]} {laboratorio.MERCADOS[m_id]['nombre']}: "
                    f"{v['estrategia']['nombre'].split(' · ')[0]} (Sharpe test {_n(p['test'].get('sharpe'))})")
     if propuestas:
-        msg += ["", "📌 Propuestas para operar: " + "; ".join(v["estrategia"]["nombre"] for v in propuestas)]
+        msg += ["", "🟠 DECISIÓN · propuestas para operar (decides tú si entran): "
+                + "; ".join(v["estrategia"]["nombre"] for v in propuestas)]
     if "--sin-telegram" not in sys.argv:
         telegram.send_message("\n".join(msg), silencioso=not propuestas)
     print("\n".join(msg))
