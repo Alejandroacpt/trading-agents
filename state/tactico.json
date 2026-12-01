@@ -1,19 +1,20 @@
 {
-  "actualizado": "2026-12-01T06:51+00:00",
+  "actualizado": "2026-12-01T11:03+00:00",
   "modo": "paper",
   "reparto_fase": 0.3,
   "unidades": {
-    "tac_momentum_tendencia__acciones": 1034.129463456563
+    "tac_momentum_tendencia__acciones": 1104.447130590107
   },
   "aportaciones": [
     "2026-12-01"
   ],
   "ajustes": [
-    "bc-2026-11-30T23:17+00:00-0"
+    "bc-2026-11-30T23:17+00:00-0",
+    "bc-2026-12-01T09:06+00:00-1"
   ],
   "estrategias": {
     "tac_momentum_tendencia__acciones": {
-      "valor_eur": 1029.46,
+      "valor_eur": 1099.46,
       "liquidativo": 0.995482,
       "operaciones": 1,
       "kill_switch": "NORMAL",
@@ -30,8 +31,8 @@
       "peso": 0.2444275867586051,
       "cierre": 56.84,
       "estrategia": "tac_momentum_tendencia__acciones",
-      "importe_eur": 251.63,
-      "unidades_base": 1034.129463456563
+      "importe_eur": 268.74,
+      "unidades_base": 1104.447130590107
     },
     "tac_momentum_tendencia__acciones|XLY|2026-11-24 18:00:00": {
       "activo": "XLY",
@@ -42,8 +43,8 @@
       "peso": 0.25609757419926066,
       "cierre": 120.23,
       "estrategia": "tac_momentum_tendencia__acciones",
-      "importe_eur": 263.64,
-      "unidades_base": 1034.129463456563
+      "importe_eur": 281.57,
+      "unidades_base": 1104.447130590107
     },
     "tac_momentum_tendencia__acciones|XLRE|2026-11-24 18:00:00": {
       "activo": "XLRE",
@@ -54,8 +55,8 @@
       "peso": 0.2532794879521614,
       "cierre": 43.69,
       "estrategia": "tac_momentum_tendencia__acciones",
-      "importe_eur": 260.74,
-      "unidades_base": 1034.129463456563
+      "importe_eur": 278.47,
+      "unidades_base": 1104.447130590107
     },
     "tac_momentum_tendencia__acciones|JNJ|2026-11-24 18:00:00": {
       "activo": "JNJ",
@@ -66,16 +67,16 @@
       "peso": 0.24619535108997292,
       "cierre": 270.91,
       "estrategia": "tac_momentum_tendencia__acciones",
-      "importe_eur": 253.45,
-      "unidades_base": 1034.129463456563
+      "importe_eur": 270.68,
+      "unidades_base": 1104.447130590107
     }
   },
   "pendientes": {},
   "cerradas": [
     "tac_momentum_tendencia__acciones|TSLA|2026-11-24 18:00:00|2026-11-25 18:00:00"
   ],
-  "ultima_vela": "2026-12-01 05:00:00",
-  "valor_total_eur": 1029.46,
+  "ultima_vela": "2026-12-01 10:00:00",
+  "valor_total_eur": 1099.46,
   "historial": [
     [
       "2026-11-24",
@@ -107,7 +108,7 @@
     ],
     [
       "2026-12-01",
-      1029.46
+      1099.46
     ]
   ]
 }
