@@ -67,3 +67,27 @@ def test_ejecutar_quita_el_stop_antes_de_vender_y_no_lo_cancela_si_no():
     res = ejecucion.ejecutar([{"activo": "AAPL", "accion": "cerrar", "importe": 100}], c, "paper", ["AAPL", "MSFT"])
     assert c.canceladas == ["s1"]                    # el de MSFT se queda
     assert res[0]["estado"] == "accepted"            # no se confunde con "ya pendiente"
+
+
+def test_ejecutar_quita_el_stop_antes_de_comprar_mas():
+    """Alpaca rechaza una compra si hay un stop de venta abierto del mismo activo (wash trade)."""
+    class C(Cliente):
+        def ordenes_abiertas(self):
+            return [{"id": "s1", "symbol": "JNJ", "client_order_id": "ta-stop-1", "side": "sell"},
+                    {"id": "s2", "symbol": "XLF", "client_order_id": "ta-stop-2", "side": "sell"}]
+
+        def comprar_importe(self, t, importe, ref=""):
+            return {"id": "b", "status": "accepted"}
+
+    c = C()
+    res = ejecucion.ejecutar([{"activo": "JNJ", "accion": "comprar", "importe": 80}], c, "paper", ["JNJ", "XLF"])
+    assert c.canceladas == ["s1"]                    # el de XLF no se toca
+    assert res[0]["estado"] == "accepted"
+
+
+def test_sincronizar_no_pone_stop_con_compra_pendiente():
+    deseados = {"JNJ": {"activo": "JNJ", "cantidad": 0.7, "stop": 260.0}}
+    abiertas = [{"id": "b1", "symbol": "JNJ", "client_order_id": "ta-2026-0", "side": "buy"}]
+    c = Cliente()
+    ejecucion.sincronizar_stops(c, deseados, abiertas)
+    assert c.puestos == []                           # se pondrá cuando la compra se ejecute

@@ -140,8 +140,11 @@ def ejecutar(ordenes: list[dict], cliente, modo: str, universo: list[str]) -> li
             if simbolo not in gestionados:
                 continue
             if es_orden_stop(o):
-                # Los stops los gestiona sincronizar_stops; solo se quitan antes de vender ese activo
-                if lado.get(simbolo) == "sell":
+                # Los stops los gestiona sincronizar_stops. Se quitan antes de vender ese activo y
+                # también antes de comprar más: Alpaca rechaza una compra si hay una venta abierta
+                # del mismo activo ("potential wash trade"). sincronizar_stops lo vuelve a poner,
+                # con la cantidad nueva, cuando la compra se haya ejecutado.
+                if lado.get(simbolo) in ("sell", "buy"):
                     cliente.cancelar(o["id"])
                 continue
             if o.get("side") and lado.get(simbolo) == o["side"]:
@@ -219,6 +222,9 @@ def sincronizar_stops(cliente, deseados: dict[str, dict], abiertas: list[dict]) 
         if es_orden_stop(o):
             actuales.setdefault(normalizar(o["symbol"]), []).append(o)
     vende_ya = {normalizar(o["symbol"]) for o in abiertas if not es_orden_stop(o) and o.get("side") == "sell"}
+    # Con una compra pendiente del mismo activo Alpaca rechazaría el stop (venta en sentido
+    # contrario): se pone en la siguiente pasada, cuando la compra ya esté ejecutada.
+    compra_pendiente = {normalizar(o["symbol"]) for o in abiertas if not es_orden_stop(o) and o.get("side") == "buy"}
     marca = datetime.now(timezone.utc).strftime("%Y%m%d%H%M")
     for sim, ords in actuales.items():
         d = deseados.get(sim)
@@ -231,7 +237,7 @@ def sincronizar_stops(cliente, deseados: dict[str, dict], abiertas: list[dict]) 
         if buenos:
             deseados = {k: v for k, v in deseados.items() if k != sim}
     for i, (sim, d) in enumerate(deseados.items()):
-        if sim in vende_ya:
+        if sim in vende_ya or sim in compra_pendiente:
             continue
         try:
             cliente.stop_venta(d["activo"], d["cantidad"], d["stop"], f"{PREFIJO_STOP}{marca}-{i}")
