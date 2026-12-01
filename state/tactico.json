@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-01T00:33+00:00",
+  "actualizado": "2026-12-01T02:46+00:00",
   "modo": "paper",
   "reparto_fase": 0.3,
   "unidades": {
@@ -74,7 +74,7 @@
   "cerradas": [
     "tac_momentum_tendencia__acciones|TSLA|2026-11-24 18:00:00|2026-11-25 18:00:00"
   ],
-  "ultima_vela": "2026-11-30 23:00:00",
+  "ultima_vela": "2026-12-01 01:00:00",
   "valor_total_eur": 1029.46,
   "historial": [
     [
