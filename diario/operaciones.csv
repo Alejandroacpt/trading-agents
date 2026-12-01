@@ -58,6 +58,6 @@ fecha_utc,tipo,activo,accion,importe,moneda,peso_antes,peso_despues,precio_ref,e
 2026-12-01T14:45+00:00,orden,XLF,comprar,107.08,USD,,,,error,,,,,,"Alpaca POST /v2/orders -> 403: {""code"":40310000,""existing_order_id"":""15e978c2-774d-447b-8827-a99a47ef9d75"",""message"":""potential wash trade detected. use complex orders"",""reject_reason"":""opposite side ",
 2026-12-01T14:45+00:00,orden,XLRE,comprar,110.36,USD,,,,error,,,,,,"Alpaca POST /v2/orders -> 403: {""code"":40310000,""existing_order_id"":""b8f80db5-8566-49c1-a8ad-da4c3427768d"",""message"":""potential wash trade detected. use complex orders"",""reject_reason"":""opposite side ",
 2026-12-01T14:45+00:00,orden,XLY,comprar,111.41,USD,,,,error,,,,,,"Alpaca POST /v2/orders -> 403: {""code"":40310000,""existing_order_id"":""9867910a-20e1-4b39-aa24-10b1dfd45dc7"",""message"":""potential wash trade detected. use complex orders"",""reject_reason"":""opposite side ",
-2026-12-01T14:49+00:00,orden,XLF,comprar,107.13,USD,,,,pending_new,5111336a-61db-4cb6-9077-cc15f9401dbb,,,,,modo paper,
-2026-12-01T14:49+00:00,orden,XLRE,comprar,110.7,USD,,,,pending_new,6873d9df-0cba-4efc-ace1-b2fcb91cce14,,,,,modo paper,
-2026-12-01T14:49+00:00,orden,XLY,comprar,111.34,USD,,,,pending_new,1aa25992-f7d7-4695-a9dd-c7bd1d2fe964,,,,,modo paper,
+2026-12-01T14:49+00:00,orden,XLF,comprar,107.13,USD,,,,filled,5111336a-61db-4cb6-9077-cc15f9401dbb,57.168,1.873775538,,,modo paper,2026-12-01T14:49:04
+2026-12-01T14:49+00:00,orden,XLRE,comprar,110.7,USD,,,,filled,6873d9df-0cba-4efc-ace1-b2fcb91cce14,43.59,2.539343886,,,modo paper,2026-12-01T14:49:05
+2026-12-01T14:49+00:00,orden,XLY,comprar,111.34,USD,,,,filled,1aa25992-f7d7-4695-a9dd-c7bd1d2fe964,120.176,0.926391292,,,modo paper,2026-12-01T14:49:04
