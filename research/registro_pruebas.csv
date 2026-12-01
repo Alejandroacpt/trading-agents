@@ -1,48 +1,48 @@
 clave,estrategia,familia,mercado,parametros,primera_fecha,ultima_fecha,sharpe_completo,sharpe_test,origen
-"cambio_de_mes|antes=1, despues=2",cambio_de_mes,cambio_de_mes,multi,"antes=1, despues=2",2026-11-23,2026-11-25,0.058,-0.143,biblioteca
-"cambio_de_mes|antes=1, despues=3",cambio_de_mes,cambio_de_mes,multi,"antes=1, despues=3",2026-11-23,2026-11-25,0.063,0.048,biblioteca
-"cambio_de_mes|antes=1, despues=4",cambio_de_mes,cambio_de_mes,multi,"antes=1, despues=4",2026-11-23,2026-11-25,-0.031,0.017,biblioteca
-"cambio_de_mes|antes=2, despues=2",cambio_de_mes,cambio_de_mes,multi,"antes=2, despues=2",2026-11-23,2026-11-25,0.215,0.217,biblioteca
-"cambio_de_mes|antes=2, despues=3",cambio_de_mes,cambio_de_mes,multi,"antes=2, despues=3",2026-11-23,2026-11-25,0.203,0.335,biblioteca
-"cambio_de_mes|antes=2, despues=4",cambio_de_mes,cambio_de_mes,multi,"antes=2, despues=4",2026-11-23,2026-11-25,0.104,0.269,biblioteca
-cartera|tope_cripto=0.15,cartera,cartera,multi,tope_cripto=0.15,2026-11-23,2026-11-25,1.024,0.777,biblioteca
-cartera|tope_cripto=0.25,cartera,cartera,multi,tope_cripto=0.25,2026-11-23,2026-11-25,1.064,0.835,biblioteca
-cartera|tope_cripto=0.35,cartera,cartera,multi,tope_cripto=0.35,2026-11-23,2026-11-25,1.054,0.824,biblioteca
-"crypto_trend_vol|dias=100, vol_objetivo=0.3",crypto_trend_vol,crypto_trend_vol,multi,"dias=100, vol_objetivo=0.3",2026-11-23,2026-11-25,1.324,0.941,biblioteca
-"crypto_trend_vol|dias=100, vol_objetivo=0.4",crypto_trend_vol,crypto_trend_vol,multi,"dias=100, vol_objetivo=0.4",2026-11-23,2026-11-25,1.28,0.931,biblioteca
-"crypto_trend_vol|dias=100, vol_objetivo=0.6",crypto_trend_vol,crypto_trend_vol,multi,"dias=100, vol_objetivo=0.6",2026-11-23,2026-11-25,1.243,0.899,biblioteca
-"crypto_trend_vol|dias=200, vol_objetivo=0.3",crypto_trend_vol,crypto_trend_vol,multi,"dias=200, vol_objetivo=0.3",2026-11-23,2026-11-25,1.374,0.867,biblioteca
-"crypto_trend_vol|dias=200, vol_objetivo=0.4",crypto_trend_vol,crypto_trend_vol,multi,"dias=200, vol_objetivo=0.4",2026-11-23,2026-11-25,1.342,0.87,biblioteca
-"crypto_trend_vol|dias=200, vol_objetivo=0.6",crypto_trend_vol,crypto_trend_vol,multi,"dias=200, vol_objetivo=0.6",2026-11-23,2026-11-25,1.326,0.872,biblioteca
-"crypto_trend_vol|dias=50, vol_objetivo=0.3",crypto_trend_vol,crypto_trend_vol,multi,"dias=50, vol_objetivo=0.3",2026-11-23,2026-11-25,1.653,1.263,biblioteca
-"crypto_trend_vol|dias=50, vol_objetivo=0.4",crypto_trend_vol,crypto_trend_vol,multi,"dias=50, vol_objetivo=0.4",2026-11-23,2026-11-25,1.605,1.238,biblioteca
-"crypto_trend_vol|dias=50, vol_objetivo=0.6",crypto_trend_vol,crypto_trend_vol,multi,"dias=50, vol_objetivo=0.6",2026-11-23,2026-11-25,1.552,1.209,biblioteca
-crypto_trend|dias=100,crypto_trend,crypto_trend,multi,dias=100,2026-11-23,2026-11-25,1.339,1.051,biblioteca
-crypto_trend|dias=150,crypto_trend,crypto_trend,multi,dias=150,2026-11-23,2026-11-25,1.413,1.032,biblioteca
-crypto_trend|dias=20,crypto_trend,crypto_trend,multi,dias=20,2026-11-23,2026-11-25,1.552,1.187,biblioteca
-crypto_trend|dias=200,crypto_trend,crypto_trend,multi,dias=200,2026-11-23,2026-11-25,1.361,0.978,biblioteca
-crypto_trend|dias=50,crypto_trend,crypto_trend,multi,dias=50,2026-11-23,2026-11-25,1.653,1.407,biblioteca
-dual_momentum|meses=12,dual_momentum,dual_momentum,multi,meses=12,2026-11-23,2026-11-25,0.232,0.139,biblioteca
-dual_momentum|meses=3,dual_momentum,dual_momentum,multi,meses=3,2026-11-23,2026-11-25,0.312,0.144,biblioteca
-dual_momentum|meses=6,dual_momentum,dual_momentum,multi,meses=6,2026-11-23,2026-11-25,0.309,0.03,biblioteca
-dual_momentum|meses=9,dual_momentum,dual_momentum,multi,meses=9,2026-11-23,2026-11-25,0.323,0.217,biblioteca
-"faber_vol|meses=10, vol_objetivo=0.1",faber_vol,faber_vol,multi,"meses=10, vol_objetivo=0.1",2026-11-23,2026-11-25,0.335,0.293,biblioteca
-"faber_vol|meses=10, vol_objetivo=0.15",faber_vol,faber_vol,multi,"meses=10, vol_objetivo=0.15",2026-11-23,2026-11-25,0.375,0.384,biblioteca
-"faber_vol|meses=10, vol_objetivo=0.2",faber_vol,faber_vol,multi,"meses=10, vol_objetivo=0.2",2026-11-23,2026-11-25,0.385,0.424,biblioteca
-"faber_vol|meses=12, vol_objetivo=0.1",faber_vol,faber_vol,multi,"meses=12, vol_objetivo=0.1",2026-11-23,2026-11-25,0.424,0.352,biblioteca
-"faber_vol|meses=12, vol_objetivo=0.15",faber_vol,faber_vol,multi,"meses=12, vol_objetivo=0.15",2026-11-23,2026-11-25,0.451,0.427,biblioteca
-"faber_vol|meses=12, vol_objetivo=0.2",faber_vol,faber_vol,multi,"meses=12, vol_objetivo=0.2",2026-11-23,2026-11-25,0.455,0.464,biblioteca
-"faber_vol|meses=8, vol_objetivo=0.1",faber_vol,faber_vol,multi,"meses=8, vol_objetivo=0.1",2026-11-23,2026-11-25,0.443,0.405,biblioteca
-"faber_vol|meses=8, vol_objetivo=0.15",faber_vol,faber_vol,multi,"meses=8, vol_objetivo=0.15",2026-11-23,2026-11-25,0.483,0.496,biblioteca
-"faber_vol|meses=8, vol_objetivo=0.2",faber_vol,faber_vol,multi,"meses=8, vol_objetivo=0.2",2026-11-23,2026-11-25,0.498,0.55,biblioteca
-faber|meses=10,faber,faber,multi,meses=10,2026-11-23,2026-11-25,0.429,0.474,biblioteca
-faber|meses=12,faber,faber,multi,meses=12,2026-11-23,2026-11-25,0.472,0.509,biblioteca
-faber|meses=6,faber,faber,multi,meses=6,2026-11-23,2026-11-25,0.518,0.597,biblioteca
-faber|meses=8,faber,faber,multi,meses=8,2026-11-23,2026-11-25,0.535,0.6,biblioteca
-"halloween|entrada=10, salida=4",halloween,halloween,multi,"entrada=10, salida=4",2026-11-23,2026-11-25,0.392,0.248,biblioteca
-"halloween|entrada=10, salida=5",halloween,halloween,multi,"entrada=10, salida=5",2026-11-23,2026-11-25,0.419,0.401,biblioteca
-"halloween|entrada=11, salida=4",halloween,halloween,multi,"entrada=11, salida=4",2026-11-23,2026-11-25,0.412,0.285,biblioteca
-"halloween|entrada=11, salida=5",halloween,halloween,multi,"entrada=11, salida=5",2026-11-23,2026-11-25,0.44,0.443,biblioteca
+"cambio_de_mes|antes=1, despues=2",cambio_de_mes,cambio_de_mes,multi,"antes=1, despues=2",2026-11-23,2026-12-01,0.07,-0.109,biblioteca
+"cambio_de_mes|antes=1, despues=3",cambio_de_mes,cambio_de_mes,multi,"antes=1, despues=3",2026-11-23,2026-12-01,0.073,0.076,biblioteca
+"cambio_de_mes|antes=1, despues=4",cambio_de_mes,cambio_de_mes,multi,"antes=1, despues=4",2026-11-23,2026-12-01,-0.022,0.04,biblioteca
+"cambio_de_mes|antes=2, despues=2",cambio_de_mes,cambio_de_mes,multi,"antes=2, despues=2",2026-11-23,2026-12-01,0.21,0.204,biblioteca
+"cambio_de_mes|antes=2, despues=3",cambio_de_mes,cambio_de_mes,multi,"antes=2, despues=3",2026-11-23,2026-12-01,0.199,0.325,biblioteca
+"cambio_de_mes|antes=2, despues=4",cambio_de_mes,cambio_de_mes,multi,"antes=2, despues=4",2026-11-23,2026-12-01,0.1,0.259,biblioteca
+cartera|tope_cripto=0.15,cartera,cartera,multi,tope_cripto=0.15,2026-11-23,2026-12-01,1.03,0.784,biblioteca
+cartera|tope_cripto=0.25,cartera,cartera,multi,tope_cripto=0.25,2026-11-23,2026-12-01,1.069,0.841,biblioteca
+cartera|tope_cripto=0.35,cartera,cartera,multi,tope_cripto=0.35,2026-11-23,2026-12-01,1.058,0.83,biblioteca
+"crypto_trend_vol|dias=100, vol_objetivo=0.3",crypto_trend_vol,crypto_trend_vol,multi,"dias=100, vol_objetivo=0.3",2026-11-23,2026-12-01,1.323,0.94,biblioteca
+"crypto_trend_vol|dias=100, vol_objetivo=0.4",crypto_trend_vol,crypto_trend_vol,multi,"dias=100, vol_objetivo=0.4",2026-11-23,2026-12-01,1.279,0.93,biblioteca
+"crypto_trend_vol|dias=100, vol_objetivo=0.6",crypto_trend_vol,crypto_trend_vol,multi,"dias=100, vol_objetivo=0.6",2026-11-23,2026-12-01,1.242,0.898,biblioteca
+"crypto_trend_vol|dias=200, vol_objetivo=0.3",crypto_trend_vol,crypto_trend_vol,multi,"dias=200, vol_objetivo=0.3",2026-11-23,2026-12-01,1.373,0.866,biblioteca
+"crypto_trend_vol|dias=200, vol_objetivo=0.4",crypto_trend_vol,crypto_trend_vol,multi,"dias=200, vol_objetivo=0.4",2026-11-23,2026-12-01,1.341,0.87,biblioteca
+"crypto_trend_vol|dias=200, vol_objetivo=0.6",crypto_trend_vol,crypto_trend_vol,multi,"dias=200, vol_objetivo=0.6",2026-11-23,2026-12-01,1.325,0.871,biblioteca
+"crypto_trend_vol|dias=50, vol_objetivo=0.3",crypto_trend_vol,crypto_trend_vol,multi,"dias=50, vol_objetivo=0.3",2026-11-23,2026-12-01,1.652,1.262,biblioteca
+"crypto_trend_vol|dias=50, vol_objetivo=0.4",crypto_trend_vol,crypto_trend_vol,multi,"dias=50, vol_objetivo=0.4",2026-11-23,2026-12-01,1.604,1.237,biblioteca
+"crypto_trend_vol|dias=50, vol_objetivo=0.6",crypto_trend_vol,crypto_trend_vol,multi,"dias=50, vol_objetivo=0.6",2026-11-23,2026-12-01,1.551,1.208,biblioteca
+crypto_trend|dias=100,crypto_trend,crypto_trend,multi,dias=100,2026-11-23,2026-12-01,1.338,1.05,biblioteca
+crypto_trend|dias=150,crypto_trend,crypto_trend,multi,dias=150,2026-11-23,2026-12-01,1.412,1.031,biblioteca
+crypto_trend|dias=20,crypto_trend,crypto_trend,multi,dias=20,2026-11-23,2026-12-01,1.551,1.186,biblioteca
+crypto_trend|dias=200,crypto_trend,crypto_trend,multi,dias=200,2026-11-23,2026-12-01,1.36,0.977,biblioteca
+crypto_trend|dias=50,crypto_trend,crypto_trend,multi,dias=50,2026-11-23,2026-12-01,1.652,1.405,biblioteca
+dual_momentum|meses=12,dual_momentum,dual_momentum,multi,meses=12,2026-11-23,2026-12-01,0.24,0.16,biblioteca
+dual_momentum|meses=3,dual_momentum,dual_momentum,multi,meses=3,2026-11-23,2026-12-01,0.317,0.157,biblioteca
+dual_momentum|meses=6,dual_momentum,dual_momentum,multi,meses=6,2026-11-23,2026-12-01,0.314,0.042,biblioteca
+dual_momentum|meses=9,dual_momentum,dual_momentum,multi,meses=9,2026-11-23,2026-12-01,0.328,0.228,biblioteca
+"faber_vol|meses=10, vol_objetivo=0.1",faber_vol,faber_vol,multi,"meses=10, vol_objetivo=0.1",2026-11-23,2026-12-01,0.34,0.302,biblioteca
+"faber_vol|meses=10, vol_objetivo=0.15",faber_vol,faber_vol,multi,"meses=10, vol_objetivo=0.15",2026-11-23,2026-12-01,0.38,0.395,biblioteca
+"faber_vol|meses=10, vol_objetivo=0.2",faber_vol,faber_vol,multi,"meses=10, vol_objetivo=0.2",2026-11-23,2026-12-01,0.391,0.436,biblioteca
+"faber_vol|meses=12, vol_objetivo=0.1",faber_vol,faber_vol,multi,"meses=12, vol_objetivo=0.1",2026-11-23,2026-12-01,0.428,0.361,biblioteca
+"faber_vol|meses=12, vol_objetivo=0.15",faber_vol,faber_vol,multi,"meses=12, vol_objetivo=0.15",2026-11-23,2026-12-01,0.456,0.437,biblioteca
+"faber_vol|meses=12, vol_objetivo=0.2",faber_vol,faber_vol,multi,"meses=12, vol_objetivo=0.2",2026-11-23,2026-12-01,0.461,0.476,biblioteca
+"faber_vol|meses=8, vol_objetivo=0.1",faber_vol,faber_vol,multi,"meses=8, vol_objetivo=0.1",2026-11-23,2026-12-01,0.449,0.414,biblioteca
+"faber_vol|meses=8, vol_objetivo=0.15",faber_vol,faber_vol,multi,"meses=8, vol_objetivo=0.15",2026-11-23,2026-12-01,0.49,0.506,biblioteca
+"faber_vol|meses=8, vol_objetivo=0.2",faber_vol,faber_vol,multi,"meses=8, vol_objetivo=0.2",2026-11-23,2026-12-01,0.505,0.563,biblioteca
+faber|meses=10,faber,faber,multi,meses=10,2026-11-23,2026-12-01,0.435,0.488,biblioteca
+faber|meses=12,faber,faber,multi,meses=12,2026-11-23,2026-12-01,0.478,0.522,biblioteca
+faber|meses=6,faber,faber,multi,meses=6,2026-11-23,2026-12-01,0.52,0.602,biblioteca
+faber|meses=8,faber,faber,multi,meses=8,2026-11-23,2026-12-01,0.543,0.614,biblioteca
+"halloween|entrada=10, salida=4",halloween,halloween,multi,"entrada=10, salida=4",2026-11-23,2026-12-01,0.399,0.268,biblioteca
+"halloween|entrada=10, salida=5",halloween,halloween,multi,"entrada=10, salida=5",2026-11-23,2026-12-01,0.426,0.42,biblioteca
+"halloween|entrada=11, salida=4",halloween,halloween,multi,"entrada=11, salida=4",2026-11-23,2026-12-01,0.421,0.307,biblioteca
+"halloween|entrada=11, salida=5",halloween,halloween,multi,"entrada=11, salida=5",2026-11-23,2026-12-01,0.448,0.463,biblioteca
 lab_carry_divisas__forex|modo=con_tendencia,lab_carry_divisas__forex,carry_divisas,forex,modo=con_tendencia,2026-11-23,2026-11-29,0.316,0.124,laboratorio
 lab_carry_divisas__forex|modo=ranking,lab_carry_divisas__forex,carry_divisas,forex,modo=ranking,2026-11-23,2026-11-29,0.191,0.315,laboratorio
 lab_carry_divisas__forex|modo=signo,lab_carry_divisas__forex,carry_divisas,forex,modo=signo,2026-11-23,2026-11-29,0.227,0.458,laboratorio
@@ -121,18 +121,18 @@ lab_tendencia_media__materias_primas|dias=50,lab_tendencia_media__materias_prima
 lab_tendencia_media__renta_variable|dias=100,lab_tendencia_media__renta_variable,tendencia_media,renta_variable,dias=100,2026-11-23,2026-11-29,0.477,0.458,laboratorio
 lab_tendencia_media__renta_variable|dias=200,lab_tendencia_media__renta_variable,tendencia_media,renta_variable,dias=200,2026-11-23,2026-11-29,0.538,0.414,laboratorio
 lab_tendencia_media__renta_variable|dias=50,lab_tendencia_media__renta_variable,tendencia_media,renta_variable,dias=50,2026-11-23,2026-11-29,0.35,0.268,laboratorio
-"multi_horizonte|horizontes=(1, 3, 12)",multi_horizonte,multi_horizonte,multi,"horizontes=(1, 3, 12)",2026-11-23,2026-11-25,0.563,0.518,biblioteca
-"multi_horizonte|horizontes=(1, 3, 6, 12)",multi_horizonte,multi_horizonte,multi,"horizontes=(1, 3, 6, 12)",2026-11-23,2026-11-25,0.579,0.529,biblioteca
-"multi_horizonte|horizontes=(3, 6, 12)",multi_horizonte,multi_horizonte,multi,"horizontes=(3, 6, 12)",2026-11-23,2026-11-25,0.607,0.552,biblioteca
-"rsi2|umbral=10, tendencia=150",rsi2,rsi2,multi,"umbral=10, tendencia=150",2026-11-23,2026-11-25,0.116,-0.04,biblioteca
-"rsi2|umbral=10, tendencia=200",rsi2,rsi2,multi,"umbral=10, tendencia=200",2026-11-23,2026-11-25,0.145,-0.029,biblioteca
-"rsi2|umbral=10, tendencia=250",rsi2,rsi2,multi,"umbral=10, tendencia=250",2026-11-23,2026-11-25,0.145,-0.019,biblioteca
-"rsi2|umbral=15, tendencia=150",rsi2,rsi2,multi,"umbral=15, tendencia=150",2026-11-23,2026-11-25,0.157,0.043,biblioteca
-"rsi2|umbral=15, tendencia=200",rsi2,rsi2,multi,"umbral=15, tendencia=200",2026-11-23,2026-11-25,0.146,-0.004,biblioteca
-"rsi2|umbral=15, tendencia=250",rsi2,rsi2,multi,"umbral=15, tendencia=250",2026-11-23,2026-11-25,0.125,-0.052,biblioteca
-"rsi2|umbral=5, tendencia=150",rsi2,rsi2,multi,"umbral=5, tendencia=150",2026-11-23,2026-11-25,0.218,-0.092,biblioteca
-"rsi2|umbral=5, tendencia=200",rsi2,rsi2,multi,"umbral=5, tendencia=200",2026-11-23,2026-11-25,0.151,-0.083,biblioteca
-"rsi2|umbral=5, tendencia=250",rsi2,rsi2,multi,"umbral=5, tendencia=250",2026-11-23,2026-11-25,0.178,-0.029,biblioteca
+"multi_horizonte|horizontes=(1, 3, 12)",multi_horizonte,multi_horizonte,multi,"horizontes=(1, 3, 12)",2026-11-23,2026-12-01,0.569,0.531,biblioteca
+"multi_horizonte|horizontes=(1, 3, 6, 12)",multi_horizonte,multi_horizonte,multi,"horizontes=(1, 3, 6, 12)",2026-11-23,2026-12-01,0.585,0.542,biblioteca
+"multi_horizonte|horizontes=(3, 6, 12)",multi_horizonte,multi_horizonte,multi,"horizontes=(3, 6, 12)",2026-11-23,2026-12-01,0.615,0.568,biblioteca
+"rsi2|umbral=10, tendencia=150",rsi2,rsi2,multi,"umbral=10, tendencia=150",2026-11-23,2026-12-01,0.115,-0.046,biblioteca
+"rsi2|umbral=10, tendencia=200",rsi2,rsi2,multi,"umbral=10, tendencia=200",2026-11-23,2026-12-01,0.145,-0.034,biblioteca
+"rsi2|umbral=10, tendencia=250",rsi2,rsi2,multi,"umbral=10, tendencia=250",2026-11-23,2026-12-01,0.145,-0.023,biblioteca
+"rsi2|umbral=15, tendencia=150",rsi2,rsi2,multi,"umbral=15, tendencia=150",2026-11-23,2026-12-01,0.157,0.038,biblioteca
+"rsi2|umbral=15, tendencia=200",rsi2,rsi2,multi,"umbral=15, tendencia=200",2026-11-23,2026-12-01,0.146,-0.009,biblioteca
+"rsi2|umbral=15, tendencia=250",rsi2,rsi2,multi,"umbral=15, tendencia=250",2026-11-23,2026-12-01,0.125,-0.056,biblioteca
+"rsi2|umbral=5, tendencia=150",rsi2,rsi2,multi,"umbral=5, tendencia=150",2026-11-23,2026-12-01,0.218,-0.092,biblioteca
+"rsi2|umbral=5, tendencia=200",rsi2,rsi2,multi,"umbral=5, tendencia=200",2026-11-23,2026-12-01,0.147,-0.091,biblioteca
+"rsi2|umbral=5, tendencia=250",rsi2,rsi2,multi,"umbral=5, tendencia=250",2026-11-23,2026-12-01,0.175,-0.036,biblioteca
 tac_momentum_horario__acciones|velas=168,tac_momentum_horario__acciones,momentum_horario,tactico_acciones,velas=168,2026-11-23,2026-11-29,0.575,0.375,laboratorio_tactico
 tac_momentum_horario__acciones|velas=24,tac_momentum_horario__acciones,momentum_horario,tactico_acciones,velas=24,2026-11-23,2026-11-29,-0.03,-0.692,laboratorio_tactico
 tac_momentum_horario__acciones|velas=72,tac_momentum_horario__acciones,momentum_horario,tactico_acciones,velas=72,2026-11-23,2026-11-29,0.332,0.228,laboratorio_tactico
@@ -169,14 +169,14 @@ tac_ruptura_tendencia__acciones|velas=60,tac_ruptura_tendencia__acciones,ruptura
 tac_ruptura_tendencia__cripto|velas=120,tac_ruptura_tendencia__cripto,ruptura_tendencia,tactico_cripto,velas=120,2026-11-23,2026-11-29,0.238,0.076,laboratorio_tactico
 tac_ruptura_tendencia__cripto|velas=30,tac_ruptura_tendencia__cripto,ruptura_tendencia,tactico_cripto,velas=30,2026-11-23,2026-11-29,0.162,0.354,laboratorio_tactico
 tac_ruptura_tendencia__cripto|velas=60,tac_ruptura_tendencia__cripto,ruptura_tendencia,tactico_cripto,velas=60,2026-11-23,2026-11-29,0.264,0.333,laboratorio_tactico
-"tsmom|meses=12, largo_corto=False",tsmom,tsmom,multi,"meses=12, largo_corto=False",2026-11-23,2026-11-25,0.379,0.299,biblioteca
-"tsmom|meses=12, largo_corto=True",tsmom,tsmom,multi,"meses=12, largo_corto=True",2026-11-23,2026-11-25,0.185,0.197,biblioteca
-"tsmom|meses=3, largo_corto=False",tsmom,tsmom,multi,"meses=3, largo_corto=False",2026-11-23,2026-11-25,0.453,0.284,biblioteca
-"tsmom|meses=3, largo_corto=True",tsmom,tsmom,multi,"meses=3, largo_corto=True",2026-11-23,2026-11-25,0.258,0.133,biblioteca
-"tsmom|meses=6, largo_corto=False",tsmom,tsmom,multi,"meses=6, largo_corto=False",2026-11-23,2026-11-25,0.413,0.192,biblioteca
-"tsmom|meses=6, largo_corto=True",tsmom,tsmom,multi,"meses=6, largo_corto=True",2026-11-23,2026-11-25,0.224,0.017,biblioteca
-"tsmom|meses=9, largo_corto=False",tsmom,tsmom,multi,"meses=9, largo_corto=False",2026-11-23,2026-11-25,0.431,0.408,biblioteca
-"tsmom|meses=9, largo_corto=True",tsmom,tsmom,multi,"meses=9, largo_corto=True",2026-11-23,2026-11-25,0.246,0.387,biblioteca
+"tsmom|meses=12, largo_corto=False",tsmom,tsmom,multi,"meses=12, largo_corto=False",2026-11-23,2026-12-01,0.386,0.315,biblioteca
+"tsmom|meses=12, largo_corto=True",tsmom,tsmom,multi,"meses=12, largo_corto=True",2026-11-23,2026-12-01,0.189,0.209,biblioteca
+"tsmom|meses=3, largo_corto=False",tsmom,tsmom,multi,"meses=3, largo_corto=False",2026-11-23,2026-12-01,0.456,0.293,biblioteca
+"tsmom|meses=3, largo_corto=True",tsmom,tsmom,multi,"meses=3, largo_corto=True",2026-11-23,2026-12-01,0.257,0.132,biblioteca
+"tsmom|meses=6, largo_corto=False",tsmom,tsmom,multi,"meses=6, largo_corto=False",2026-11-23,2026-12-01,0.416,0.201,biblioteca
+"tsmom|meses=6, largo_corto=True",tsmom,tsmom,multi,"meses=6, largo_corto=True",2026-11-23,2026-12-01,0.224,0.017,biblioteca
+"tsmom|meses=9, largo_corto=False",tsmom,tsmom,multi,"meses=9, largo_corto=False",2026-11-23,2026-12-01,0.436,0.42,biblioteca
+"tsmom|meses=9, largo_corto=True",tsmom,tsmom,multi,"meses=9, largo_corto=True",2026-11-23,2026-12-01,0.248,0.394,biblioteca
 lab_momentum_mensual__cripto_ambos|meses=12,lab_momentum_mensual__cripto_ambos,momentum_mensual,cripto,meses=12,2026-11-25,2026-11-25,0.564,0.248,estudio cortos cripto
 lab_momentum_mensual__cripto_ambos|meses=3,lab_momentum_mensual__cripto_ambos,momentum_mensual,cripto,meses=3,2026-11-25,2026-11-25,0.637,0.163,estudio cortos cripto
 lab_momentum_mensual__cripto_ambos|meses=6,lab_momentum_mensual__cripto_ambos,momentum_mensual,cripto,meses=6,2026-11-25,2026-11-25,0.817,0.266,estudio cortos cripto
