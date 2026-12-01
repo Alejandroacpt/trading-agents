@@ -22,6 +22,7 @@ Modos (config/sistema.yaml -> alpaca.modo):
   - paper:      las envía a la cuenta paper.
 """
 
+import time
 from datetime import datetime, timezone
 
 from src.broker.alpaca import es_cripto, normalizar
@@ -127,11 +128,33 @@ def es_orden_stop(o: dict) -> bool:
     return str(o.get("client_order_id", "")).startswith(PREFIJO_STOP)
 
 
+ESTADOS_CERRADA = {"canceled", "cancelled", "filled", "expired", "rejected", "done_for_day", "replaced"}
+_dormir = time.sleep
+
+
+def esperar_cancelaciones(cliente, ids: list[str], espera_max: float = 20, pausa: float = 1) -> None:
+    """Espera (como mucho espera_max segundos) a que Alpaca termine de cancelar esas órdenes."""
+    if not ids or not hasattr(cliente, "orden"):
+        return
+    pendientes, esperado = set(ids), 0.0
+    while pendientes and esperado < espera_max:
+        for oid in list(pendientes):
+            try:
+                if str(cliente.orden(oid).get("status", "")).lower() in ESTADOS_CERRADA:
+                    pendientes.discard(oid)
+            except Exception:  # noqa: BLE001 - si no se puede consultar, se da por cerrada
+                pendientes.discard(oid)
+        if pendientes:
+            _dormir(pausa)
+            esperado += pausa
+
+
 def ejecutar(ordenes: list[dict], cliente, modo: str, universo: list[str]) -> list[dict]:
     """Cancela pendientes y envía las órdenes. Devuelve el resultado de cada una."""
     gestionados = {normalizar(t.replace("-", "/")) for t in universo}
     lado = {normalizar(o["activo"]): ("sell" if o["accion"] in ("cerrar", "vender") else "buy") for o in ordenes}
     ya_pendientes = set()
+    stops_cancelados = []
     if modo == "paper":
         # Una orden que sigue pendiente (p. ej. con la bolsa cerrada) y va en el mismo sentido se
         # mantiene: no se cancela y se reenvía en cada pasada. El resto de pendientes se cancela.
@@ -146,11 +169,16 @@ def ejecutar(ordenes: list[dict], cliente, modo: str, universo: list[str]) -> li
                 # con la cantidad nueva, cuando la compra se haya ejecutado.
                 if lado.get(simbolo) in ("sell", "buy"):
                     cliente.cancelar(o["id"])
+                    stops_cancelados.append(o["id"])
                 continue
             if o.get("side") and lado.get(simbolo) == o["side"]:
                 ya_pendientes.add(simbolo)
             else:
                 cliente.cancelar(o["id"])
+
+    # La cancelación en Alpaca no es instantánea (el stop pasa por «pending_cancel»): si se compra
+    # antes de que termine, Alpaca sigue viendo la venta abierta y rechaza la compra.
+    esperar_cancelaciones(cliente, stops_cancelados)
 
     marca = datetime.now(timezone.utc).strftime("%Y%m%d%H%M")
     resultados = []
@@ -166,7 +194,13 @@ def ejecutar(ordenes: list[dict], cliente, modo: str, universo: list[str]) -> li
                 elif o["accion"] == "vender":
                     resp = cliente.vender_cantidad(o["activo"], o["cantidad"], ref)
                 else:
-                    resp = cliente.comprar_importe(o["activo"], o["importe"], ref)
+                    try:
+                        resp = cliente.comprar_importe(o["activo"], o["importe"], ref)
+                    except Exception as e:  # noqa: BLE001
+                        if "wash trade" not in str(e):
+                            raise
+                        _dormir(5)  # la cancelación del stop aún no había terminado: un reintento
+                        resp = cliente.comprar_importe(o["activo"], o["importe"], ref + "r")
                 r["estado"] = resp.get("status", "enviada")
                 r["order_id"] = resp.get("id", "")
             except Exception as e:  # noqa: BLE001 - una orden fallida no debe parar las demás

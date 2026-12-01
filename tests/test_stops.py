@@ -91,3 +91,44 @@ def test_sincronizar_no_pone_stop_con_compra_pendiente():
     c = Cliente()
     ejecucion.sincronizar_stops(c, deseados, abiertas)
     assert c.puestos == []                           # se pondrá cuando la compra se ejecute
+
+
+def test_ejecutar_espera_a_que_termine_la_cancelacion_del_stop(monkeypatch):
+    """Alpaca cancela de forma asíncrona: hay que esperar a «canceled» antes de comprar."""
+    monkeypatch.setattr(ejecucion, "_dormir", lambda s: None)
+
+    class C(Cliente):
+        consultas = 0
+
+        def ordenes_abiertas(self):
+            return [{"id": "s1", "symbol": "XLF", "client_order_id": "ta-stop-1", "side": "sell"}]
+
+        def orden(self, oid):
+            C.consultas += 1
+            return {"status": "pending_cancel" if C.consultas < 3 else "canceled"}
+
+        def comprar_importe(self, t, importe, ref=""):
+            assert C.consultas >= 3, "compra enviada antes de terminar la cancelación"
+            return {"id": "b", "status": "accepted"}
+
+    res = ejecucion.ejecutar([{"activo": "XLF", "accion": "comprar", "importe": 100}], C(), "paper", ["XLF"])
+    assert res[0]["estado"] == "accepted"
+
+
+def test_ejecutar_reintenta_una_vez_si_alpaca_ve_wash_trade(monkeypatch):
+    monkeypatch.setattr(ejecucion, "_dormir", lambda s: None)
+
+    class C(Cliente):
+        intentos = 0
+
+        def ordenes_abiertas(self):
+            return []
+
+        def comprar_importe(self, t, importe, ref=""):
+            C.intentos += 1
+            if C.intentos == 1:
+                raise RuntimeError("403: potential wash trade detected. use complex orders")
+            return {"id": "b", "status": "accepted"}
+
+    res = ejecucion.ejecutar([{"activo": "XLY", "accion": "comprar", "importe": 100}], C(), "paper", ["XLY"])
+    assert C.intentos == 2 and res[0]["estado"] == "accepted"
