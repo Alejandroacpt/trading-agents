@@ -1,10 +1,10 @@
-# Panel del sistema · 02/12/2026 09:06 UTC
+# Panel del sistema · 02/12/2026 23:59 UTC
 
 ## Cartera
 
 | Cartera total | Aportado | Resultado | Caída desde máximo | Fase |
 |---|---|---|---|---|
-| **1.100 €** | 1.100 € | 0 € (+0,0 %) | -0,4 % | agresiva: 30% táctico / 70% estructural |
+| **1.103 €** | 1.100 € | 3 € (+0,3 %) | -0,1 % | agresiva: 30% táctico / 70% estructural |
 
 ![Cartera](panel/cartera.png)
 
@@ -14,30 +14,32 @@ Próximas aportaciones: 100 € el día 1 de cada mes. Siguiente fase al superar
 
 | Motor | Valor | Kill-switch | Estrategias |
 |---|---|---|---|
-| ⚡ Táctico (paper) | 1.100 € | NORMAL | Momentum con tendencia diaria (media sesión) (observacion) |
+| ⚡ Táctico (paper) | 1.103 € | NORMAL | Momentum con tendencia diaria (media sesión) (observacion) |
 | 🧱 Estructural | 0 € | NORMAL | Tendencia en cripto + control de volatilidad (aprobada) |
 
 ## Posiciones
 
 | Activo | Importe | Entrada | Stop | Resultado | Desde |
 |---|---|---|---|---|---|
-| ⚡ XLF | 269 € | 56.98 | 54.76 | -0,3 % | 2026-11-27 |
-| ⚡ XLY | 284 € | 117.90 | 113.40 | +3,0 % | 2026-11-24 |
-| ⚡ XLRE | 278 € | 43.32 | 42.30 | +0,6 % | 2026-11-24 |
+| ⚡ XLF | 270 € | 56.98 | 54.76 | +0,4 % | 2026-11-27 |
+| ⚡ XLI | 89 € | 171.37 | 163.48 | -0,3 % | 2026-12-02 |
+| ⚡ XLY | 284 € | 117.90 | 114.24 | +2,9 % | 2026-11-24 |
+| ⚡ XLRE | 279 € | 43.32 | 42.30 | +1,1 % | 2026-11-24 |
 | ⚡ AMZN | 180 € | 260.43 | 236.44 | +0,8 % | 2026-12-01 |
 
-**Stops reales en Alpaca:** XLF 54.76, XLY 113.40, XLRE 42.30
+**Stops reales en Alpaca:** XLF 54.76, XLY 114.24, XLRE 42.30, AMZN 236.44
 
 ## Cuenta paper (Alpaca)
 
-Capital gestionado 1,198 $ · posiciones 907 $ · actualizado 2026-12-02 09:06 UTC
+Capital gestionado 1,196 $ · posiciones 1,202 $ · actualizado 2026-12-02 23:59 UTC
 
 | Activo | Real | Objetivo | Diferencia |
 |---|---|---|---|
-| AMZN | +0,0 % | +16,4 % | -16,4 % ⚠️ |
-| XLF | +24,4 % | +24,4 % | -0,0 % |
-| XLRE | +25,4 % | +25,2 % | +0,2 % |
-| XLY | +25,9 % | +25,8 % | +0,1 % |
+| AMZN | +16,2 % | +16,3 % | -0,1 % |
+| XLF | +24,6 % | +24,5 % | +0,0 % |
+| XLI | +8,1 % | +8,1 % | +0,1 % |
+| XLRE | +25,6 % | +25,3 % | +0,3 % |
+| XLY | +26,0 % | +25,8 % | +0,2 % |
 
 ## Estrategias en vivo (último auditor)
 
@@ -50,14 +52,14 @@ Capital gestionado 1,198 $ · posiciones 907 $ · actualizado 2026-12-02 09:06 U
 
 | Fecha (UTC) | Activo | Acción | Importe | Estado |
 |---|---|---|---|---|
-| 2026-12-01 14:45 | XLF | comprar | 107 $ | error |
 | 2026-12-01 14:45 | XLRE | comprar | 110 $ | error |
 | 2026-12-01 14:45 | XLY | comprar | 111 $ | error |
 | 2026-12-01 14:49 | XLF | comprar | 107 $ | filled |
 | 2026-12-01 14:49 | XLRE | comprar | 111 $ | filled |
 | 2026-12-01 14:49 | XLY | comprar | 111 $ | filled |
 | 2026-12-01 19:58 | JNJ | cerrar | 289 $ | filled |
-| 2026-12-01 21:57 | AMZN | comprar | 197 $ | accepted |
+| 2026-12-01 21:57 | AMZN | comprar | 197 $ | filled |
+| 2026-12-02 19:56 | XLI | comprar | 97 $ | filled |
 
 ## Investigación
 

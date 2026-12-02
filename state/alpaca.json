@@ -1,13 +1,13 @@
 {
   "modo": "paper",
   "fuente_capital": "presupuesto",
-  "capital_gestionado_usd": 1200.51,
-  "equity_cuenta_usd": 99997.24,
-  "valor_posiciones_usd": 1202.99,
+  "capital_gestionado_usd": 1196.43,
+  "equity_cuenta_usd": 99995.94,
+  "valor_posiciones_usd": 1201.69,
   "posiciones": {
-    "AMZN": 194.82,
-    "XLF": 293.99,
-    "XLI": 97.44,
+    "AMZN": 193.72,
+    "XLF": 293.86,
+    "XLI": 97.38,
     "XLRE": 305.86,
     "XLY": 310.88
   },
@@ -15,29 +15,29 @@
     "AMZN": {
       "qty": 0.743358,
       "avg_entry_price": 265.0,
-      "current_price": 262.0802,
-      "market_value": 194.819542,
+      "current_price": 260.6,
+      "market_value": 193.719222,
       "cost_basis": 196.99,
-      "unrealized_pl": -2.170458,
-      "unrealized_plpc": -0.01102
+      "unrealized_pl": -3.270778,
+      "unrealized_plpc": -0.0166
     },
     "XLF": {
       "qty": 5.139636,
       "avg_entry_price": 57.099374,
-      "current_price": 57.2,
-      "market_value": 293.987181,
+      "current_price": 57.1744,
+      "market_value": 293.855607,
       "cost_basis": 293.47,
-      "unrealized_pl": 0.517181,
-      "unrealized_plpc": 0.00176
+      "unrealized_pl": 0.385607,
+      "unrealized_plpc": 0.00131
     },
     "XLI": {
       "qty": 0.569854,
       "avg_entry_price": 170.886,
-      "current_price": 171.0,
-      "market_value": 97.444963,
+      "current_price": 170.88,
+      "market_value": 97.376581,
       "cost_basis": 97.38,
-      "unrealized_pl": 0.064963,
-      "unrealized_plpc": 0.00067
+      "unrealized_pl": -0.003419,
+      "unrealized_plpc": -4e-05
     },
     "XLRE": {
       "qty": 6.984586,
@@ -58,8 +58,8 @@
       "unrealized_plpc": 0.02492
     }
   },
-  "eurusd": 1.088293,
-  "actualizado": "2026-12-02T21:58+00:00",
+  "eurusd": 1.084599,
+  "actualizado": "2026-12-02T23:59+00:00",
   "historial": [
     [
       "2026-11-24",
@@ -95,7 +95,7 @@
     ],
     [
       "2026-12-02",
-      99997.24
+      99995.94
     ]
   ],
   "incluye_tactico": true,
