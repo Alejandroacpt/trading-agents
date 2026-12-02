@@ -63,4 +63,4 @@ fecha_utc,tipo,activo,accion,importe,moneda,peso_antes,peso_despues,precio_ref,e
 2026-12-01T14:49+00:00,orden,XLY,comprar,111.34,USD,,,119.69,filled,1aa25992-f7d7-4695-a9dd-c7bd1d2fe964,120.176,0.926391292,0.00406,,modo paper,2026-12-01T14:49:04
 2026-12-01T19:58+00:00,orden,JNJ,cerrar,289.45,USD,,,268.33,filled,dcb2df46-b849-4533-93e9-804f42f7a1f7,266.41,1.086411294,0.00716,,modo paper,2026-12-01T19:58:01
 2026-12-01T21:57+00:00,orden,AMZN,comprar,197.0,USD,,,265.7,filled,5cb6bcb8-1902-4d7e-8d24-81f5c896cc5c,265.0,0.74335849,-0.00263,,modo paper,2026-12-02T14:30:01
-2026-12-02T19:56+00:00,orden,XLI,comprar,97.39,USD,,,,pending_new,2d93ee0b-b6d1-4873-84d8-c7f4032778dd,,,,,modo paper,
+2026-12-02T19:56+00:00,orden,XLI,comprar,97.39,USD,,,170.78,filled,2d93ee0b-b6d1-4873-84d8-c7f4032778dd,170.886,0.569853586,0.00062,,modo paper,2026-12-02T19:56:57
