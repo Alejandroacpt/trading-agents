@@ -1,4 +1,9 @@
 {
-  "revisado": "2026-12-02T06:46+00:00",
-  "activos": {}
+  "revisado": "2026-12-02T10:59+00:00",
+  "activos": {
+    "tactico": {
+      "texto": "Escáner táctico: sin ejecutarse desde hace 6 h (último: 02/12 04:45 UTC)",
+      "avisado": "2026-12-02T10:59:19.245792+00:00"
+    }
+  }
 }
