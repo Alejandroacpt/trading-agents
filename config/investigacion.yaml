@@ -8,6 +8,10 @@
 # En el laboratorio: laboratorio.ohlc_mercado("acciones", extra=True)
 # ==========================================================
 acciones:
+  # Índices mundiales para el núcleo de la cartera (estudio del 3 dic 2026)
+  - ACWI   # iShares MSCI ACWI (desarrollados + emergentes)
+  - URTH   # iShares MSCI World (solo desarrollados)
+  - VT     # Vanguard Total World (FTSE Global All Cap)
   # ETFs apalancados x3 (muy volátiles: solo con filtro de tendencia y stop)
   - TQQQ   # Nasdaq-100 x3
   - UPRO   # S&P 500 x3
