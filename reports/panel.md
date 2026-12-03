@@ -1,4 +1,4 @@
-# Panel del sistema · 02/12/2026 23:59 UTC
+# Panel del sistema · 03/12/2026 09:16 UTC
 
 ## Cartera
 
@@ -27,19 +27,19 @@ Próximas aportaciones: 100 € el día 1 de cada mes. Siguiente fase al superar
 | ⚡ XLRE | 279 € | 43.32 | 42.30 | +1,1 % | 2026-11-24 |
 | ⚡ AMZN | 180 € | 260.43 | 236.44 | +0,8 % | 2026-12-01 |
 
-**Stops reales en Alpaca:** XLF 54.76, XLY 114.24, XLRE 42.30, AMZN 236.44
+**Stops reales en Alpaca:** XLF 54.76, XLI 163.48, XLY 114.24, XLRE 42.30, AMZN 236.44
 
 ## Cuenta paper (Alpaca)
 
-Capital gestionado 1,196 $ · posiciones 1,202 $ · actualizado 2026-12-02 23:59 UTC
+Capital gestionado 1,198 $ · posiciones 1,201 $ · actualizado 2026-12-03 09:16 UTC
 
 | Activo | Real | Objetivo | Diferencia |
 |---|---|---|---|
 | AMZN | +16,2 % | +16,3 % | -0,1 % |
-| XLF | +24,6 % | +24,5 % | +0,0 % |
-| XLI | +8,1 % | +8,1 % | +0,1 % |
-| XLRE | +25,6 % | +25,3 % | +0,3 % |
-| XLY | +26,0 % | +25,8 % | +0,2 % |
+| XLF | +24,4 % | +24,5 % | -0,1 % |
+| XLI | +8,2 % | +8,1 % | +0,1 % |
+| XLRE | +25,5 % | +25,3 % | +0,2 % |
+| XLY | +25,9 % | +25,8 % | +0,2 % |
 
 ## Estrategias en vivo (último auditor)
 
