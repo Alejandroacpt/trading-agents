@@ -136,14 +136,15 @@ def test_transferir_saca_liquidez_sin_tocar_lo_invertido():
     assert v["valor"] == 0.0 and v["pesos_derivados"] == {} and v["drawdown"] == 0.0
 
 
-def test_objetivo_combinado_escala_el_tactico_con_la_transferencia_pendiente():
+def test_objetivo_combinado_la_transferencia_pendiente_no_amplia_posiciones():
+    """El dinero que llega de la bolsa común queda en liquidez: la posición sigue con sus 175 €."""
     from src.agents import ejecucion
     est = {"virtual": {"valor": 0.0}, "cartera": {}}
     tac = {"valor_total_eur": 700.0, "posiciones": {"a": {"activo": "XLF", "importe_eur": 175.0, "estrategia": "s"}},
            "pendientes": {}}
     pesos, total = ejecucion.objetivo_combinado(est, tac, True, transferencia_pendiente=300.0)
     assert total == 1000.0
-    assert abs(pesos["XLF"] - 0.25) < 1e-12        # 175 € x (1000/700) = 250 € = 25 % del total
+    assert abs(pesos["XLF"] * total - 175.0) < 1e-9
 
 
 def test_sin_cierres_forzados_la_devolucion_no_reduce_posiciones():

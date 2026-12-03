@@ -184,12 +184,13 @@ def main() -> int:
         velas_mercado = laboratorio.velas_de(fam, mercado)
         for pos in res.abiertas:
             clave = f"{eid}|{pos['activo']}|{pos['entrada']}"
-            # Bolsa común sin cierres forzados: cada posición guarda las unidades del fondo con que
-            # se dimensionó. Si entra dinero (aportación o traspaso de la cripto), crece como antes;
-            # si la cripto pide dinero de vuelta, NO se reduce: solo se le pasa la liquidez libre y lo
-            # que vayan liberando las posiciones al cerrarse por sus propios stops y salidas.
+            # Cada posición guarda las unidades del fondo con que se dimensionó al abrirse y ya no
+            # cambia de tamaño: ni crece si entra dinero (aportación o traspaso de la cripto) ni se
+            # reduce si la cripto pide dinero de vuelta. El dinero nuevo queda en liquidez para las
+            # siguientes entradas, que se dimensionan por riesgo como en el backtest (que no tiene
+            # aportaciones). Antes crecían en proporción: el 1 dic se amplió JNJ 5 h antes de venderla.
             previa = (previo.get("posiciones") or {}).get(clave) or {}
-            base = max(float(previa.get("unidades_base", 0.0)), unidades[eid]) if previa else unidades[eid]
+            base = float(previa.get("unidades_base") or 0.0) or unidades[eid]
             importe = pos["peso"] * liquidativo[eid] * base
             estado["posiciones"][clave] = {**pos, "entrada": str(pos["entrada"]), "estrategia": eid,
                                            "importe_eur": round(importe, 2), "unidades_base": base}

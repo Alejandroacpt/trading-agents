@@ -42,8 +42,8 @@ def objetivo_combinado(estructural: dict, tactico: dict | None, incluir_tactico:
     - Táctico: posiciones abiertas + compras pendientes (se ejecutan en la
       próxima apertura) - ventas pendientes.
     - transferencia_pendiente: euros de la bolsa común que el estructural ya ha
-      soltado (o pedido) y el táctico aún no ha aplicado: sus importes se
-      escalan en proporción, para que la suma siga siendo la cartera total.
+      soltado (o pedido) y el táctico aún no ha aplicado: cuentan como liquidez
+      del táctico; las posiciones abiertas no cambian de tamaño.
     """
     importes: dict[str, float] = {}
     v_est = float(estructural["virtual"]["valor"])
@@ -52,9 +52,9 @@ def objetivo_combinado(estructural: dict, tactico: dict | None, incluir_tactico:
     v_tac = 0.0
     if tactico and incluir_tactico:
         v_tac = float(tactico.get("valor_total_eur", 0.0))
-        # Dinero que entra: las posiciones crecen en proporción (como una aportación).
-        # Dinero que sale hacia la cripto: sale de la liquidez libre, las posiciones no se tocan.
-        escala = (v_tac + transferencia_pendiente) / v_tac if v_tac > 0 and transferencia_pendiente > 0 else 1.0
+        # Las posiciones abiertas no cambian de tamaño con el dinero que entra o sale de la bolsa
+        # común: el dinero nuevo queda en liquidez para las siguientes entradas.
+        escala = 1.0
         v_tac += transferencia_pendiente
         tac: dict[tuple, float] = {}
         for p in tactico.get("posiciones", {}).values():
