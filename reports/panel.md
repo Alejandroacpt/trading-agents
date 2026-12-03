@@ -1,12 +1,10 @@
-# Panel del sistema · 03/12/2026 12:05 UTC
-
-> 🚨 **Vigilante:** Escáner táctico: sin ejecutarse desde hace 6 h (último: 03/12 04:50 UTC)
+# Panel del sistema · 03/12/2026 23:52 UTC
 
 ## Cartera
 
 | Cartera total | Aportado | Resultado | Caída desde máximo | Fase |
 |---|---|---|---|---|
-| **1.103 €** | 1.100 € | 3 € (+0,3 %) | -0,1 % | agresiva: 30% núcleo / 21% táctico / 49% estructural |
+| **1.098 €** | 1.100 € | -2 € (-0,2 %) | -0,7 % | agresiva: 30% núcleo / 21% táctico / 49% estructural |
 
 ![Cartera](panel/cartera.png)
 
@@ -16,32 +14,32 @@ Próximas aportaciones: 200 € el día 1 de cada mes. Siguiente fase al superar
 
 | Motor | Valor | Kill-switch | Estrategias |
 |---|---|---|---|
-| ⚡ Táctico (paper) | 1.103 € | NORMAL | Momentum con tendencia diaria (media sesión) (observacion) |
+| ⚡ Táctico (paper) | 1.098 € | NORMAL | Momentum con tendencia diaria (media sesión) (observacion) |
 | 🧱 Estructural | 0 € | NORMAL | Tendencia en cripto + control de volatilidad (aprobada) |
-| 🧭 Núcleo (VT) | 0 € | - | Índice mundial, objetivo 30% de la cartera (espera 331 € de posiciones que se cierren) |
+| 🧭 Núcleo (VT) | 0 € | - | Índice mundial, objetivo 30% de la cartera (espera 329 € de posiciones que se cierren) |
 
 ## Posiciones
 
 | Activo | Importe | Entrada | Stop | Resultado | Desde |
 |---|---|---|---|---|---|
-| ⚡ XLF | 270 € | 56.98 | 54.76 | +0,4 % | 2026-11-27 |
-| ⚡ XLI | 89 € | 171.37 | 163.48 | -0,3 % | 2026-12-02 |
-| ⚡ XLY | 284 € | 117.90 | 114.24 | +2,9 % | 2026-11-24 |
-| ⚡ XLRE | 279 € | 43.32 | 42.30 | +1,1 % | 2026-11-24 |
-| ⚡ AMZN | 180 € | 260.43 | 236.44 | +0,8 % | 2026-12-01 |
+| ⚡ XLF | 268 € | 56.98 | 54.76 | -0,7 % | 2026-11-27 |
+| ⚡ XLI | 90 € | 171.37 | 164.74 | +0,5 % | 2026-12-02 |
+| ⚡ XLY | 283 € | 117.90 | 115.15 | +2,4 % | 2026-11-24 |
+| ⚡ XLRE | 280 € | 43.32 | 42.30 | +1,4 % | 2026-11-24 |
+| ⚡ AMZN | 178 € | 260.43 | 236.44 | -0,7 % | 2026-12-01 |
 
-**Stops reales en Alpaca:** XLF 54.76, XLI 163.48, XLY 114.24, XLRE 42.30, AMZN 236.44
+**Stops reales en Alpaca:** XLF 54.76, XLI 164.74, XLY 115.15, XLRE 42.30, AMZN 236.44
 
 ## Cuenta paper (Alpaca)
 
-Capital gestionado 1,198 $ · posiciones 1,194 $ · actualizado 2026-12-03 12:05 UTC
+Capital gestionado 1,187 $ · posiciones 1,196 $ · actualizado 2026-12-03 23:52 UTC
 
 | Activo | Real | Objetivo | Diferencia |
 |---|---|---|---|
-| AMZN | +16,0 % | +16,3 % | -0,3 % |
-| XLF | +24,1 % | +24,5 % | -0,4 % |
-| XLI | +8,2 % | +8,1 % | +0,1 % |
-| XLRE | +25,5 % | +25,3 % | +0,1 % |
+| AMZN | +16,2 % | +16,2 % | +0,0 % |
+| XLF | +24,5 % | +24,4 % | +0,1 % |
+| XLI | +8,3 % | +8,2 % | +0,1 % |
+| XLRE | +25,8 % | +25,5 % | +0,3 % |
 | XLY | +25,9 % | +25,8 % | +0,2 % |
 
 ## Estrategias en vivo (último auditor)
@@ -66,7 +64,7 @@ Capital gestionado 1,198 $ · posiciones 1,194 $ · actualizado 2026-12-03 12:05
 
 ## Investigación
 
-- Pruebas acumuladas (listón del Sharpe deflactado): **231**
+- Pruebas acumuladas (listón del Sharpe deflactado): **237**
 - Ideas cribadas: 16 · pasaron el cribado: 1
 - Últimas fichas: [patrones_graficos](../research/fichas/patrones_graficos.md), [2026-11-28-vaa-g4](../research/fichas/2026-11-28-vaa-g4.md), [2026-11-28-momentum-transversal-cripto](../research/fichas/2026-11-28-momentum-transversal-cripto.md), [2026-11-26-propuesta-sma200-apalancados](../research/fichas/2026-11-26-propuesta-sma200-apalancados.md), [2026-11-26-cortos-cripto-corto_ruptura_bajista](../research/fichas/2026-11-26-cortos-cripto-corto_ruptura_bajista.md)
 - Informes: [laboratorio](laboratorio/ultimo.md) · [laboratorio táctico](laboratorio/tactico.md) · [auditor](auditor/ultimo.md) · [señales](senales.md)
