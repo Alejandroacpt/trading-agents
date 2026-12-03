@@ -139,6 +139,9 @@ def main() -> int:
     for p in (tac.get("posiciones") or {}).values():
         filas.append(f"| ⚡ {p['activo']} | {_eur(p['importe_eur'])} | {p['precio_entrada']:.2f} | {p['stop']:.2f} | "
                      f"{_pct(p.get('cierre', p['precio_entrada']) / p['precio_entrada'] - 1)} | {str(p['entrada'])[:10]} |")
+    nuc = tac.get("nucleo") or {}
+    if float(nuc.get("importe_eur", 0) or 0) > 0:
+        filas.append(f"| 🧭 {nuc['activo']} (núcleo) | {_eur(nuc['importe_eur'])} | - | - | - | - |")
     v_est = (est.get("virtual") or {}).get("valor", 0)
     for a, w in (est.get("cartera") or {}).items():
         ref = (est.get("precios_ref") or {}).get(a)

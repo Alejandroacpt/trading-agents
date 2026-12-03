@@ -157,3 +157,17 @@ def test_sin_cierres_forzados_la_devolucion_no_reduce_posiciones():
     pesos, total = ejecucion.objetivo_combinado(est, tac, True, transferencia_pendiente=-300.0)
     assert total == 700.0
     assert abs(pesos["XLF"] * total - 600.0) < 1e-9       # la posición conserva sus 600 €
+
+
+def test_objetivo_combinado_incluye_el_nucleo():
+    """La liquidez libre del táctico invertida en el índice forma parte de la cartera objetivo."""
+    from src.agents import ejecucion
+    est = {"virtual": {"valor": 0.0}, "cartera": {}}
+    tac = {"valor_total_eur": 1000.0,
+           "posiciones": {"a": {"activo": "XLF", "importe_eur": 250.0, "estrategia": "s"},
+                          "b": {"activo": "SPY", "importe_eur": 200.0, "estrategia": "s"}},
+           "pendientes": {}, "nucleo": {"activo": "SPY", "importe_eur": 530.0, "precio": 700.0}}
+    pesos, total = ejecucion.objetivo_combinado(est, tac, True)
+    assert total == 1000.0
+    assert abs(pesos["SPY"] * total - 730.0) < 1e-9      # posición táctica + núcleo
+    assert abs(pesos["XLF"] * total - 250.0) < 1e-9

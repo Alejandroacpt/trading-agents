@@ -66,6 +66,10 @@ def objetivo_combinado(estructural: dict, tactico: dict | None, incluir_tactico:
                 tac[k] = tac.get(k, 0.0) + float(p.get("importe_eur", 0.0))
             else:
                 tac[k] = 0.0
+        nucleo = tactico.get("nucleo") or {}
+        if float(nucleo.get("importe_eur", 0.0) or 0.0) > 0:
+            k = ("nucleo", ticker_comun(nucleo["activo"]))
+            tac[k] = tac.get(k, 0.0) + float(nucleo["importe_eur"])
         for (_, t), x in tac.items():
             importes[t] = importes.get(t, 0.0) + x * max(escala, 0.0)
     total = v_est + v_tac
