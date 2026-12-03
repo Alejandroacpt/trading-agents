@@ -116,9 +116,10 @@ def main() -> int:
         "|---|---|---|---|---|",
         f"| **{_eur(t.get('valor', 0))}** | {_eur(aportado_hoy)} | {_eur(t.get('valor', 0) - aportado_hoy)} "
         f"({_pct((t.get('valor', 0) - aportado_hoy) / aportado_hoy if aportado_hoy else 0)}) | {_pct(t.get('drawdown', 0))} "
-        f"| {tramo.get('nombre', fase)}: {reparto['tactico']:.0%} táctico / {reparto['estructural']:.0%} estructural |",
+        f"| {tramo.get('nombre', fase)}: " + (f"{reparto.get('nucleo', 0):.0%} núcleo / " if reparto.get("nucleo") else "")
+        + f"{reparto['tactico']:.0%} táctico / {reparto['estructural']:.0%} estructural |",
         "", f"![Cartera]({img})", "",
-        f"Próximas aportaciones: {_eur(conf_cap.get('aportacion_mensual_eur', 0))} el día {conf_cap.get('dia_aportacion', 1)} de cada mes. "
+        f"Próximas aportaciones: {_eur(gestor_capital.importe_aportacion(conf_cap, '9999-12-31'))} el día {conf_cap.get('dia_aportacion', 1)} de cada mes. "
         f"Siguiente fase al superar {_eur(tramo['hasta_eur'])} durante {sistema['fases']['histeresis_dias']} días."
         if tramo.get("hasta_eur") else "", "",
     ]
@@ -131,6 +132,11 @@ def main() -> int:
     L.append(f"| ⚡ Táctico ({conf_tac.get('modo')}) | {_eur(tac.get('valor_total_eur', 0))} | {ks_tac} | {est_tac or 'ninguna'} |")
     est_est = ", ".join(f"{POR_ID[c['id']]['nombre']} ({c['estado']})" for c in sistema["estrategias"])
     L.append(f"| 🧱 Estructural | {_eur((est.get('virtual') or {}).get('valor', 0))} | {est.get('kill_switch', '-')} | {est_est} |")
+    nuc = cap.get("nucleo") or {}
+    if nuc.get("activo"):
+        espera = cap.get("reclamo_nucleo_eur", 0) or 0
+        L.append(f"| 🧭 Núcleo ({nuc['activo']}) | {_eur(nuc.get('valor_eur', 0))} | - | Índice mundial, objetivo "
+                 f"{reparto.get('nucleo', 0):.0%} de la cartera" + (f" (espera {_eur(espera)} de posiciones que se cierren)" if espera else "") + " |")
     L.append("")
 
     # Posiciones

@@ -157,3 +157,54 @@ def test_sin_cierres_forzados_la_devolucion_no_reduce_posiciones():
     pesos, total = ejecucion.objetivo_combinado(est, tac, True, transferencia_pendiente=-300.0)
     assert total == 700.0
     assert abs(pesos["XLF"] * total - 600.0) < 1e-9       # la posición conserva sus 600 €
+
+
+def test_aportaciones_por_tramos():
+    from src.agents import capital as c
+    conf = {"inicial_eur": 1000, "primera_aportacion": "2026-12-01", "dia_aportacion": 1,
+            "aportaciones_mensuales": [{"desde": "2026-12-01", "importe_eur": 100},
+                                       {"desde": "2027-01-01", "importe_eur": 200}]}
+    assert c.aportaciones(conf, "2027-02-15") == [("2026-12-01", 100.0), ("2027-01-01", 200.0), ("2027-02-01", 200.0)]
+    assert c.capital_aportado(conf, "2027-02-15") == 1500.0
+    assert c.capital_aportado(conf, "2026-12-15") == 1100.0          # no cambia lo ya aportado
+
+
+def test_reparto_con_nucleo():
+    from src.agents import capital as c
+    fases = [{"hasta_eur": 5000, "tactico": 0.3, "estructural": 0.7}]
+    r = c.reparto(fases, 0, 0.3)
+    assert abs(r["nucleo"] - 0.3) < 1e-12 and abs(r["tactico"] - 0.21) < 1e-12 and abs(r["estructural"] - 0.49) < 1e-12
+
+
+def test_peso_nucleo_por_tramo_con_histeresis():
+    from src.agents import capital as c
+    sistema = {"capital": {"inicial_eur": 1000},
+               "nucleo": {"activo": "VT", "tramos": [{"hasta_eur": 10000, "peso": 0.3}, {"hasta_eur": None, "peso": 0.5}]}}
+    estado = {}
+    assert c.peso_nucleo(sistema, estado) == 0.3
+    sub = estado.setdefault("nucleo_tramo", {})
+    for d in range(1, 21):
+        c.actualizar_fase(sub, c.tramos_nucleo(sistema), 10500, 20, f"2030-01-{d:02d}")
+    assert c.peso_nucleo(sistema, estado) == 0.5
+
+
+def test_movimiento_nucleo():
+    from src.agents import capital as c
+    # Dentro de la banda: no se mueve nada
+    assert c.movimiento_nucleo(300, 1000, 0.3, 0.05, 500) == (0.0, 0.0)
+    # Le faltan 300 € y el táctico tiene 120 € libres: se lleva 120 y espera 180
+    assert c.movimiento_nucleo(0, 1000, 0.3, 0.05, 120) == (120.0, 180.0)
+    # Sin liquidez libre: todo queda en espera (sin cierres forzados)
+    assert c.movimiento_nucleo(0, 1000, 0.3, 0.05, 0) == (0.0, 300.0)
+    # Le sobra: devuelve el exceso al táctico
+    assert c.movimiento_nucleo(500, 1000, 0.3, 0.05, 0) == (-200.0, 0.0)
+
+
+def test_objetivo_combinado_suma_el_nucleo():
+    from src.agents import ejecucion
+    est = {"virtual": {"valor": 0.0}, "cartera": {}}
+    tac = {"valor_total_eur": 700.0, "posiciones": {"a": {"activo": "XLF", "importe_eur": 250.0, "estrategia": "s"}},
+           "pendientes": {}}
+    pesos, total = ejecucion.objetivo_combinado(est, tac, True, 0.0, {"activo": "VT", "valor_eur": 300.0})
+    assert total == 1000.0
+    assert abs(pesos["VT"] - 0.3) < 1e-12 and abs(pesos["XLF"] - 0.25) < 1e-12

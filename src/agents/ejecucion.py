@@ -34,13 +34,14 @@ def ticker_comun(activo: str) -> str:
 
 
 def objetivo_combinado(estructural: dict, tactico: dict | None, incluir_tactico: bool,
-                       transferencia_pendiente: float = 0.0) -> tuple[dict, float]:
+                       transferencia_pendiente: float = 0.0, nucleo: dict | None = None) -> tuple[dict, float]:
     """Cartera objetivo única de los dos motores.
 
     Devuelve ({ticker: peso sobre el total}, valor total en €).
     - Estructural: pesos de su cartera ejecutable x valor del motor.
     - Táctico: posiciones abiertas + compras pendientes (se ejecutan en la
       próxima apertura) - ventas pendientes.
+    - nucleo: el índice mundial (estado «nucleo» de capital.json), con su valor en €.
     - transferencia_pendiente: euros de la bolsa común que el estructural ya ha
       soltado (o pedido) y el táctico aún no ha aplicado: cuentan como liquidez
       del táctico; las posiciones abiertas no cambian de tamaño.
@@ -68,7 +69,11 @@ def objetivo_combinado(estructural: dict, tactico: dict | None, incluir_tactico:
                 tac[k] = 0.0
         for (_, t), x in tac.items():
             importes[t] = importes.get(t, 0.0) + x * max(escala, 0.0)
-    total = v_est + v_tac
+    v_nuc = float((nucleo or {}).get("valor_eur", 0.0) or 0.0)
+    if v_nuc > 0:
+        t = ticker_comun(nucleo["activo"])
+        importes[t] = importes.get(t, 0.0) + v_nuc
+    total = v_est + v_tac + v_nuc
     pesos = {t: x / total for t, x in importes.items() if x > 0 and total > 0}
     return pesos, total
 

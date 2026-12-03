@@ -12,7 +12,10 @@
 capital:
   inicial_eur: 1000
   inicio: "2026-11-23"
-  aportacion_mensual_eur: 100       # compromiso de Alejandro (24 nov 2026)
+  # Aportación mensual por tramos: cada mes usa el último tramo que ya ha empezado.
+  aportaciones_mensuales:
+    - {desde: "2026-12-01", importe_eur: 100}   # compromiso de Alejandro (24 nov 2026)
+    - {desde: "2027-01-01", importe_eur: 200}   # Alejandro sube a 200 €/mes (3 dic 2026)
   primera_aportacion: "2026-12-01"
   dia_aportacion: 1
   # BOLSA COMÚN (decisión de Alejandro, 30 nov 2026): la cartera nunca deja un motor
@@ -26,6 +29,23 @@ capital:
   # cerrarse por sus propios stops y salidas (mientras tanto no abre posiciones nuevas con ese
   # dinero). Simulado: 26,7 % anual, caída −26 % (frente a 28,7 % y −32 % vendiendo en el acto).
   bolsa_comun: true
+
+# NÚCLEO (Alejandro, 3 dic 2026): un porcentaje fijo de la cartera TOTAL en un índice
+# mundial que se mantiene y reinvierte (interés compuesto); el resto, para las estrategias
+# (que se lo reparten según la fase). En Alpaca paper se usa VT (Vanguard Total World, la
+# versión de EEUU del FTSE All-World); con dinero real, su equivalente UCITS de acumulación
+# (p. ej. VWCE). Recibe su parte de cada aportación; si se aparta de su peso más de la banda,
+# se reajusta con la liquidez libre del táctico, sin cierres forzados.
+# Backtest jul-2020–dic-2026 (1.000 € + 100 €/mes): sin núcleo 29,0 % anual, Sharpe 1,26,
+# caída −37 %; 30 % → 50 % desde 10.000 €: 25,3 %, Sharpe 1,36 (el mejor), caída −32 %;
+# desde jul-2024: 8,9 % → 12,6 %.
+nucleo:
+  activo: VT
+  banda: 0.05                 # reajuste si se aparta más de 5 puntos de su peso
+  histeresis_dias: 20         # días seguidos al otro lado de un umbral para cambiar de tramo
+  tramos:
+    - {hasta_eur: 10000, peso: 0.30}
+    - {hasta_eur: null,  peso: 0.50}
 
 # FASES (plan v2). Cambio de fase solo si el capital total pasa el umbral
 # durante `histeresis_dias` días seguidos.

@@ -148,7 +148,7 @@ def main() -> int:
         "drawdown": num(t.get("drawdown")), "fase": fases[fase].get("nombre"), "fase_n": fase,
         "reparto": cap.get("reparto") or {"tactico": fases[fase]["tactico"], "estructural": fases[fase]["estructural"]},
         "siguiente_fase_eur": fases[fase].get("hasta_eur"), "histeresis_dias": sistema["fases"]["histeresis_dias"],
-        "aportacion_mensual": conf_cap.get("aportacion_mensual_eur"), "inicio": conf_cap.get("inicio"),
+        "aportacion_mensual": gestor_capital.importe_aportacion(conf_cap, "9999-12-31"), "inicio": conf_cap.get("inicio"),
         "historial": historial, "spy_rent": spy_rent,
         "cuenta_real": {"equity_usd": num(equity, 2),
                         "resultado_usd": num((equity or BASE_CUENTA_USD) - BASE_CUENTA_USD, 2),
@@ -184,6 +184,19 @@ def main() -> int:
          "riesgo_abierto_eur": None, "kill_switch": est.get("kill_switch", "NORMAL"),
          "descripcion": "Tendencias largas con datos diarios. En la fase agresiva, solo cripto."},
     ]
+    nuc = cap.get("nucleo") or {}
+    if nuc.get("activo"):
+        aport_n = nuc.get("aportado_eur") or 0.0
+        motores.append({"id": "nucleo", "nombre": f"Núcleo ({nuc['activo']})", "valor": num(nuc.get("valor_eur"), 2),
+                        "resultado_eur": num((nuc.get("valor_eur") or 0) - aport_n, 2) if aport_n else None,
+                        "resultado_pct": num((nuc.get("valor_eur") or 0) / aport_n - 1) if aport_n else None,
+                        "parte": cartera["reparto"].get("nucleo"), "modo": "paper", "operaciones": None,
+                        "abiertas": 1 if (nuc.get("valor_eur") or 0) > 0 else 0, "caida": None,
+                        "riesgo_abierto_eur": None, "kill_switch": "-",
+                        "descripcion": "Índice mundial que se mantiene y reinvierte: 30 % de la cartera hasta 10.000 €, "
+                                       "50 % desde ahí."
+                                       + (f" Espera {cap.get('reclamo_nucleo_eur'):.0f} € de posiciones tácticas que se cierren."
+                                          if cap.get("reclamo_nucleo_eur") else "")})
 
     # --- Estrategias en vivo (con el semáforo del auditor)
     filas_aud = {f["id"]: f for f in aud.get("estrategias", [])}

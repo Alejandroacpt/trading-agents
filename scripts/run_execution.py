@@ -59,9 +59,13 @@ def main() -> int:
     cierres = cartera_virtual.ultimos_cierres(precios)
     eurusd = cierres.get("EURUSD=X", 1.08)
     from src.agents import capital as gestor_capital
-    pendiente = (gestor_capital.transferencias_pendientes(gestor_capital.cargar(), (tactico or {}).get("ajustes"))
+    estado_cap = gestor_capital.cargar()
+    pendiente = (gestor_capital.transferencias_pendientes(estado_cap, (tactico or {}).get("ajustes"))
                  if incluir_tactico else 0.0)
-    objetivo, total_eur = ejecucion.objetivo_combinado(estado, tactico, incluir_tactico, pendiente)
+    nucleo = estado_cap.get("nucleo") if (sistema.get("nucleo") or {}).get("activo") else None
+    if nucleo and nucleo.get("activo") not in universo:
+        universo.append(nucleo["activo"])
+    objetivo, total_eur = ejecucion.objetivo_combinado(estado, tactico, incluir_tactico, pendiente, nucleo)
     ahora = datetime.now(timezone.utc)
     hoy_ny = pd.Timestamp(ahora).tz_convert("America/New_York").strftime("%Y-%m-%d")
 

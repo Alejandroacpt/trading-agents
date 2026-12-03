@@ -32,6 +32,18 @@ from src.config import REPORTS_DIR, load_universe  # noqa: E402
 from src.data.store import close_matrix  # noqa: E402
 
 
+def precio_nucleo(activo: str | None) -> float | None:
+    """Último cierre horario del índice del núcleo (se descarga con los datos del táctico)."""
+    if not activo:
+        return None
+    try:
+        from src.data import horario
+        df = horario.cargar("acciones", activo)
+        return float(df["close"].iloc[-1]) if len(df) else None
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def main() -> int:
     enviar = "--sin-telegram" not in sys.argv
     seco = "--seco" in sys.argv
@@ -75,16 +87,49 @@ def main() -> int:
     # Bolsa común: transferencias que el táctico aún no ha aplicado (ya salieron del estructural)
     valor_tactico += gestor_capital.transferencias_pendientes(estado_capital, tac.get("ajustes"))
     bolsa_comun = bool(conf_capital.get("bolsa_comun"))
+    # Núcleo (índice mundial): se revaloriza con su precio y recibe su parte de cada aportación
+    conf_n = sistema.get("nucleo") or {}
+    p_nucleo = precio_nucleo(conf_n.get("activo"))
+    nucleo = dict(estado_capital.get("nucleo") or {})
+    mensaje_nucleo = None
+    if conf_n.get("activo") and p_nucleo:
+        if nucleo.get("activo") != conf_n["activo"]:
+            nucleo = {"activo": conf_n["activo"], "valor_eur": 0.0, "precio": p_nucleo, "aportado_eur": 0.0,
+                      "aportaciones": [f for f, _ in gestor_capital.aportaciones(conf_capital)]}
+            mensaje_nucleo = (f"🧭 Núcleo activado: el {parte.get('nucleo', 0):.0%} de la cartera irá a un índice mundial "
+                              f"({conf_n['activo']}) que se mantiene y reinvierte; el {(1 - parte.get('nucleo', 0)):.0%} sigue "
+                              "con las estrategias. Se llena con su parte de cada aportación y con la liquidez libre del "
+                              "táctico (sin cerrar posiciones: lo que falte llega cuando se cierren solas).")
+        else:
+            nucleo["valor_eur"] = float(nucleo["valor_eur"]) * p_nucleo / float(nucleo["precio"])
+            nucleo["precio"] = p_nucleo
+        for fecha, importe in gestor_capital.pendientes(conf_capital, nucleo.get("aportaciones")):
+            x = importe * parte.get("nucleo", 0.0)
+            nucleo["valor_eur"] += x
+            nucleo["aportado_eur"] = float(nucleo.get("aportado_eur", 0.0)) + x
+            nucleo.setdefault("aportaciones", []).append(fecha)
+            print(f"Aportación del {fecha}: {x:.2f} € al núcleo ({conf_n['activo']})")
+    valor_nucleo = float(nucleo.get("valor_eur", 0.0) or 0.0)
     nuevas = gestor_capital.pendientes(conf_capital, estado_capital.get("aportaciones"))
     estado_capital.setdefault("aportaciones", []).extend(f for f, _ in nuevas)
-    gestor_capital.actualizar_total(estado_capital, virtual["valor"] + valor_tactico, sum(x for _, x in nuevas), hoy)
+    gestor_capital.actualizar_total(estado_capital, virtual["valor"] + valor_tactico + valor_nucleo,
+                                    sum(x for _, x in nuevas), hoy)
     total = estado_capital["total"]
     fases = sistema["fases"]["tramos"]
     fase, cambio_fase = gestor_capital.actualizar_fase(estado_capital, fases, total["valor"],
                                                       sistema["fases"]["histeresis_dias"], hoy)
+    if conf_n.get("activo"):
+        peso_antes = parte.get("nucleo", 0.0)
+        _, cambio_tramo = gestor_capital.actualizar_fase(estado_capital.setdefault("nucleo_tramo", {}),
+                                                         gestor_capital.tramos_nucleo(sistema), total["valor"],
+                                                         int(conf_n.get("histeresis_dias", 20)), hoy)
+        if cambio_tramo:
+            mensaje_nucleo = (f"🧭 Núcleo: la cartera total ({total['valor']:,.0f} €) ha cruzado un umbral. "
+                              f"El índice mundial pasa del {peso_antes:.0%} al "
+                              f"{gestor_capital.peso_nucleo(sistema, estado_capital):.0%} de la cartera.").replace(",", ".")
+    parte = gestor_capital.reparto(fases, fase, gestor_capital.peso_nucleo(sistema, estado_capital))
     mensaje_fase = None
     if cambio_fase:
-        parte = gestor_capital.reparto(fases, fase)
         objetivo_est = total["valor"] * parte["estructural"]
         if bolsa_comun:
             pass   # con bolsa común el reparto se ajusta solo con las transferencias diarias (abajo)
@@ -138,6 +183,30 @@ def main() -> int:
             print(f"Bolsa común: {abs(t):.2f} € pasan {sentido} (la cripto quiere invertido el {exposicion:.0%} de su parte)")
             mensaje_bolsa = (f"🔄 Bolsa común: {abs(t):,.0f} € pasan {sentido}. La cripto quiere invertido el "
                              f"{exposicion:.0%} de su {parte['estructural']:.0%} de la cartera.").replace(",", ".")
+    if conf_n.get("activo") and p_nucleo:
+        # Núcleo: si se aparta de su peso más que la banda, se reajusta con la liquidez libre del
+        # táctico (la cripto tiene prioridad); sin cierres forzados, lo que falte queda en espera.
+        libre_n = (gestor_capital.liquidez_libre_tactico(tac)
+                   + gestor_capital.transferencias_pendientes(estado_capital, tac.get("ajustes"))
+                   - float(estado_capital.get("reclamo_cripto_eur", 0.0) or 0.0))
+        tr_n, reclamo_n = gestor_capital.movimiento_nucleo(nucleo["valor_eur"], total["valor"], parte["nucleo"],
+                                                          float(conf_n.get("banda", 0.05)), libre_n)
+        if tr_n:
+            nucleo["valor_eur"] += tr_n
+            valor_tactico -= tr_n
+            if not seco:
+                gestor_capital.registrar_transferencia(estado_capital, -tr_n)
+            sentido = "del táctico al núcleo" if tr_n > 0 else "del núcleo al táctico"
+            print(f"Núcleo: {abs(tr_n):.2f} € pasan {sentido} (objetivo {parte['nucleo']:.0%} de la cartera)")
+            if abs(tr_n) >= 0.05 * total["valor"] and not mensaje_nucleo:
+                mensaje_nucleo = (f"🧭 Núcleo: {abs(tr_n):,.0f} € pasan {sentido} ({conf_n['activo']}, objetivo "
+                                  f"{parte['nucleo']:.0%} de la cartera).").replace(",", ".")
+        if reclamo_n:
+            print(f"Núcleo: espera {reclamo_n:.2f} € que están en posiciones del táctico")
+        if not seco:
+            estado_capital["nucleo"] = nucleo
+            estado_capital["reclamo_nucleo_eur"] = reclamo_n
+    if bolsa_comun:
         # Pesos sobre lo que el estructural tiene de verdad (solo la cripto que quiere)
         if virtual["valor"] > 0 and nominal > 0:
             reales = ejecutable_nominal * nominal / virtual["valor"]
@@ -179,6 +248,8 @@ def main() -> int:
     mensajes_sonoros = []
     if mensaje_fase:
         mensajes_sonoros.append(mensaje_fase)
+    if mensaje_nucleo:
+        mensajes_sonoros.append(mensaje_nucleo)
     if mensaje_bolsa and abs(t) >= 0.05 * total["valor"]:
         mensajes_sonoros.append(mensaje_bolsa)      # solo se avisa de los traspasos grandes
     if previo is None:

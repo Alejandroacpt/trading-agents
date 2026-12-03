@@ -220,10 +220,11 @@ def main() -> int:
                     mensajes.append(f"⚡🛑 STOP TOCADO {pos['activo']} (motor táctico): se vende ya\n"
                                     f"Estrategia: {etiqueta}\nStop: {_precio(pos['stop'])}")
         # Señales nuevas: se avisan en cuanto aparecen (se ejecutan en la próxima apertura)
-        # Liquidez real del motor: lo que no está en posiciones, menos lo que la cripto ha pedido
-        # y aún no ha recibido (tiene prioridad sobre las entradas nuevas).
+        # Liquidez real del motor: lo que no está en posiciones, menos lo que la cripto y el
+        # núcleo han pedido y aún no han recibido (tienen prioridad sobre las entradas nuevas).
         invertido = sum(p["importe_eur"] for p in estado["posiciones"].values() if p["estrategia"] == eid)
-        invertido += float(estado_capital.get("reclamo_cripto_eur", 0.0) or 0.0) / len(ids)
+        invertido += (float(estado_capital.get("reclamo_cripto_eur", 0.0) or 0.0)
+                      + float(estado_capital.get("reclamo_nucleo_eur", 0.0) or 0.0)) / len(ids)
         n_abiertas = len(res.abiertas)
         for pend in res.pendientes:
             clave = f"{eid}|{pend['activo']}|{pend['accion']}"

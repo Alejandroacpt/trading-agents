@@ -1,7 +1,10 @@
 """
 GESTIÓN DEL CAPITAL ENTRE MOTORES (plan v2)
 -------------------------------------------
-- Capital inicial + aportación mensual fija (config/sistema.yaml -> capital).
+- Capital inicial + aportación mensual por tramos (config/sistema.yaml -> capital).
+- NÚCLEO (Alejandro, 3 dic 2026): un porcentaje fijo de la cartera total en un índice
+  mundial (config nucleo): 30 % hasta 10.000 € y 50 % desde ahí. Recibe su parte de cada
+  aportación y se reajusta con la liquidez libre del táctico cuando se aparta de su peso.
 - Reparto entre motores según la FASE, que depende del capital total:
       < 5.000 €      -> 70 % táctico / 30 % estructural (agresivo)
       5.000-20.000 € -> 50 / 50
@@ -49,17 +52,33 @@ RUTA = ROOT / "state" / "capital.json"
 # Aportaciones
 # ----------------------------------------------------------------------
 
+def importe_aportacion(conf: dict, fecha: str) -> float:
+    """Aportación mensual vigente en una fecha. Con «aportaciones_mensuales» (tramos con
+    «desde» e «importe_eur») cada mes usa el último tramo que ya ha empezado; si no, la
+    cantidad fija «aportacion_mensual_eur»."""
+    tramos = conf.get("aportaciones_mensuales")
+    if not tramos:
+        return float(conf.get("aportacion_mensual_eur", 0) or 0)
+    vigentes = [t for t in sorted(tramos, key=lambda t: str(t["desde"])) if str(t["desde"]) <= fecha]
+    return float(vigentes[-1]["importe_eur"]) if vigentes else 0.0
+
+
 def aportaciones(conf: dict, hasta: date | str | None = None) -> list[tuple[str, float]]:
     """Lista de (fecha ISO, importe €) de las aportaciones mensuales ya vencidas
     (sin el capital inicial)."""
     hasta = pd.Timestamp(hasta or datetime.now(timezone.utc).date())
-    importe = float(conf.get("aportacion_mensual_eur", 0) or 0)
-    if importe <= 0 or not conf.get("primera_aportacion"):
+    if not conf.get("primera_aportacion"):
         return []
     fechas = pd.date_range(pd.Timestamp(conf["primera_aportacion"]), hasta, freq="MS")
     dia = int(conf.get("dia_aportacion", 1))
-    return [((f + pd.Timedelta(days=dia - 1)).date().isoformat(), importe)
-            for f in fechas if f + pd.Timedelta(days=dia - 1) <= hasta]
+    salida = []
+    for f in fechas:
+        d = f + pd.Timedelta(days=dia - 1)
+        if d <= hasta:
+            importe = importe_aportacion(conf, d.date().isoformat())
+            if importe > 0:
+                salida.append((d.date().isoformat(), importe))
+    return salida
 
 
 def pendientes(conf: dict, aplicadas: list[str], hasta=None) -> list[tuple[str, float]]:
@@ -107,9 +126,54 @@ def actualizar_fase(estado: dict, fases: list[dict], valor_total: float, histere
     return actual, False
 
 
-def reparto(fases: list[dict], fase: int) -> dict:
+def reparto(fases: list[dict], fase: int, peso_nucleo: float = 0.0) -> dict:
+    """Parte de la cartera total de cada motor. El núcleo (índice mundial) se lleva su peso
+    y los motores de estrategias se reparten el resto según la fase."""
     f = fases[fase]
-    return {"tactico": float(f["tactico"]), "estructural": float(f["estructural"])}
+    resto = 1.0 - peso_nucleo
+    return {"tactico": float(f["tactico"]) * resto, "estructural": float(f["estructural"]) * resto,
+            "nucleo": float(peso_nucleo)}
+
+
+# ----------------------------------------------------------------------
+# Núcleo: un porcentaje fijo de la cartera en un índice mundial (Alejandro, 3 dic 2026)
+# ----------------------------------------------------------------------
+
+def tramos_nucleo(sistema: dict) -> list[dict]:
+    return list((sistema.get("nucleo") or {}).get("tramos") or [])
+
+
+def peso_nucleo(sistema: dict, estado: dict) -> float:
+    """Peso vigente del núcleo (el tramo cambia con la misma histéresis que las fases)."""
+    tramos = tramos_nucleo(sistema)
+    if not tramos or not (sistema.get("nucleo") or {}).get("activo"):
+        return 0.0
+    i = (estado.get("nucleo_tramo") or {}).get("fase")
+    if i is None:
+        i = fase_por_valor(tramos, float(sistema["capital"]["inicial_eur"]))
+    return float(tramos[min(i, len(tramos) - 1)]["peso"])
+
+
+def movimiento_nucleo(valor_nucleo: float, total: float, peso: float, banda: float,
+                      libre_tactico: float, minimo_eur: float = 5.0) -> tuple[float, float]:
+    """(euros que pasan del táctico al núcleo, euros que el núcleo sigue esperando).
+
+    Solo se reajusta si el núcleo se aparta de su peso más de «banda» (en peso de la
+    cartera total). Si le falta, se lleva la liquidez libre del táctico, sin cierres
+    forzados: lo que no haya libre queda como reclamo (el táctico no abre posiciones
+    nuevas con ese dinero) y llega cuando sus posiciones se cierren solas. Si le sobra,
+    devuelve el exceso al táctico (resultado negativo)."""
+    if total <= 0 or peso <= 0:
+        return (-round(valor_nucleo, 2) if valor_nucleo >= minimo_eur else 0.0), 0.0
+    hueco = peso * total - valor_nucleo
+    if abs(hueco) <= banda * total:
+        return 0.0, 0.0
+    if hueco < 0:
+        return round(hueco, 2), 0.0
+    traspaso = min(hueco, max(libre_tactico, 0.0))
+    if traspaso < minimo_eur:
+        traspaso = 0.0
+    return round(traspaso, 2), round(hueco - traspaso, 2)
 
 
 # ----------------------------------------------------------------------
@@ -130,7 +194,7 @@ def fase_vigente(sistema: dict, estado: dict | None = None) -> tuple[int, dict]:
     estado = cargar() if estado is None else estado
     fases = sistema["fases"]["tramos"]
     f = estado.get("fase", fase_por_valor(fases, sistema["capital"]["inicial_eur"]))
-    return f, reparto(fases, f)
+    return f, reparto(fases, f, peso_nucleo(sistema, estado))
 
 
 def actualizar_total(estado: dict, valor_total: float, aportado_hoy: float, hoy: str | None = None) -> dict:
