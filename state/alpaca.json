@@ -2,24 +2,24 @@
   "modo": "paper",
   "fuente_capital": "presupuesto",
   "capital_gestionado_usd": 1196.43,
-  "equity_cuenta_usd": 99997.16,
-  "valor_posiciones_usd": 1202.91,
+  "equity_cuenta_usd": 99997.5,
+  "valor_posiciones_usd": 1203.25,
   "posiciones": {
-    "AMZN": 194.76,
+    "AMZN": 195.51,
     "XLF": 294.04,
     "XLI": 97.38,
     "XLRE": 305.86,
-    "XLY": 310.88
+    "XLY": 310.47
   },
   "detalle_posiciones": {
     "AMZN": {
       "qty": 0.743358,
       "avg_entry_price": 265.0,
-      "current_price": 262.0,
-      "market_value": 194.759924,
+      "current_price": 263.01,
+      "market_value": 195.510716,
       "cost_basis": 196.99,
-      "unrealized_pl": -2.230076,
-      "unrealized_plpc": -0.01132
+      "unrealized_pl": -1.479284,
+      "unrealized_plpc": -0.00751
     },
     "XLF": {
       "qty": 5.139636,
@@ -51,15 +51,15 @@
     "XLY": {
       "qty": 2.561629,
       "avg_entry_price": 118.409024,
-      "current_price": 121.36,
-      "market_value": 310.879307,
+      "current_price": 121.2,
+      "market_value": 310.469446,
       "cost_basis": 303.320001,
-      "unrealized_pl": 7.559306,
-      "unrealized_plpc": 0.02492
+      "unrealized_pl": 7.149445,
+      "unrealized_plpc": 0.02357
     }
   },
   "eurusd": 1.084599,
-  "actualizado": "2026-12-03T01:33+00:00",
+  "actualizado": "2026-12-03T04:51+00:00",
   "historial": [
     [
       "2026-11-24",
@@ -99,7 +99,7 @@
     ],
     [
       "2026-12-03",
-      99997.16
+      99997.5
     ]
   ],
   "incluye_tactico": true,
