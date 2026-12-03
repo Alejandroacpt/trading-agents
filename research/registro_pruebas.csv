@@ -214,3 +214,9 @@ tac_momentum_tendencia__acciones|prioridad=senal_menos_estirada,Momentum con ten
 "lab_asignacion_vigilante__multiactivo|top=1, amplitud=1",lab_asignacion_vigilante__multiactivo,asignacion_vigilante,multiactivo,"top=1, amplitud=1",2026-11-28,2026-11-28,0.435,0.154,investigador
 "lab_asignacion_vigilante__multiactivo|top=1, amplitud=2",lab_asignacion_vigilante__multiactivo,asignacion_vigilante,multiactivo,"top=1, amplitud=2",2026-11-28,2026-11-28,0.349,0.22,investigador
 "lab_asignacion_vigilante__multiactivo|top=2, amplitud=1",lab_asignacion_vigilante__multiactivo,asignacion_vigilante,multiactivo,"top=2, amplitud=1",2026-11-28,2026-11-28,0.471,0.229,investigador
+"crypto_trend_vol_toma_beneficios|estirado, frac=0.5, umbral=0.5",crypto_trend_vol_toma_beneficios,crypto_trend_vol,cripto,"estirado, frac=0.5, umbral=0.5",2026-12-03,2026-12-03,1.246,0.904,claude 3 dic: toma de beneficios en cripto
+"crypto_trend_vol_toma_beneficios|estirado, frac=0.5, umbral=1.0",crypto_trend_vol_toma_beneficios,crypto_trend_vol,cripto,"estirado, frac=0.5, umbral=1.0",2026-12-03,2026-12-03,1.282,0.977,claude 3 dic: toma de beneficios en cripto
+"crypto_trend_vol_toma_beneficios|maximo, frac=0.25",crypto_trend_vol_toma_beneficios,crypto_trend_vol,cripto,"maximo, frac=0.25",2026-12-03,2026-12-03,1.275,1.018,claude 3 dic: toma de beneficios en cripto
+"crypto_trend_vol_toma_beneficios|maximo, frac=0.5",crypto_trend_vol_toma_beneficios,crypto_trend_vol,cripto,"maximo, frac=0.5",2026-12-03,2026-12-03,1.228,1.001,claude 3 dic: toma de beneficios en cripto
+"crypto_trend_vol_toma_beneficios|trailing, caida=0.2",crypto_trend_vol_toma_beneficios,crypto_trend_vol,cripto,"trailing, caida=0.2",2026-12-03,2026-12-03,1.205,0.966,claude 3 dic: toma de beneficios en cripto
+"crypto_trend_vol_toma_beneficios|trailing, caida=0.3",crypto_trend_vol_toma_beneficios,crypto_trend_vol,cripto,"trailing, caida=0.3",2026-12-03,2026-12-03,1.277,1.038,claude 3 dic: toma de beneficios en cripto
