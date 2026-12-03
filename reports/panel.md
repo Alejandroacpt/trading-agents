@@ -1,14 +1,16 @@
-# Panel del sistema · 03/12/2026 09:16 UTC
+# Panel del sistema · 03/12/2026 12:05 UTC
+
+> 🚨 **Vigilante:** Escáner táctico: sin ejecutarse desde hace 6 h (último: 03/12 04:50 UTC)
 
 ## Cartera
 
 | Cartera total | Aportado | Resultado | Caída desde máximo | Fase |
 |---|---|---|---|---|
-| **1.103 €** | 1.100 € | 3 € (+0,3 %) | -0,1 % | agresiva: 30% táctico / 70% estructural |
+| **1.103 €** | 1.100 € | 3 € (+0,3 %) | -0,1 % | agresiva: 30% núcleo / 21% táctico / 49% estructural |
 
 ![Cartera](panel/cartera.png)
 
-Próximas aportaciones: 100 € el día 1 de cada mes. Siguiente fase al superar 5.000 € durante 20 días.
+Próximas aportaciones: 200 € el día 1 de cada mes. Siguiente fase al superar 5.000 € durante 20 días.
 
 ## Motores
 
@@ -16,6 +18,7 @@ Próximas aportaciones: 100 € el día 1 de cada mes. Siguiente fase al superar
 |---|---|---|---|
 | ⚡ Táctico (paper) | 1.103 € | NORMAL | Momentum con tendencia diaria (media sesión) (observacion) |
 | 🧱 Estructural | 0 € | NORMAL | Tendencia en cripto + control de volatilidad (aprobada) |
+| 🧭 Núcleo (VT) | 0 € | - | Índice mundial, objetivo 30% de la cartera (espera 331 € de posiciones que se cierren) |
 
 ## Posiciones
 
@@ -31,14 +34,14 @@ Próximas aportaciones: 100 € el día 1 de cada mes. Siguiente fase al superar
 
 ## Cuenta paper (Alpaca)
 
-Capital gestionado 1,198 $ · posiciones 1,201 $ · actualizado 2026-12-03 09:16 UTC
+Capital gestionado 1,198 $ · posiciones 1,194 $ · actualizado 2026-12-03 12:05 UTC
 
 | Activo | Real | Objetivo | Diferencia |
 |---|---|---|---|
-| AMZN | +16,2 % | +16,3 % | -0,1 % |
-| XLF | +24,4 % | +24,5 % | -0,1 % |
+| AMZN | +16,0 % | +16,3 % | -0,3 % |
+| XLF | +24,1 % | +24,5 % | -0,4 % |
 | XLI | +8,2 % | +8,1 % | +0,1 % |
-| XLRE | +25,5 % | +25,3 % | +0,2 % |
+| XLRE | +25,5 % | +25,3 % | +0,1 % |
 | XLY | +25,9 % | +25,8 % | +0,2 % |
 
 ## Estrategias en vivo (último auditor)
