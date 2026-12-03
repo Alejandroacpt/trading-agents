@@ -14,16 +14,6 @@
 modo: paper
 inicio_vivo: "2026-11-24"     # desde cuándo cuenta la cartera táctica (activación)
 
-# Núcleo: la liquidez que el motor no usa en posiciones ni en compras pendientes se invierte
-# en un índice amplio en vez de quedarse parada (núcleo-satélite). Backtest del 3 dic 2026:
-# táctico + liquidez en SPY 14,9 % anual frente a 13,1 % solo (test jul-2024+: 18,6 % vs 12,9 %;
-# SPY 14,8 %). Se vende para financiar las entradas nuevas. Quitar «activo» lo desactiva.
-nucleo:
-  activo: SPY
-  desde: "2026-12-03"           # no cuenta hacia atrás
-  reserva: 0.02                 # liquidez que se deja sin invertir (redondeos y costes)
-  coste: 0.0005                 # por cada euro que entra o sale del núcleo
-
 riesgo:
   riesgo_por_operacion: 0.015   # 1,5 % del capital del motor si salta el stop
   max_posiciones: 5

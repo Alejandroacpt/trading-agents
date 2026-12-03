@@ -230,14 +230,6 @@ def main() -> int:
                            "invertido_usd": num(r.get("cost_basis"), 2), "valor_usd": num(r.get("market_value"), 2),
                            "resultado_usd": num(r.get("unrealized_pl"), 2), "resultado_pct": num(r.get("unrealized_plpc")),
                            "importe_eur": num(p.get("importe_eur"), 2)})
-    nuc = tac.get("nucleo") or {}
-    if float(nuc.get("importe_eur", 0) or 0) > 0:
-        r = det.get(nuc["activo"], {})
-        posiciones.append({"activo": nuc["activo"], "motor": "núcleo", "entrada": None,
-                           "precio_entrada": num(r.get("avg_entry_price")), "precio_actual": num(r.get("current_price")),
-                           "stop": None, "stop_real": False, "invertido_usd": num(r.get("cost_basis"), 2),
-                           "valor_usd": num(r.get("market_value"), 2), "resultado_usd": num(r.get("unrealized_pl"), 2),
-                           "resultado_pct": num(r.get("unrealized_plpc")), "importe_eur": num(nuc["importe_eur"], 2)})
     for a, w in (est.get("cartera") or {}).items():
         r = det.get(a.replace("-", ""), {})
         posiciones.append({"activo": a, "motor": "estructural", "entrada": None,

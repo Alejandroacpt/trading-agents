@@ -147,20 +147,6 @@ def main() -> int:
         ajustes.append(tr["id"])
         avisos_capital.append(f"Bolsa común: {_eur(abs(tr['valor_eur']))} "
                               + ("llegan del motor estructural" if tr["valor_eur"] > 0 else "vuelven al motor estructural"))
-    # Núcleo: lo que ganó o perdió la liquidez invertida en el índice desde la pasada anterior
-    # entra en las unidades del fondo como una aportación (positiva o negativa), menos su coste.
-    conf_nucleo = conf.get("nucleo") or {}
-    nucleo_previo = previo.get("nucleo") or {}
-    precio_nucleo = None
-    if conf_nucleo.get("activo"):
-        velas_n = laboratorio.ohlc_mercado("acciones").get(conf_nucleo["activo"])
-        if velas_n is not None and len(velas_n):
-            precio_nucleo = float(velas_n["close"].iloc[-1])
-    if nucleo_previo.get("importe_eur") and nucleo_previo.get("precio") and precio_nucleo:
-        resultado_nucleo = (float(nucleo_previo["importe_eur"]) * (precio_nucleo / float(nucleo_previo["precio"]) - 1)
-                            - float(nucleo_previo.get("coste_pendiente_eur", 0.0)))
-        for e in ids:
-            unidades[e] = max(unidades[e] + resultado_nucleo / len(ids) / liquidativo[e], 0.0)
     for a in avisos_capital:
         print(a)
 
@@ -271,22 +257,6 @@ def main() -> int:
     ultimas = [df.index.max() for m in ("cripto", "acciones") for df in laboratorio.ohlc_mercado(m).values()]
     estado["ultima_vela"] = str(max(ultimas)) if ultimas else previo.get("ultima_vela", "")
     estado["valor_total_eur"] = round(sum(e["valor_eur"] for e in estado["estrategias"].values()), 2)
-    # Núcleo: la liquidez que sobra (sin contar lo comprometido en compras pendientes ni lo que
-    # ha pedido la cripto) va al índice. Las entradas nuevas lo van vendiendo.
-    importe_nucleo = 0.0
-    if precio_nucleo and datetime.now(timezone.utc).date().isoformat() >= str(conf_nucleo.get("desde", "")):
-        comprometido = (sum(p["importe_eur"] for p in estado["posiciones"].values())
-                        + sum(p.get("importe_eur", 0.0) for p in estado["pendientes"].values() if p["accion"] == "comprar")
-                        + float(estado_capital.get("reclamo_cripto_eur", 0.0) or 0.0))
-        importe_nucleo = max(estado["valor_total_eur"] * (1 - float(conf_nucleo.get("reserva", 0.02))) - comprometido, 0.0)
-    if precio_nucleo:
-        cambio = abs(importe_nucleo - float(nucleo_previo.get("importe_eur", 0.0) or 0.0))
-        estado["nucleo"] = {"activo": conf_nucleo["activo"], "importe_eur": round(importe_nucleo, 2),
-                            "precio": precio_nucleo, "coste_pendiente_eur": round(cambio * float(conf_nucleo.get("coste", 0.0)), 4)}
-        if importe_nucleo > 0 and not nucleo_previo.get("importe_eur"):
-            mensajes.append(f"🧭 Núcleo activado: la liquidez libre del motor táctico ({_eur(importe_nucleo)}) "
-                            f"se invierte en {conf_nucleo['activo']} en vez de quedarse parada. "
-                            "Se irá vendiendo para financiar las compras nuevas.")
     hoy = datetime.now(timezone.utc).date().isoformat()
     estado["historial"] = ([h for h in previo.get("historial", []) if h[0] != hoy]
                            + [[hoy, estado["valor_total_eur"]]])[-800:]
