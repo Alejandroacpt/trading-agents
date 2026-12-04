@@ -1,4 +1,4 @@
-# Panel del sistema · 03/12/2026 23:52 UTC
+# Panel del sistema · 04/12/2026 08:00 UTC
 
 ## Cartera
 
@@ -32,15 +32,15 @@ Próximas aportaciones: 200 € el día 1 de cada mes. Siguiente fase al superar
 
 ## Cuenta paper (Alpaca)
 
-Capital gestionado 1,187 $ · posiciones 1,196 $ · actualizado 2026-12-03 23:52 UTC
+Capital gestionado 1,190 $ · posiciones 1,191 $ · actualizado 2026-12-04 08:00 UTC
 
 | Activo | Real | Objetivo | Diferencia |
 |---|---|---|---|
-| AMZN | +16,2 % | +16,2 % | +0,0 % |
+| AMZN | +15,8 % | +16,2 % | -0,4 % |
 | XLF | +24,5 % | +24,4 % | +0,1 % |
-| XLI | +8,3 % | +8,2 % | +0,1 % |
+| XLI | +8,2 % | +8,2 % | +0,1 % |
 | XLRE | +25,8 % | +25,5 % | +0,3 % |
-| XLY | +25,9 % | +25,8 % | +0,2 % |
+| XLY | +25,8 % | +25,8 % | -0,0 % |
 
 ## Estrategias en vivo (último auditor)
 
