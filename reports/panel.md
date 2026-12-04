@@ -1,10 +1,10 @@
-# Panel del sistema · 04/12/2026 08:00 UTC
+# Panel del sistema · 04/12/2026 22:59 UTC
 
 ## Cartera
 
 | Cartera total | Aportado | Resultado | Caída desde máximo | Fase |
 |---|---|---|---|---|
-| **1.098 €** | 1.100 € | -2 € (-0,2 %) | -0,7 % | agresiva: 30% núcleo / 21% táctico / 49% estructural |
+| **1.094 €** | 1.100 € | -6 € (-0,5 %) | -1,0 % | agresiva: 30% núcleo / 21% táctico / 49% estructural |
 
 ![Cartera](panel/cartera.png)
 
@@ -14,33 +14,33 @@ Próximas aportaciones: 200 € el día 1 de cada mes. Siguiente fase al superar
 
 | Motor | Valor | Kill-switch | Estrategias |
 |---|---|---|---|
-| ⚡ Táctico (paper) | 1.098 € | NORMAL | Momentum con tendencia diaria (media sesión) (observacion) |
+| ⚡ Táctico (paper) | 1.094 € | NORMAL | Momentum con tendencia diaria (media sesión) (observacion) |
 | 🧱 Estructural | 0 € | NORMAL | Tendencia en cripto + control de volatilidad (aprobada) |
-| 🧭 Núcleo (VT) | 0 € | - | Índice mundial, objetivo 30% de la cartera (espera 329 € de posiciones que se cierren) |
+| 🧭 Núcleo (VT) | 0 € | - | Índice mundial, objetivo 30% de la cartera (espera 328 € de posiciones que se cierren) |
 
 ## Posiciones
 
 | Activo | Importe | Entrada | Stop | Resultado | Desde |
 |---|---|---|---|---|---|
-| ⚡ XLF | 268 € | 56.98 | 54.76 | -0,7 % | 2026-11-27 |
-| ⚡ XLI | 90 € | 171.37 | 164.74 | +0,5 % | 2026-12-02 |
-| ⚡ XLY | 283 € | 117.90 | 115.15 | +2,4 % | 2026-11-24 |
-| ⚡ XLRE | 280 € | 43.32 | 42.30 | +1,4 % | 2026-11-24 |
-| ⚡ AMZN | 178 € | 260.43 | 236.44 | -0,7 % | 2026-12-01 |
+| ⚡ XLF | 267 € | 56.98 | 54.76 | -1,0 % | 2026-11-27 |
+| ⚡ XLI | 89 € | 171.37 | 164.74 | -0,4 % | 2026-12-02 |
+| ⚡ XLY | 281 € | 117.90 | 115.15 | +1,7 % | 2026-11-24 |
+| ⚡ XLRE | 283 € | 43.32 | 42.80 | +2,4 % | 2026-11-24 |
+| ⚡ AMZN | 175 € | 260.43 | 236.44 | -2,3 % | 2026-12-01 |
 
-**Stops reales en Alpaca:** XLF 54.76, XLI 164.74, XLY 115.15, XLRE 42.30, AMZN 236.44
+**Stops reales en Alpaca:** XLF 54.76, XLI 164.74, XLY 115.15, XLRE 42.80, AMZN 236.44
 
 ## Cuenta paper (Alpaca)
 
-Capital gestionado 1,190 $ · posiciones 1,191 $ · actualizado 2026-12-04 08:00 UTC
+Capital gestionado 1,185 $ · posiciones 1,192 $ · actualizado 2026-12-04 22:59 UTC
 
 | Activo | Real | Objetivo | Diferencia |
 |---|---|---|---|
-| AMZN | +15,8 % | +16,2 % | -0,4 % |
+| AMZN | +15,9 % | +16,0 % | -0,0 % |
 | XLF | +24,5 % | +24,4 % | +0,1 % |
-| XLI | +8,2 % | +8,2 % | +0,1 % |
-| XLRE | +25,8 % | +25,5 % | +0,3 % |
-| XLY | +25,8 % | +25,8 % | -0,0 % |
+| XLI | +8,2 % | +8,1 % | +0,1 % |
+| XLRE | +26,1 % | +25,8 % | +0,3 % |
+| XLY | +25,9 % | +25,7 % | +0,2 % |
 
 ## Estrategias en vivo (último auditor)
 
