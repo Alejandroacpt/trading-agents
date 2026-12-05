@@ -89,6 +89,15 @@ asignación vigilante con refugio en bonos, mercado de investigación `multiacti
 (Sharpe 0,61 antes de 2018) y se rechazó en la validación (test 2018-26: 3,7 % anual frente al 13,6 % del
 SPY, Sharpe 0,15). `momentum-transversal-cripto` (Liu, Tsyvinski y Wu 2022, las 2 monedas más fuertes cada
 semana) no pasó el cribado (Sharpe 0,13, caída −51 %). Fichas `research/fichas/2026-11-28-*`.
+**Sábado 5 dic (semana 30 nov-6 dic: 8 de 10 cribados, 3 de 3 validaciones):** pasaron el cribado 3 de 8. Validación:
+`donchian_conjunto` en cripto (Zarattini, Pagani y Barbon 2025) **APROBADA** (test 2018+ 34,3 % anual, Sharpe 1,04, caída
+−39 %; mejora a `crypto_trend_vol` en test pero lo hace peor en 2025-26 y su correlación es 0,89: es un sustituto, decide
+Alejandro); rotación sectorial de Faber (mercado `sectores`) 🟡 OBSERVACIÓN solo por DSR, pero rinde menos que el SPY
+(9 % frente a 14 %); ruptura de volatilidad de Williams en `apalancados` ❌ RECHAZADA (test −15 % anual; el desarrollo era
+casi todo 2022). No pasaron el cribado: índice COT de comerciales (materias primas y forex), ruptura de volatilidad en
+cripto y Supertrend (cripto y apalancados). Fichas `research/fichas/2026-12-05-*`. Desde el 5 dic el mercado `apalancados`
+está fijado en el código (TQQQ, UPRO, SOXL, TECL, TNA, SH, PSQ, SQQQ, SPXU): `config/investigacion.yaml` ya tiene otros
+activos (China, ADRs, índices) que no son de ese mercado.
 
 Prioridad actual:
 

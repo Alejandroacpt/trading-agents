@@ -298,3 +298,42 @@ def test_momentum_transversal_compra_la_mas_fuerte_solo_los_lunes():
     entradas = out["A"].index[out["A"]["entrada"]]
     assert len(entradas) > 0 and all(t.dayofweek == 0 and t.hour == 0 for t in entradas)
     assert not out["B"]["entrada"].any()
+
+
+# ---------------------------------------------------------------- investigador 5 dic 2026
+
+def test_ruptura_volatilidad_una_entrada_al_dia_y_sale_al_dia_siguiente():
+    # día 1 plano (rango 2 %), día 2 sube con fuerza: rompe apertura + 0,5 × rango
+    precios = [100] * 24 + list(np.linspace(100, 106, 24)) + [106] * 24
+    df = velas(precios, amplitud=0.01)
+    t = familias.ruptura_volatilidad({"A": df}, k=0.5)["A"]
+    entradas = t.index[t["entrada"]]
+    assert len(entradas) == 1 and entradas[0].day == 2
+    assert t.loc[entradas[0], "stop"] > 0
+    assert t["salida"].sum() == 3 and t["salida"].iloc[23] and t["salida"].iloc[47]   # última vela de cada día
+
+
+def test_supertrend_compra_al_girar_al_alza_y_vende_al_girar_a_la_baja():
+    precios = list(np.linspace(100, 80, 60)) + list(np.linspace(80, 120, 60)) + list(np.linspace(120, 90, 60))
+    df = velas(precios, freq="4h", amplitud=0.003)
+    t = familias.supertrend({"A": df})["A"]
+    i_entrada = int(np.flatnonzero(t["entrada"].to_numpy())[0])
+    assert 60 < i_entrada < 120 and t["stop"].iloc[i_entrada] > 0
+    assert t["salida"].iloc[-1]
+
+
+def test_momentum_transversal_mensual_solo_rebalancea_a_primeros_de_mes():
+    idx = pd.date_range("2024-01-01", periods=6 * 24 * 70, freq="4h")
+    ohlc = {a: velas(100 * np.exp(np.linspace(0, mu, len(idx))), inicio="2024-01-01", freq="4h")
+            for a, mu in (("A", 0.5), ("B", 0.2), ("C", -0.2))}
+    t = familias.momentum_transversal(ohlc, velas=30, mejores=1, frecuencia="M")
+    entradas = t["A"].index[t["A"]["entrada"]]
+    assert len(entradas) >= 1 and all(e.day == 1 and e.hour == 0 for e in entradas)
+    assert not t["C"]["entrada"].any()
+
+
+def test_mercado_apalancados_solo_etfs_x3_e_inversos():
+    from src.tactico import laboratorio as lab
+    activos = lab._activos("apalancados", False)
+    assert set(activos) <= set(lab.APALANCADOS) and "KWEB" not in activos and "VT" not in activos
+    assert set(lab._activos("sectores", False)) <= set(lab.SECTORES)

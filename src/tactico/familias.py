@@ -211,15 +211,17 @@ def corto_debilidad_relativa(ohlc: dict, velas: int = 90, referencia: str = "BTC
 # 28 nov 2026: research/fichas/2026-11-28-momentum-transversal-cripto.md
 # ----------------------------------------------------------------------
 
-def momentum_transversal(ohlc: dict, velas: int = 126, mejores: int = 2) -> dict:
+def momentum_transversal(ohlc: dict, velas: int = 126, mejores: int = 2, frecuencia: str = "W") -> dict:
     """Rotación semanal hacia las monedas más fuertes. En la primera vela de
     cada semana (lunes, UTC) se ordenan TODAS las monedas por su rendimiento de
     las últimas N velas (126 velas de 4 h = 3 semanas); se compran las `mejores`
     y se vende la que deja de estar entre ellas en el siguiente rebalanceo.
     Solo compras (Alpaca no permite cortos en cripto). Stop 3 ATR(14) como el
-    resto de familias de 4 h; tras un stop solo se vuelve a entrar en un rebalanceo."""
+    resto de familias de 4 h; tras un stop solo se vuelve a entrar en un rebalanceo.
+    frecuencia: "W" rebalanceo semanal (por defecto) o "M" mensual (primera vela
+    del mes; rotación sectorial de Faber, 2010)."""
     indice = pd.DatetimeIndex(sorted(set().union(*[df.index for df in ohlc.values()])))
-    semana = indice.to_period("W")
+    semana = indice.to_period(frecuencia)
     rebalanceo = pd.Series(np.r_[False, semana[1:] != semana[:-1]], index=indice)
     rend = pd.DataFrame({a: (df["close"] / df["close"].shift(velas) - 1).reindex(indice)
                          for a, df in ohlc.items()})
@@ -279,6 +281,78 @@ def patrones_graficos(ohlc: dict, ventana: int = 38, tolerancia: float = 0.015, 
             stop = np.minimum((c - ser["cabeza_alcista"]).where(c > ser["cabeza_alcista"]), 3 * a_t).fillna(3 * a_t)
             salida = (c >= _vigente(ser["objetivo_alcista"], 20)) | ser["bajista"]
         out[a] = _tabla(df, entrada, salida, stop.where(entrada, 3 * a_t), max_velas=20)
+    return out
+
+
+# ----------------------------------------------------------------------
+# INVESTIGADOR 5 DIC 2026 (fichas research/fichas/2026-12-05-*)
+# ----------------------------------------------------------------------
+
+def ruptura_volatilidad(ohlc: dict, k: float = 0.5) -> dict:
+    """Ruptura de volatilidad de Larry Williams (velas de 1 hora). Cada día
+    (UTC; en acciones, la sesión) el nivel de compra es la apertura del día
+    + k × el rango (máximo − mínimo) del día ANTERIOR. Se compra la primera
+    vez que una vela cierra por encima del nivel y se vende en la apertura del
+    día siguiente (señal de salida en la última vela del día). Stop: volver a
+    la apertura del día (la ruptura ha fallado). Una entrada por día como mucho."""
+    out = {}
+    for a, df in ohlc.items():
+        dia = pd.Series(df.index.normalize(), index=df.index)
+        g = df.groupby(dia.values)
+        apertura = g["open"].transform("first")
+        rango_dia = (g["high"].max() - g["low"].min()).shift(1)        # rango del día anterior
+        nivel = apertura + k * pd.Series(rango_dia.reindex(dia.values).to_numpy(), index=df.index)
+        ultima = dia != dia.shift(-1)                                    # última vela del día
+        condicion = (df["close"] > nivel).fillna(False)
+        ya = condicion.astype(int).groupby(dia.values).cumsum()          # veces que se ha cumplido hoy
+        entrada = condicion & (ya == 1) & ~ultima
+        stop = (df["close"] - apertura).where(lambda x: x > 0)
+        out[a] = _tabla(df, entrada, ultima, stop)
+    return out
+
+
+def _rma(s: pd.Series, n: int) -> pd.Series:
+    """Media de Wilder (la que usa TradingView en su ATR)."""
+    return s.ewm(alpha=1 / n, adjust=False, min_periods=n).mean()
+
+
+def supertrend(ohlc: dict, periodo: int = 10, multiplicador: float = 3.0) -> dict:
+    """Supertrend (indicador por defecto de TradingView, ATR de Wilder 10 y
+    multiplicador 3). Bandas: (máximo+mínimo)/2 ± multiplicador × ATR; la banda
+    inferior solo sube y la superior solo baja mientras dura la tendencia.
+    Compra cuando la tendencia gira al alza (cierre por encima de la banda
+    superior) y vende cuando gira a la baja (cierre por debajo de la inferior).
+    Solo compras. Stop inicial = distancia a la banda inferior en la entrada."""
+    out = {}
+    for a, df in ohlc.items():
+        h, l, c = df["high"].to_numpy(), df["low"].to_numpy(), df["close"].to_numpy()
+        cierre_prev = df["close"].shift(1)
+        tr = pd.concat([df["high"] - df["low"], (df["high"] - cierre_prev).abs(),
+                        (df["low"] - cierre_prev).abs()], axis=1).max(axis=1)
+        atr_w = _rma(tr, periodo).to_numpy()
+        medio = (h + l) / 2
+        sup_b, inf_b = medio + multiplicador * atr_w, medio - multiplicador * atr_w
+        sup, inf = np.full(len(c), np.nan), np.full(len(c), np.nan)
+        tendencia = np.zeros(len(c))
+        for i in range(len(c)):
+            if np.isnan(atr_w[i]):
+                continue
+            if i == 0 or np.isnan(sup[i - 1]):
+                sup[i], inf[i], tendencia[i] = sup_b[i], inf_b[i], 1
+                continue
+            inf[i] = inf_b[i] if (inf_b[i] > inf[i - 1] or c[i - 1] < inf[i - 1]) else inf[i - 1]
+            sup[i] = sup_b[i] if (sup_b[i] < sup[i - 1] or c[i - 1] > sup[i - 1]) else sup[i - 1]
+            if tendencia[i - 1] == -1 and c[i] > sup[i - 1]:
+                tendencia[i] = 1
+            elif tendencia[i - 1] == 1 and c[i] < inf[i - 1]:
+                tendencia[i] = -1
+            else:
+                tendencia[i] = tendencia[i - 1]
+        t = pd.Series(tendencia, index=df.index)
+        entrada = (t == 1) & (t.shift(1) == -1)
+        salida = t == -1
+        stop = (df["close"] - pd.Series(inf, index=df.index)).where(lambda x: x > 0)
+        out[a] = _tabla(df, entrada, salida, stop.fillna(3 * atr(df, 14)))
     return out
 
 
@@ -392,5 +466,27 @@ FAMILIAS_TACTICAS = {
         "publicacion": "2019-05-01",
         "parametros": {"velas": 126, "mejores": 2},
         "rejilla": [{"velas": v, "mejores": 2} for v in (42, 126, 168)],
+    },
+    # --- investigador 5 dic 2026 (rejillas fijadas en las fichas ANTES de ver resultados) ---
+    "ruptura_volatilidad": {
+        "nombre": "Ruptura de volatilidad de Larry Williams (1 h)",
+        "funcion": ruptura_volatilidad,
+        "mercados": ["cripto", "apalancados"],
+        "laboratorio": False,   # solo cribado; si pasa, se valida con la rejilla de la ficha
+        "referencia": "Williams (1999), Long-Term Secrets to Short-Term Trading; versión cripto popular en GitHub/TradingView",
+        "publicacion": "1999-01-01",
+        "parametros": {"k": 0.5},
+        "rejilla": [{"k": k} for k in (0.3, 0.5, 0.7)],
+    },
+    "supertrend": {
+        "nombre": "Supertrend ATR 10 × 3 (4 h)",
+        "funcion": supertrend,
+        "velas": "4h",
+        "mercados": ["cripto", "apalancados"],
+        "laboratorio": False,   # solo cribado; si pasa, se valida con la rejilla de la ficha
+        "referencia": "Seban (Supertrend, ~2009); indicador y estrategia por defecto de TradingView",
+        "publicacion": "2009-01-01",
+        "parametros": {"periodo": 10, "multiplicador": 3.0},
+        "rejilla": [{"periodo": 10, "multiplicador": m} for m in (2.0, 3.0, 4.0)],
     },
 }

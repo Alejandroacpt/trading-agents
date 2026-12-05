@@ -202,6 +202,103 @@ def asignacion_vigilante(precios, activos, largo_corto=False, ofensivos=None,
 
 
 # ----------------------------------------------------------------------
+# INVESTIGADOR 5 DIC 2026 (fichas research/fichas/2026-12-05-*)
+# ----------------------------------------------------------------------
+
+LOOKBACKS_CONJUNTO = (5, 10, 20, 30, 60, 90, 150, 250, 360)
+
+
+def donchian_conjunto(precios, activos, largo_corto=False, lookbacks=LOOKBACKS_CONJUNTO):
+    """Conjunto de canales de Donchian (Zarattini, Pagani y Barbon, 2025).
+    Para cada ventana L: compra cuando el cierre supera el MÁXIMO cierre de
+    los L días anteriores; stop dinámico diario = el mayor entre el stop de
+    ayer y el punto medio (máximo + mínimo)/2 de los cierres de esos L días;
+    sale si el cierre cae por debajo del stop. La señal del activo es la media
+    de las 9 ventanas (de 0 a 1: el conjunto suaviza la entrada y la salida).
+    Solo largos. Reparto entre activos inverso a la volatilidad, como el resto
+    de familias (la fuente usa un objetivo de volatilidad del 25 % con
+    apalancamiento de hasta 2x, que aquí no se permite)."""
+    lookbacks = tuple(lookbacks)
+
+    def f(s):
+        v = s.to_numpy(dtype=float)
+        total = np.zeros(len(s))
+        valido = np.zeros(len(s), dtype=bool)
+        for L in lookbacks:
+            maximo = s.shift(1).rolling(L).max().to_numpy()
+            minimo = s.shift(1).rolling(L).min().to_numpy()
+            medio = (maximo + minimo) / 2
+            estado, stop = 0, np.nan
+            for i in range(len(v)):
+                if np.isnan(maximo[i]):
+                    continue
+                if L == max(lookbacks):
+                    valido[i] = True
+                if estado == 0:
+                    if v[i] > maximo[i]:
+                        estado, stop = 1, medio[i]
+                else:
+                    stop = max(stop, medio[i])
+                    if v[i] < stop:
+                        estado, stop = 0, np.nan
+                total[i] += estado
+        senal = pd.Series(total / len(lookbacks), index=s.index)
+        return senal.where(valido)   # sin señal hasta tener la ventana más larga
+    return _a_objetivos(_senal_diaria(precios, activos, f), precios, activos)
+
+
+# Activos cuyo futuro va en sentido CONTRARIO a nuestra serie de precios (USD/JPY y
+# USD/CHF: un largo en futuros de yen o de franco es un corto en el par frente al dólar).
+COT_INVERTIDOS = {"JPY=X", "CHF=X"}
+
+
+def indice_cot(semanas: int = 26) -> pd.DataFrame:
+    """Índice COT de los comerciales (Briese): posición neta de los comerciales
+    escalada entre su mínimo (0) y su máximo (1) de las últimas N semanas.
+    Se fecha en el SÁBADO siguiente al martes del informe (la CFTC lo publica el
+    viernes por la tarde), así nunca se usa antes de ser público."""
+    from src.data.institucional import cargar_cot
+
+    cot = cargar_cot()
+    if cot.empty:
+        return pd.DataFrame()
+    neto = cot.pivot_table(index="fecha", columns="activo", values="comerciales_neto")
+    minimo = neto.rolling(semanas, min_periods=semanas).min()
+    maximo = neto.rolling(semanas, min_periods=semanas).max()
+    indice = (neto - minimo) / (maximo - minimo).replace(0, np.nan)
+    indice.index = pd.DatetimeIndex(indice.index) + pd.Timedelta(days=4)
+    return indice
+
+
+def cot_comerciales(precios, activos, largo_corto=False, semanas=26, alto=0.75, bajo=0.25):
+    """Seguir a los comerciales en sus extremos (índice COT de Briese).
+    Comprado cuando el índice COT de los comerciales llega a `alto` (están
+    más comprados que casi nunca en N semanas: suelen acertar en los giros);
+    fuera (o corto, si el mercado admite cortos) cuando baja a `bajo`; entre
+    medias se mantiene la posición. Solo los activos con datos COT."""
+    indice = indice_cot(semanas)
+    con_cot = [a for a in activos if a in indice.columns and a in precios.columns]
+    if not con_cot:
+        return pd.DataFrame(np.nan, index=precios.index, columns=precios.columns)
+    senales = {}
+    for a in con_cot:
+        x = indice[a].dropna()
+        if a in COT_INVERTIDOS:
+            x = 1 - x
+        estado, pos = 0, []
+        for v in x.to_numpy():
+            if v >= alto:
+                estado = 1
+            elif v <= bajo:
+                estado = -1 if largo_corto else 0
+            pos.append(estado)
+        senales[a] = pd.Series(pos, index=x.index, dtype=float)
+    senal = pd.DataFrame(senales)
+    senal = senal.reindex(senal.index.union(precios.index)).ffill().reindex(precios.index)
+    return _a_objetivos(senal, precios, con_cot)
+
+
+# ----------------------------------------------------------------------
 # Catálogo (las rejillas se fijan ANTES de ver resultados)
 # ----------------------------------------------------------------------
 
@@ -271,5 +368,29 @@ FAMILIAS = {
         "rejilla": [{"top": 1, "amplitud": 1}, {"top": 2, "amplitud": 1}, {"top": 1, "amplitud": 2}],
         "mercados": ["multiactivo"],   # solo tiene sentido con ofensivos + refugio juntos
         "anadida": "2026-11-28",
+    },
+    # --- investigador 5 dic 2026 (rejillas fijadas en las fichas ANTES de ver resultados) ---
+    "donchian_conjunto": {
+        "nombre": "Conjunto de canales de Donchian",
+        "funcion": donchian_conjunto,
+        "referencia": "Zarattini, Pagani y Barbon (2025), Catching Crypto Trends, SSRN 5209907",
+        "publicacion": "2025-04-01",
+        "parametros": {"lookbacks": LOOKBACKS_CONJUNTO},
+        "rejilla": [{"lookbacks": LOOKBACKS_CONJUNTO[:7]}, {"lookbacks": LOOKBACKS_CONJUNTO},
+                    {"lookbacks": LOOKBACKS_CONJUNTO[2:]}],
+        "mercados": ["cripto"],
+        "laboratorio": False,   # solo cribado; si pasa, se valida con la rejilla de la ficha
+        "anadida": "2026-12-05",
+    },
+    "cot_comerciales": {
+        "nombre": "Índice COT de los comerciales",
+        "funcion": cot_comerciales,
+        "referencia": "Briese (2008), The Commitments of Traders Bible; índice COT de TradingView (26 semanas, 75/25)",
+        "publicacion": "2008-01-01",
+        "parametros": {"semanas": 26, "alto": 0.75, "bajo": 0.25},
+        "rejilla": [{"semanas": n, "alto": 0.75, "bajo": 0.25} for n in (13, 26, 52)],
+        "mercados": ["materias_primas", "forex"],
+        "laboratorio": False,   # solo cribado; si pasa, se valida con la rejilla de la ficha
+        "anadida": "2026-12-05",
     },
 }

@@ -62,7 +62,7 @@ def test_todos_los_experimentos_estan_bien_formados():
     exps = laboratorio.todos_los_experimentos()
     # los mercados solo de investigación (MERCADOS_INVESTIGACION) no entran en el laboratorio semanal
     esperados = sum(len([m for m in d.get("mercados", laboratorio.MERCADOS) if m in laboratorio.MERCADOS])
-                    for d in familias.FAMILIAS.values())
+                    for d in familias.FAMILIAS.values() if d.get("laboratorio", True))
     assert len(exps) == esperados
     assert len({e["id"] for e in exps}) == len(exps)
     for e in exps:
@@ -126,3 +126,37 @@ def test_vaa_va_al_refugio_si_un_ofensivo_cae():
     obj = familias.asignacion_vigilante(p, ["A", "B", "C"], defensivos=("R", "BIL")).dropna(how="all")
     assert obj.iloc[-1]["R"] == 1.0                     # uno cae: 100 % al mejor refugio
     assert obj.iloc[-1][["A", "B", "C"]].sum() == 0.0
+
+
+# ---------------------------------------------------------------- investigador 5 dic 2026
+
+def test_donchian_conjunto_entre_0_y_1_y_sale_al_perder_el_medio():
+    sube = np.linspace(100, 200, 400)
+    baja = np.linspace(200, 120, 120)
+    idx = pd.bdate_range("2018-01-01", periods=520)
+    p = pd.DataFrame({"A": np.r_[sube, baja]}, index=idx)
+    obj = familias.donchian_conjunto(p, ["A"], lookbacks=(5, 20, 60))
+    senal = obj["A"].ffill()
+    assert senal.dropna().between(0, 1.0001).all()
+    assert senal.iloc[390] == pytest.approx(1.0)       # subida limpia: todas las ventanas compradas
+    assert senal.iloc[-1] == pytest.approx(0.0)        # tras la caída, todas han salido
+
+
+def test_cot_comerciales_desfasa_el_informe_e_invierte_yen(monkeypatch):
+    fechas = pd.date_range("2017-01-03", periods=60, freq="7D")      # martes
+    neto = np.r_[np.linspace(0, 100, 30), np.linspace(100, 0, 30)]
+    cot = pd.concat([pd.DataFrame({"fecha": fechas, "activo": a, "comerciales_neto": neto}) for a in ("GLD", "JPY=X")])
+    import src.data.institucional as inst
+    monkeypatch.setattr(inst, "cargar_cot", lambda: cot)
+    ind = familias.indice_cot(semanas=10)
+    assert ind.index[0] == fechas[0] + pd.Timedelta(days=4)          # sábado: nunca antes de publicarse
+    idx = pd.bdate_range("2017-01-02", "2018-03-30")
+    p = pd.DataFrame({"GLD": 100.0, "JPY=X": 110.0}, index=idx) * (1 + np.arange(len(idx))[:, None] * 1e-4)
+    obj = familias.cot_comerciales(p, ["GLD", "JPY=X"], largo_corto=True, semanas=10).ffill()
+    momento = fechas[25] + pd.Timedelta(days=6)                      # comerciales en máximos
+    assert obj.loc[momento, "GLD"] > 0 and obj.loc[momento, "JPY=X"] < 0
+
+
+def test_familias_solo_investigador_no_entran_en_el_laboratorio_semanal():
+    ids = {e["familia"] for e in laboratorio.todos_los_experimentos()}
+    assert "donchian_conjunto" not in ids and "cot_comerciales" not in ids

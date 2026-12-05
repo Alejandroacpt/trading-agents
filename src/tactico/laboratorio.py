@@ -29,7 +29,14 @@ INICIO_TEST_TACTICO = "2024-07-01"
 #   acciones_inversos: el universo de acciones del sistema + SH y PSQ (ETFs inversos
 #                del S&P 500 y del Nasdaq-100), para familias que compran el inverso
 #                cuando el índice da una señal bajista (p. ej. patrones_graficos).
-MERCADOS_INVESTIGACION = {"apalancados": "acciones", "forex": "forex", "acciones_inversos": "acciones"}
+#   sectores:    los 11 ETFs sectoriales SPDR del universo de acciones (rotación sectorial).
+MERCADOS_INVESTIGACION = {"apalancados": "acciones", "forex": "forex", "acciones_inversos": "acciones",
+                          "sectores": "acciones"}
+
+# ETFs apalancados x3 e inversos de config/investigacion.yaml (fijado el 5 dic 2026: desde el 30 nov
+# ese archivo también tiene ETFs chinos, ADRs e índices mundiales, que no son de este mercado).
+APALANCADOS = ["TQQQ", "UPRO", "SOXL", "TECL", "TNA", "SH", "PSQ", "SQQQ", "SPXU"]
+SECTORES = ["XLK", "XLF", "XLE", "XLV", "XLI", "XLY", "XLP", "XLU", "XLB", "XLRE", "XLC"]
 
 
 def mercado_base(mercado: str) -> str:
@@ -48,6 +55,10 @@ def _activos(mercado: str, extra: bool) -> list[str]:
         return forex.cargar_config()["pares"]
     if mercado == "acciones_inversos":
         return list(conf["mercados"]["acciones"]["activos"]) + ["SH", "PSQ"]
+    if mercado == "apalancados":
+        return [a for a in APALANCADOS if a in horario.activos_investigacion("acciones")]
+    if mercado == "sectores":
+        return [a for a in SECTORES if a in conf["mercados"]["acciones"]["activos"]]
     if mercado in MERCADOS_INVESTIGACION:
         return horario.activos_investigacion(mercado_base(mercado))
     activos = list(conf["mercados"][mercado]["activos"])
@@ -95,7 +106,7 @@ def parametros_simulacion(mercado: str, mult_costes: float = 1.0) -> Parametros:
 
 
 ETIQUETA = {"cripto": "Cripto", "acciones": "Acciones y ETFs", "acciones_inversos": "Acciones y ETFs (+ inversos)", "apalancados": "ETFs apalancados x3",
-            "forex": "Forex (Dukascopy)"}
+            "forex": "Forex (Dukascopy)", "sectores": "ETFs sectoriales"}
 
 
 def experimento(familia_id: str, mercado: str) -> dict:
@@ -113,7 +124,8 @@ def experimento(familia_id: str, mercado: str) -> dict:
         "nombre": (f"{fam['nombre']} · {ETIQUETA.get(mercado, mercado)}"
                    .replace("(4 h) · Acciones y ETFs", "(media sesión) · Acciones y ETFs")
                    .replace("(4 h) · ETFs apalancados x3", "(media sesión) · ETFs apalancados x3")
-                   .replace("(4 h) · Acciones y ETFs (+ inversos)", "(media sesión) · Acciones y ETFs (+ inversos)")),
+                   .replace("(4 h) · Acciones y ETFs (+ inversos)", "(media sesión) · Acciones y ETFs (+ inversos)")
+                   .replace("(4 h) · ETFs sectoriales", "(media sesión) · ETFs sectoriales")),
         "familia": familia_id,
         "mercado": f"tactico_{mercado}",
         "papel": "táctico",
