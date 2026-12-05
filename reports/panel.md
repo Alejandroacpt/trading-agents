@@ -1,4 +1,4 @@
-# Panel del sistema · 05/12/2026 07:50 UTC
+# Panel del sistema · 05/12/2026 22:50 UTC
 
 ## Cartera
 
@@ -32,7 +32,7 @@ Próximas aportaciones: 200 € el día 1 de cada mes. Siguiente fase al superar
 
 ## Cuenta paper (Alpaca)
 
-Capital gestionado 1,183 $ · posiciones 1,194 $ · actualizado 2026-12-05 07:50 UTC
+Capital gestionado 1,183 $ · posiciones 1,194 $ · actualizado 2026-12-05 22:50 UTC
 
 | Activo | Real | Objetivo | Diferencia |
 |---|---|---|---|
@@ -64,8 +64,8 @@ Capital gestionado 1,183 $ · posiciones 1,194 $ · actualizado 2026-12-05 07:50
 
 ## Investigación
 
-- Pruebas acumuladas (listón del Sharpe deflactado): **237**
-- Ideas cribadas: 16 · pasaron el cribado: 1
-- Últimas fichas: [patrones_graficos](../research/fichas/patrones_graficos.md), [2026-11-28-vaa-g4](../research/fichas/2026-11-28-vaa-g4.md), [2026-11-28-momentum-transversal-cripto](../research/fichas/2026-11-28-momentum-transversal-cripto.md), [2026-11-26-propuesta-sma200-apalancados](../research/fichas/2026-11-26-propuesta-sma200-apalancados.md), [2026-11-26-cortos-cripto-corto_ruptura_bajista](../research/fichas/2026-11-26-cortos-cripto-corto_ruptura_bajista.md)
+- Pruebas acumuladas (listón del Sharpe deflactado): **254**
+- Ideas cribadas: 24 · pasaron el cribado: 4
+- Últimas fichas: [patrones_graficos](../research/fichas/patrones_graficos.md), [2026-12-05-supertrend-cripto](../research/fichas/2026-12-05-supertrend-cripto.md), [2026-12-05-supertrend-apalancados](../research/fichas/2026-12-05-supertrend-apalancados.md), [2026-12-05-ruptura-volatilidad-cripto](../research/fichas/2026-12-05-ruptura-volatilidad-cripto.md), [2026-12-05-ruptura-volatilidad-apalancados](../research/fichas/2026-12-05-ruptura-volatilidad-apalancados.md)
 - Informes: [laboratorio](laboratorio/ultimo.md) · [laboratorio táctico](laboratorio/tactico.md) · [auditor](auditor/ultimo.md) · [señales](senales.md)
 
