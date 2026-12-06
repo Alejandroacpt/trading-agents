@@ -43,84 +43,84 @@ faber|meses=8,faber,faber,multi,meses=8,2026-11-23,2026-12-01,0.543,0.614,biblio
 "halloween|entrada=10, salida=5",halloween,halloween,multi,"entrada=10, salida=5",2026-11-23,2026-12-01,0.426,0.42,biblioteca
 "halloween|entrada=11, salida=4",halloween,halloween,multi,"entrada=11, salida=4",2026-11-23,2026-12-01,0.421,0.307,biblioteca
 "halloween|entrada=11, salida=5",halloween,halloween,multi,"entrada=11, salida=5",2026-11-23,2026-12-01,0.448,0.463,biblioteca
-lab_carry_divisas__forex|modo=con_tendencia,lab_carry_divisas__forex,carry_divisas,forex,modo=con_tendencia,2026-11-23,2026-11-29,0.316,0.124,laboratorio
-lab_carry_divisas__forex|modo=ranking,lab_carry_divisas__forex,carry_divisas,forex,modo=ranking,2026-11-23,2026-11-29,0.191,0.315,laboratorio
-lab_carry_divisas__forex|modo=signo,lab_carry_divisas__forex,carry_divisas,forex,modo=signo,2026-11-23,2026-11-29,0.227,0.458,laboratorio
-lab_momentum_mensual__bonos|meses=12,lab_momentum_mensual__bonos,momentum_mensual,bonos,meses=12,2026-11-23,2026-11-29,0.288,-0.11,laboratorio
-lab_momentum_mensual__bonos|meses=3,lab_momentum_mensual__bonos,momentum_mensual,bonos,meses=3,2026-11-23,2026-11-29,0.2,-0.325,laboratorio
-lab_momentum_mensual__bonos|meses=6,lab_momentum_mensual__bonos,momentum_mensual,bonos,meses=6,2026-11-23,2026-11-29,0.114,-0.175,laboratorio
-lab_momentum_mensual__cripto|meses=12,lab_momentum_mensual__cripto,momentum_mensual,cripto,meses=12,2026-11-23,2026-11-29,1.102,0.616,laboratorio
-lab_momentum_mensual__cripto|meses=3,lab_momentum_mensual__cripto,momentum_mensual,cripto,meses=3,2026-11-23,2026-11-29,1.075,0.586,laboratorio
-lab_momentum_mensual__cripto|meses=6,lab_momentum_mensual__cripto,momentum_mensual,cripto,meses=6,2026-11-23,2026-11-29,1.188,0.672,laboratorio
-lab_momentum_mensual__forex|meses=12,lab_momentum_mensual__forex,momentum_mensual,forex,meses=12,2026-11-23,2026-11-29,-0.025,-0.132,laboratorio
-lab_momentum_mensual__forex|meses=3,lab_momentum_mensual__forex,momentum_mensual,forex,meses=3,2026-11-23,2026-11-29,0.232,-0.292,laboratorio
-lab_momentum_mensual__forex|meses=6,lab_momentum_mensual__forex,momentum_mensual,forex,meses=6,2026-11-23,2026-11-29,-0.135,-0.403,laboratorio
-lab_momentum_mensual__materias_primas|meses=12,lab_momentum_mensual__materias_primas,momentum_mensual,materias_primas,meses=12,2026-11-23,2026-11-29,0.4,0.609,laboratorio
-lab_momentum_mensual__materias_primas|meses=3,lab_momentum_mensual__materias_primas,momentum_mensual,materias_primas,meses=3,2026-11-23,2026-11-29,0.204,0.612,laboratorio
-lab_momentum_mensual__materias_primas|meses=6,lab_momentum_mensual__materias_primas,momentum_mensual,materias_primas,meses=6,2026-11-23,2026-11-29,0.433,0.7,laboratorio
-lab_momentum_mensual__renta_variable|meses=12,lab_momentum_mensual__renta_variable,momentum_mensual,renta_variable,meses=12,2026-11-23,2026-11-29,0.617,0.459,laboratorio
-lab_momentum_mensual__renta_variable|meses=3,lab_momentum_mensual__renta_variable,momentum_mensual,renta_variable,meses=3,2026-11-23,2026-11-29,0.644,0.567,laboratorio
-lab_momentum_mensual__renta_variable|meses=6,lab_momentum_mensual__renta_variable,momentum_mensual,renta_variable,meses=6,2026-11-23,2026-11-29,0.573,0.345,laboratorio
-"lab_multi_horizonte__bonos|horizontes=(1, 3, 12)",lab_multi_horizonte__bonos,multi_horizonte,bonos,"horizontes=(1, 3, 12)",2026-11-23,2026-11-29,0.213,-0.335,laboratorio
-"lab_multi_horizonte__bonos|horizontes=(1, 3, 6, 12)",lab_multi_horizonte__bonos,multi_horizonte,bonos,"horizontes=(1, 3, 6, 12)",2026-11-23,2026-11-29,0.194,-0.298,laboratorio
-"lab_multi_horizonte__bonos|horizontes=(3, 6, 12)",lab_multi_horizonte__bonos,multi_horizonte,bonos,"horizontes=(3, 6, 12)",2026-11-23,2026-11-29,0.217,-0.22,laboratorio
-"lab_multi_horizonte__cripto|horizontes=(1, 3, 12)",lab_multi_horizonte__cripto,multi_horizonte,cripto,"horizontes=(1, 3, 12)",2026-11-23,2026-11-29,1.173,0.681,laboratorio
-"lab_multi_horizonte__cripto|horizontes=(1, 3, 6, 12)",lab_multi_horizonte__cripto,multi_horizonte,cripto,"horizontes=(1, 3, 6, 12)",2026-11-23,2026-11-29,1.17,0.657,laboratorio
-"lab_multi_horizonte__cripto|horizontes=(3, 6, 12)",lab_multi_horizonte__cripto,multi_horizonte,cripto,"horizontes=(3, 6, 12)",2026-11-23,2026-11-29,1.131,0.603,laboratorio
-"lab_multi_horizonte__forex|horizontes=(1, 3, 12)",lab_multi_horizonte__forex,multi_horizonte,forex,"horizontes=(1, 3, 12)",2026-11-23,2026-11-29,0.124,-0.285,laboratorio
-"lab_multi_horizonte__forex|horizontes=(1, 3, 6, 12)",lab_multi_horizonte__forex,multi_horizonte,forex,"horizontes=(1, 3, 6, 12)",2026-11-23,2026-11-29,0.034,-0.342,laboratorio
-"lab_multi_horizonte__forex|horizontes=(3, 6, 12)",lab_multi_horizonte__forex,multi_horizonte,forex,"horizontes=(3, 6, 12)",2026-11-23,2026-11-29,0.017,-0.323,laboratorio
-"lab_multi_horizonte__materias_primas|horizontes=(1, 3, 12)",lab_multi_horizonte__materias_primas,multi_horizonte,materias_primas,"horizontes=(1, 3, 12)",2026-11-23,2026-11-29,0.432,0.704,laboratorio
-"lab_multi_horizonte__materias_primas|horizontes=(1, 3, 6, 12)",lab_multi_horizonte__materias_primas,multi_horizonte,materias_primas,"horizontes=(1, 3, 6, 12)",2026-11-23,2026-11-29,0.471,0.717,laboratorio
-"lab_multi_horizonte__materias_primas|horizontes=(3, 6, 12)",lab_multi_horizonte__materias_primas,multi_horizonte,materias_primas,"horizontes=(3, 6, 12)",2026-11-23,2026-11-29,0.445,0.669,laboratorio
-"lab_multi_horizonte__renta_variable|horizontes=(1, 3, 12)",lab_multi_horizonte__renta_variable,multi_horizonte,renta_variable,"horizontes=(1, 3, 12)",2026-11-23,2026-11-29,0.592,0.465,laboratorio
-"lab_multi_horizonte__renta_variable|horizontes=(1, 3, 6, 12)",lab_multi_horizonte__renta_variable,multi_horizonte,renta_variable,"horizontes=(1, 3, 6, 12)",2026-11-23,2026-11-29,0.584,0.442,laboratorio
-"lab_multi_horizonte__renta_variable|horizontes=(3, 6, 12)",lab_multi_horizonte__renta_variable,multi_horizonte,renta_variable,"horizontes=(3, 6, 12)",2026-11-23,2026-11-29,0.602,0.47,laboratorio
-lab_reversion_rsi2__bonos|umbral=10,lab_reversion_rsi2__bonos,reversion_rsi2,bonos,umbral=10,2026-11-23,2026-11-29,-0.166,-0.236,laboratorio
-lab_reversion_rsi2__bonos|umbral=20,lab_reversion_rsi2__bonos,reversion_rsi2,bonos,umbral=20,2026-11-23,2026-11-29,-0.353,-0.359,laboratorio
-lab_reversion_rsi2__bonos|umbral=5,lab_reversion_rsi2__bonos,reversion_rsi2,bonos,umbral=5,2026-11-23,2026-11-29,-0.041,0.182,laboratorio
-lab_reversion_rsi2__cripto|umbral=10,lab_reversion_rsi2__cripto,reversion_rsi2,cripto,umbral=10,2026-11-23,2026-11-29,0.123,-0.054,laboratorio
-lab_reversion_rsi2__cripto|umbral=20,lab_reversion_rsi2__cripto,reversion_rsi2,cripto,umbral=20,2026-11-23,2026-11-29,0.034,-0.071,laboratorio
-lab_reversion_rsi2__cripto|umbral=5,lab_reversion_rsi2__cripto,reversion_rsi2,cripto,umbral=5,2026-11-23,2026-11-29,0.652,0.26,laboratorio
-lab_reversion_rsi2__forex|umbral=10,lab_reversion_rsi2__forex,reversion_rsi2,forex,umbral=10,2026-11-23,2026-11-29,-0.246,-0.432,laboratorio
-lab_reversion_rsi2__forex|umbral=20,lab_reversion_rsi2__forex,reversion_rsi2,forex,umbral=20,2026-11-23,2026-11-29,-0.262,-0.613,laboratorio
-lab_reversion_rsi2__forex|umbral=5,lab_reversion_rsi2__forex,reversion_rsi2,forex,umbral=5,2026-11-23,2026-11-29,-0.269,-0.29,laboratorio
-lab_reversion_rsi2__materias_primas|umbral=10,lab_reversion_rsi2__materias_primas,reversion_rsi2,materias_primas,umbral=10,2026-11-23,2026-11-29,-0.204,-0.056,laboratorio
-lab_reversion_rsi2__materias_primas|umbral=20,lab_reversion_rsi2__materias_primas,reversion_rsi2,materias_primas,umbral=20,2026-11-23,2026-11-29,-0.218,0.018,laboratorio
-lab_reversion_rsi2__materias_primas|umbral=5,lab_reversion_rsi2__materias_primas,reversion_rsi2,materias_primas,umbral=5,2026-11-23,2026-11-29,0.024,0.387,laboratorio
-lab_reversion_rsi2__renta_variable|umbral=10,lab_reversion_rsi2__renta_variable,reversion_rsi2,renta_variable,umbral=10,2026-11-23,2026-11-29,0.302,-0.056,laboratorio
-lab_reversion_rsi2__renta_variable|umbral=20,lab_reversion_rsi2__renta_variable,reversion_rsi2,renta_variable,umbral=20,2026-11-23,2026-11-29,0.305,-0.086,laboratorio
-lab_reversion_rsi2__renta_variable|umbral=5,lab_reversion_rsi2__renta_variable,reversion_rsi2,renta_variable,umbral=5,2026-11-23,2026-11-29,0.206,-0.106,laboratorio
-lab_ruptura_canal__bonos|dias=100,lab_ruptura_canal__bonos,ruptura_canal,bonos,dias=100,2026-11-23,2026-11-29,0.246,-0.074,laboratorio
-lab_ruptura_canal__bonos|dias=20,lab_ruptura_canal__bonos,ruptura_canal,bonos,dias=20,2026-11-23,2026-11-29,0.141,-0.23,laboratorio
-lab_ruptura_canal__bonos|dias=50,lab_ruptura_canal__bonos,ruptura_canal,bonos,dias=50,2026-11-23,2026-11-29,0.275,0.125,laboratorio
-lab_ruptura_canal__cripto|dias=100,lab_ruptura_canal__cripto,ruptura_canal,cripto,dias=100,2026-11-23,2026-11-29,1.207,0.992,laboratorio
-lab_ruptura_canal__cripto|dias=20,lab_ruptura_canal__cripto,ruptura_canal,cripto,dias=20,2026-11-23,2026-11-29,1.575,1.234,laboratorio
-lab_ruptura_canal__cripto|dias=50,lab_ruptura_canal__cripto,ruptura_canal,cripto,dias=50,2026-11-23,2026-11-29,1.173,1.035,laboratorio
-lab_ruptura_canal__forex|dias=100,lab_ruptura_canal__forex,ruptura_canal,forex,dias=100,2026-11-23,2026-11-29,-0.013,-0.327,laboratorio
-lab_ruptura_canal__forex|dias=20,lab_ruptura_canal__forex,ruptura_canal,forex,dias=20,2026-11-23,2026-11-29,-0.097,-0.209,laboratorio
-lab_ruptura_canal__forex|dias=50,lab_ruptura_canal__forex,ruptura_canal,forex,dias=50,2026-11-23,2026-11-29,0.088,-0.142,laboratorio
-lab_ruptura_canal__materias_primas|dias=100,lab_ruptura_canal__materias_primas,ruptura_canal,materias_primas,dias=100,2026-11-23,2026-11-29,0.559,0.596,laboratorio
-lab_ruptura_canal__materias_primas|dias=20,lab_ruptura_canal__materias_primas,ruptura_canal,materias_primas,dias=20,2026-11-23,2026-11-29,0.232,0.367,laboratorio
-lab_ruptura_canal__materias_primas|dias=50,lab_ruptura_canal__materias_primas,ruptura_canal,materias_primas,dias=50,2026-11-23,2026-11-29,0.526,0.817,laboratorio
-lab_ruptura_canal__renta_variable|dias=100,lab_ruptura_canal__renta_variable,ruptura_canal,renta_variable,dias=100,2026-11-23,2026-11-29,0.502,0.285,laboratorio
-lab_ruptura_canal__renta_variable|dias=20,lab_ruptura_canal__renta_variable,ruptura_canal,renta_variable,dias=20,2026-11-23,2026-11-29,0.28,0.373,laboratorio
-lab_ruptura_canal__renta_variable|dias=50,lab_ruptura_canal__renta_variable,ruptura_canal,renta_variable,dias=50,2026-11-23,2026-11-29,0.447,0.33,laboratorio
-lab_tendencia_media__bonos|dias=100,lab_tendencia_media__bonos,tendencia_media,bonos,dias=100,2026-11-23,2026-11-29,0.096,-0.177,laboratorio
-lab_tendencia_media__bonos|dias=200,lab_tendencia_media__bonos,tendencia_media,bonos,dias=200,2026-11-23,2026-11-29,0.067,-0.365,laboratorio
-lab_tendencia_media__bonos|dias=50,lab_tendencia_media__bonos,tendencia_media,bonos,dias=50,2026-11-23,2026-11-29,-0.045,-0.319,laboratorio
-lab_tendencia_media__cripto|dias=100,lab_tendencia_media__cripto,tendencia_media,cripto,dias=100,2026-11-23,2026-11-29,1.283,0.94,laboratorio
-lab_tendencia_media__cripto|dias=200,lab_tendencia_media__cripto,tendencia_media,cripto,dias=200,2026-11-23,2026-11-29,1.345,0.906,laboratorio
-lab_tendencia_media__cripto|dias=50,lab_tendencia_media__cripto,tendencia_media,cripto,dias=50,2026-11-23,2026-11-29,1.517,1.202,laboratorio
-lab_tendencia_media__forex|dias=100,lab_tendencia_media__forex,tendencia_media,forex,dias=100,2026-11-23,2026-11-29,0.19,-0.04,laboratorio
-lab_tendencia_media__forex|dias=200,lab_tendencia_media__forex,tendencia_media,forex,dias=200,2026-11-23,2026-11-29,0.043,-0.247,laboratorio
-lab_tendencia_media__forex|dias=50,lab_tendencia_media__forex,tendencia_media,forex,dias=50,2026-11-23,2026-11-29,-0.075,-0.344,laboratorio
-lab_tendencia_media__materias_primas|dias=100,lab_tendencia_media__materias_primas,tendencia_media,materias_primas,dias=100,2026-11-23,2026-11-29,0.28,0.526,laboratorio
-lab_tendencia_media__materias_primas|dias=200,lab_tendencia_media__materias_primas,tendencia_media,materias_primas,dias=200,2026-11-23,2026-11-29,0.473,0.505,laboratorio
-lab_tendencia_media__materias_primas|dias=50,lab_tendencia_media__materias_primas,tendencia_media,materias_primas,dias=50,2026-11-23,2026-11-29,0.452,0.604,laboratorio
-lab_tendencia_media__renta_variable|dias=100,lab_tendencia_media__renta_variable,tendencia_media,renta_variable,dias=100,2026-11-23,2026-11-29,0.477,0.458,laboratorio
-lab_tendencia_media__renta_variable|dias=200,lab_tendencia_media__renta_variable,tendencia_media,renta_variable,dias=200,2026-11-23,2026-11-29,0.538,0.414,laboratorio
-lab_tendencia_media__renta_variable|dias=50,lab_tendencia_media__renta_variable,tendencia_media,renta_variable,dias=50,2026-11-23,2026-11-29,0.35,0.268,laboratorio
+lab_carry_divisas__forex|modo=con_tendencia,lab_carry_divisas__forex,carry_divisas,forex,modo=con_tendencia,2026-11-23,2026-12-06,0.322,0.149,laboratorio
+lab_carry_divisas__forex|modo=ranking,lab_carry_divisas__forex,carry_divisas,forex,modo=ranking,2026-11-23,2026-12-06,0.195,0.338,laboratorio
+lab_carry_divisas__forex|modo=signo,lab_carry_divisas__forex,carry_divisas,forex,modo=signo,2026-11-23,2026-12-06,0.231,0.476,laboratorio
+lab_momentum_mensual__bonos|meses=12,lab_momentum_mensual__bonos,momentum_mensual,bonos,meses=12,2026-11-23,2026-12-06,0.288,-0.11,laboratorio
+lab_momentum_mensual__bonos|meses=3,lab_momentum_mensual__bonos,momentum_mensual,bonos,meses=3,2026-11-23,2026-12-06,0.197,-0.335,laboratorio
+lab_momentum_mensual__bonos|meses=6,lab_momentum_mensual__bonos,momentum_mensual,bonos,meses=6,2026-11-23,2026-12-06,0.114,-0.174,laboratorio
+lab_momentum_mensual__cripto|meses=12,lab_momentum_mensual__cripto,momentum_mensual,cripto,meses=12,2026-11-23,2026-12-06,1.101,0.615,laboratorio
+lab_momentum_mensual__cripto|meses=3,lab_momentum_mensual__cripto,momentum_mensual,cripto,meses=3,2026-11-23,2026-12-06,1.077,0.588,laboratorio
+lab_momentum_mensual__cripto|meses=6,lab_momentum_mensual__cripto,momentum_mensual,cripto,meses=6,2026-11-23,2026-12-06,1.188,0.673,laboratorio
+lab_momentum_mensual__forex|meses=12,lab_momentum_mensual__forex,momentum_mensual,forex,meses=12,2026-11-23,2026-12-06,-0.021,-0.114,laboratorio
+lab_momentum_mensual__forex|meses=3,lab_momentum_mensual__forex,momentum_mensual,forex,meses=3,2026-11-23,2026-12-06,0.236,-0.271,laboratorio
+lab_momentum_mensual__forex|meses=6,lab_momentum_mensual__forex,momentum_mensual,forex,meses=6,2026-11-23,2026-12-06,-0.13,-0.38,laboratorio
+lab_momentum_mensual__materias_primas|meses=12,lab_momentum_mensual__materias_primas,momentum_mensual,materias_primas,meses=12,2026-11-23,2026-12-06,0.401,0.611,laboratorio
+lab_momentum_mensual__materias_primas|meses=3,lab_momentum_mensual__materias_primas,momentum_mensual,materias_primas,meses=3,2026-11-23,2026-12-06,0.207,0.617,laboratorio
+lab_momentum_mensual__materias_primas|meses=6,lab_momentum_mensual__materias_primas,momentum_mensual,materias_primas,meses=6,2026-11-23,2026-12-06,0.435,0.705,laboratorio
+lab_momentum_mensual__renta_variable|meses=12,lab_momentum_mensual__renta_variable,momentum_mensual,renta_variable,meses=12,2026-11-23,2026-12-06,0.619,0.467,laboratorio
+lab_momentum_mensual__renta_variable|meses=3,lab_momentum_mensual__renta_variable,momentum_mensual,renta_variable,meses=3,2026-11-23,2026-12-06,0.647,0.579,laboratorio
+lab_momentum_mensual__renta_variable|meses=6,lab_momentum_mensual__renta_variable,momentum_mensual,renta_variable,meses=6,2026-11-23,2026-12-06,0.576,0.355,laboratorio
+"lab_multi_horizonte__bonos|horizontes=(1, 3, 12)",lab_multi_horizonte__bonos,multi_horizonte,bonos,"horizontes=(1, 3, 12)",2026-11-23,2026-12-06,0.211,-0.342,laboratorio
+"lab_multi_horizonte__bonos|horizontes=(1, 3, 6, 12)",lab_multi_horizonte__bonos,multi_horizonte,bonos,"horizontes=(1, 3, 6, 12)",2026-11-23,2026-12-06,0.191,-0.303,laboratorio
+"lab_multi_horizonte__bonos|horizontes=(3, 6, 12)",lab_multi_horizonte__bonos,multi_horizonte,bonos,"horizontes=(3, 6, 12)",2026-11-23,2026-12-06,0.216,-0.224,laboratorio
+"lab_multi_horizonte__cripto|horizontes=(1, 3, 12)",lab_multi_horizonte__cripto,multi_horizonte,cripto,"horizontes=(1, 3, 12)",2026-11-23,2026-12-06,1.173,0.681,laboratorio
+"lab_multi_horizonte__cripto|horizontes=(1, 3, 6, 12)",lab_multi_horizonte__cripto,multi_horizonte,cripto,"horizontes=(1, 3, 6, 12)",2026-11-23,2026-12-06,1.17,0.657,laboratorio
+"lab_multi_horizonte__cripto|horizontes=(3, 6, 12)",lab_multi_horizonte__cripto,multi_horizonte,cripto,"horizontes=(3, 6, 12)",2026-11-23,2026-12-06,1.132,0.604,laboratorio
+"lab_multi_horizonte__forex|horizontes=(1, 3, 12)",lab_multi_horizonte__forex,multi_horizonte,forex,"horizontes=(1, 3, 12)",2026-11-23,2026-12-06,0.129,-0.262,laboratorio
+"lab_multi_horizonte__forex|horizontes=(1, 3, 6, 12)",lab_multi_horizonte__forex,multi_horizonte,forex,"horizontes=(1, 3, 6, 12)",2026-11-23,2026-12-06,0.039,-0.317,laboratorio
+"lab_multi_horizonte__forex|horizontes=(3, 6, 12)",lab_multi_horizonte__forex,multi_horizonte,forex,"horizontes=(3, 6, 12)",2026-11-23,2026-12-06,0.022,-0.299,laboratorio
+"lab_multi_horizonte__materias_primas|horizontes=(1, 3, 12)",lab_multi_horizonte__materias_primas,multi_horizonte,materias_primas,"horizontes=(1, 3, 12)",2026-11-23,2026-12-06,0.434,0.71,laboratorio
+"lab_multi_horizonte__materias_primas|horizontes=(1, 3, 6, 12)",lab_multi_horizonte__materias_primas,multi_horizonte,materias_primas,"horizontes=(1, 3, 6, 12)",2026-11-23,2026-12-06,0.474,0.723,laboratorio
+"lab_multi_horizonte__materias_primas|horizontes=(3, 6, 12)",lab_multi_horizonte__materias_primas,multi_horizonte,materias_primas,"horizontes=(3, 6, 12)",2026-11-23,2026-12-06,0.447,0.673,laboratorio
+"lab_multi_horizonte__renta_variable|horizontes=(1, 3, 12)",lab_multi_horizonte__renta_variable,multi_horizonte,renta_variable,"horizontes=(1, 3, 12)",2026-11-23,2026-12-06,0.594,0.473,laboratorio
+"lab_multi_horizonte__renta_variable|horizontes=(1, 3, 6, 12)",lab_multi_horizonte__renta_variable,multi_horizonte,renta_variable,"horizontes=(1, 3, 6, 12)",2026-11-23,2026-12-06,0.586,0.45,laboratorio
+"lab_multi_horizonte__renta_variable|horizontes=(3, 6, 12)",lab_multi_horizonte__renta_variable,multi_horizonte,renta_variable,"horizontes=(3, 6, 12)",2026-11-23,2026-12-06,0.605,0.48,laboratorio
+lab_reversion_rsi2__bonos|umbral=10,lab_reversion_rsi2__bonos,reversion_rsi2,bonos,umbral=10,2026-11-23,2026-12-06,-0.166,-0.236,laboratorio
+lab_reversion_rsi2__bonos|umbral=20,lab_reversion_rsi2__bonos,reversion_rsi2,bonos,umbral=20,2026-11-23,2026-12-06,-0.357,-0.359,laboratorio
+lab_reversion_rsi2__bonos|umbral=5,lab_reversion_rsi2__bonos,reversion_rsi2,bonos,umbral=5,2026-11-23,2026-12-06,-0.038,0.182,laboratorio
+lab_reversion_rsi2__cripto|umbral=10,lab_reversion_rsi2__cripto,reversion_rsi2,cripto,umbral=10,2026-11-23,2026-12-06,0.123,-0.054,laboratorio
+lab_reversion_rsi2__cripto|umbral=20,lab_reversion_rsi2__cripto,reversion_rsi2,cripto,umbral=20,2026-11-23,2026-12-06,0.034,-0.071,laboratorio
+lab_reversion_rsi2__cripto|umbral=5,lab_reversion_rsi2__cripto,reversion_rsi2,cripto,umbral=5,2026-11-23,2026-12-06,0.651,0.26,laboratorio
+lab_reversion_rsi2__forex|umbral=10,lab_reversion_rsi2__forex,reversion_rsi2,forex,umbral=10,2026-11-23,2026-12-06,-0.243,-0.413,laboratorio
+lab_reversion_rsi2__forex|umbral=20,lab_reversion_rsi2__forex,reversion_rsi2,forex,umbral=20,2026-11-23,2026-12-06,-0.26,-0.6,laboratorio
+lab_reversion_rsi2__forex|umbral=5,lab_reversion_rsi2__forex,reversion_rsi2,forex,umbral=5,2026-11-23,2026-12-06,-0.265,-0.265,laboratorio
+lab_reversion_rsi2__materias_primas|umbral=10,lab_reversion_rsi2__materias_primas,reversion_rsi2,materias_primas,umbral=10,2026-11-23,2026-12-06,-0.206,-0.063,laboratorio
+lab_reversion_rsi2__materias_primas|umbral=20,lab_reversion_rsi2__materias_primas,reversion_rsi2,materias_primas,umbral=20,2026-11-23,2026-12-06,-0.22,0.014,laboratorio
+lab_reversion_rsi2__materias_primas|umbral=5,lab_reversion_rsi2__materias_primas,reversion_rsi2,materias_primas,umbral=5,2026-11-23,2026-12-06,0.019,0.377,laboratorio
+lab_reversion_rsi2__renta_variable|umbral=10,lab_reversion_rsi2__renta_variable,reversion_rsi2,renta_variable,umbral=10,2026-11-23,2026-12-06,0.304,-0.056,laboratorio
+lab_reversion_rsi2__renta_variable|umbral=20,lab_reversion_rsi2__renta_variable,reversion_rsi2,renta_variable,umbral=20,2026-11-23,2026-12-06,0.306,-0.089,laboratorio
+lab_reversion_rsi2__renta_variable|umbral=5,lab_reversion_rsi2__renta_variable,reversion_rsi2,renta_variable,umbral=5,2026-11-23,2026-12-06,0.209,-0.106,laboratorio
+lab_ruptura_canal__bonos|dias=100,lab_ruptura_canal__bonos,ruptura_canal,bonos,dias=100,2026-11-23,2026-12-06,0.245,-0.074,laboratorio
+lab_ruptura_canal__bonos|dias=20,lab_ruptura_canal__bonos,ruptura_canal,bonos,dias=20,2026-11-23,2026-12-06,0.136,-0.243,laboratorio
+lab_ruptura_canal__bonos|dias=50,lab_ruptura_canal__bonos,ruptura_canal,bonos,dias=50,2026-11-23,2026-12-06,0.27,0.112,laboratorio
+lab_ruptura_canal__cripto|dias=100,lab_ruptura_canal__cripto,ruptura_canal,cripto,dias=100,2026-11-23,2026-12-06,1.206,0.991,laboratorio
+lab_ruptura_canal__cripto|dias=20,lab_ruptura_canal__cripto,ruptura_canal,cripto,dias=20,2026-11-23,2026-12-06,1.574,1.233,laboratorio
+lab_ruptura_canal__cripto|dias=50,lab_ruptura_canal__cripto,ruptura_canal,cripto,dias=50,2026-11-23,2026-12-06,1.172,1.034,laboratorio
+lab_ruptura_canal__forex|dias=100,lab_ruptura_canal__forex,ruptura_canal,forex,dias=100,2026-11-23,2026-12-06,-0.008,-0.303,laboratorio
+lab_ruptura_canal__forex|dias=20,lab_ruptura_canal__forex,ruptura_canal,forex,dias=20,2026-11-23,2026-12-06,-0.091,-0.18,laboratorio
+lab_ruptura_canal__forex|dias=50,lab_ruptura_canal__forex,ruptura_canal,forex,dias=50,2026-11-23,2026-12-06,0.094,-0.113,laboratorio
+lab_ruptura_canal__materias_primas|dias=100,lab_ruptura_canal__materias_primas,ruptura_canal,materias_primas,dias=100,2026-11-23,2026-12-06,0.559,0.595,laboratorio
+lab_ruptura_canal__materias_primas|dias=20,lab_ruptura_canal__materias_primas,ruptura_canal,materias_primas,dias=20,2026-11-23,2026-12-06,0.232,0.366,laboratorio
+lab_ruptura_canal__materias_primas|dias=50,lab_ruptura_canal__materias_primas,ruptura_canal,materias_primas,dias=50,2026-11-23,2026-12-06,0.525,0.816,laboratorio
+lab_ruptura_canal__renta_variable|dias=100,lab_ruptura_canal__renta_variable,ruptura_canal,renta_variable,dias=100,2026-11-23,2026-12-06,0.502,0.285,laboratorio
+lab_ruptura_canal__renta_variable|dias=20,lab_ruptura_canal__renta_variable,ruptura_canal,renta_variable,dias=20,2026-11-23,2026-12-06,0.28,0.373,laboratorio
+lab_ruptura_canal__renta_variable|dias=50,lab_ruptura_canal__renta_variable,ruptura_canal,renta_variable,dias=50,2026-11-23,2026-12-06,0.447,0.329,laboratorio
+lab_tendencia_media__bonos|dias=100,lab_tendencia_media__bonos,tendencia_media,bonos,dias=100,2026-11-23,2026-12-06,0.087,-0.2,laboratorio
+lab_tendencia_media__bonos|dias=200,lab_tendencia_media__bonos,tendencia_media,bonos,dias=200,2026-11-23,2026-12-06,0.066,-0.366,laboratorio
+lab_tendencia_media__bonos|dias=50,lab_tendencia_media__bonos,tendencia_media,bonos,dias=50,2026-11-23,2026-12-06,-0.051,-0.335,laboratorio
+lab_tendencia_media__cripto|dias=100,lab_tendencia_media__cripto,tendencia_media,cripto,dias=100,2026-11-23,2026-12-06,1.282,0.939,laboratorio
+lab_tendencia_media__cripto|dias=200,lab_tendencia_media__cripto,tendencia_media,cripto,dias=200,2026-11-23,2026-12-06,1.344,0.905,laboratorio
+lab_tendencia_media__cripto|dias=50,lab_tendencia_media__cripto,tendencia_media,cripto,dias=50,2026-11-23,2026-12-06,1.516,1.201,laboratorio
+lab_tendencia_media__forex|dias=100,lab_tendencia_media__forex,tendencia_media,forex,dias=100,2026-11-23,2026-12-06,0.196,-0.015,laboratorio
+lab_tendencia_media__forex|dias=200,lab_tendencia_media__forex,tendencia_media,forex,dias=200,2026-11-23,2026-12-06,0.048,-0.221,laboratorio
+lab_tendencia_media__forex|dias=50,lab_tendencia_media__forex,tendencia_media,forex,dias=50,2026-11-23,2026-12-06,-0.07,-0.318,laboratorio
+lab_tendencia_media__materias_primas|dias=100,lab_tendencia_media__materias_primas,tendencia_media,materias_primas,dias=100,2026-11-23,2026-12-06,0.277,0.518,laboratorio
+lab_tendencia_media__materias_primas|dias=200,lab_tendencia_media__materias_primas,tendencia_media,materias_primas,dias=200,2026-11-23,2026-12-06,0.471,0.5,laboratorio
+lab_tendencia_media__materias_primas|dias=50,lab_tendencia_media__materias_primas,tendencia_media,materias_primas,dias=50,2026-11-23,2026-12-06,0.452,0.603,laboratorio
+lab_tendencia_media__renta_variable|dias=100,lab_tendencia_media__renta_variable,tendencia_media,renta_variable,dias=100,2026-11-23,2026-12-06,0.477,0.457,laboratorio
+lab_tendencia_media__renta_variable|dias=200,lab_tendencia_media__renta_variable,tendencia_media,renta_variable,dias=200,2026-11-23,2026-12-06,0.536,0.41,laboratorio
+lab_tendencia_media__renta_variable|dias=50,lab_tendencia_media__renta_variable,tendencia_media,renta_variable,dias=50,2026-11-23,2026-12-06,0.35,0.268,laboratorio
 "multi_horizonte|horizontes=(1, 3, 12)",multi_horizonte,multi_horizonte,multi,"horizontes=(1, 3, 12)",2026-11-23,2026-12-01,0.569,0.531,biblioteca
 "multi_horizonte|horizontes=(1, 3, 6, 12)",multi_horizonte,multi_horizonte,multi,"horizontes=(1, 3, 6, 12)",2026-11-23,2026-12-01,0.585,0.542,biblioteca
 "multi_horizonte|horizontes=(3, 6, 12)",multi_horizonte,multi_horizonte,multi,"horizontes=(3, 6, 12)",2026-11-23,2026-12-01,0.615,0.568,biblioteca
@@ -133,42 +133,42 @@ lab_tendencia_media__renta_variable|dias=50,lab_tendencia_media__renta_variable,
 "rsi2|umbral=5, tendencia=150",rsi2,rsi2,multi,"umbral=5, tendencia=150",2026-11-23,2026-12-01,0.218,-0.092,biblioteca
 "rsi2|umbral=5, tendencia=200",rsi2,rsi2,multi,"umbral=5, tendencia=200",2026-11-23,2026-12-01,0.147,-0.091,biblioteca
 "rsi2|umbral=5, tendencia=250",rsi2,rsi2,multi,"umbral=5, tendencia=250",2026-11-23,2026-12-01,0.175,-0.036,biblioteca
-tac_momentum_horario__acciones|velas=168,tac_momentum_horario__acciones,momentum_horario,tactico_acciones,velas=168,2026-11-23,2026-11-29,0.575,0.375,laboratorio_tactico
-tac_momentum_horario__acciones|velas=24,tac_momentum_horario__acciones,momentum_horario,tactico_acciones,velas=24,2026-11-23,2026-11-29,-0.03,-0.692,laboratorio_tactico
-tac_momentum_horario__acciones|velas=72,tac_momentum_horario__acciones,momentum_horario,tactico_acciones,velas=72,2026-11-23,2026-11-29,0.332,0.228,laboratorio_tactico
-tac_momentum_horario__cripto|velas=168,tac_momentum_horario__cripto,momentum_horario,tactico_cripto,velas=168,2026-11-23,2026-11-29,-2.403,-2.931,laboratorio_tactico
-tac_momentum_horario__cripto|velas=24,tac_momentum_horario__cripto,momentum_horario,tactico_cripto,velas=24,2026-11-23,2026-11-29,-4.808,-6.657,laboratorio_tactico
-tac_momentum_horario__cripto|velas=72,tac_momentum_horario__cripto,momentum_horario,tactico_cripto,velas=72,2026-11-23,2026-11-29,-3.427,-4.564,laboratorio_tactico
-tac_momentum_tendencia__acciones|velas=180,tac_momentum_tendencia__acciones,momentum_tendencia,tactico_acciones,velas=180,2026-11-23,2026-11-29,0.808,0.426,laboratorio_tactico
-tac_momentum_tendencia__acciones|velas=42,tac_momentum_tendencia__acciones,momentum_tendencia,tactico_acciones,velas=42,2026-11-23,2026-11-29,1.184,1.274,laboratorio_tactico
-tac_momentum_tendencia__acciones|velas=90,tac_momentum_tendencia__acciones,momentum_tendencia,tactico_acciones,velas=90,2026-11-23,2026-11-29,0.967,1.009,laboratorio_tactico
-tac_momentum_tendencia__cripto|velas=180,tac_momentum_tendencia__cripto,momentum_tendencia,tactico_cripto,velas=180,2026-11-23,2026-11-29,0.192,0.015,laboratorio_tactico
-tac_momentum_tendencia__cripto|velas=42,tac_momentum_tendencia__cripto,momentum_tendencia,tactico_cripto,velas=42,2026-11-23,2026-11-29,-0.06,-0.27,laboratorio_tactico
-tac_momentum_tendencia__cripto|velas=90,tac_momentum_tendencia__cripto,momentum_tendencia,tactico_cripto,velas=90,2026-11-23,2026-11-29,0.129,0.377,laboratorio_tactico
-tac_retroceso_tendencia__acciones|umbral=15,tac_retroceso_tendencia__acciones,retroceso_tendencia,tactico_acciones,umbral=15,2026-11-23,2026-11-29,0.321,0.353,laboratorio_tactico
-tac_retroceso_tendencia__acciones|umbral=25,tac_retroceso_tendencia__acciones,retroceso_tendencia,tactico_acciones,umbral=25,2026-11-23,2026-11-29,-0.259,-0.758,laboratorio_tactico
-tac_retroceso_tendencia__acciones|umbral=35,tac_retroceso_tendencia__acciones,retroceso_tendencia,tactico_acciones,umbral=35,2026-11-23,2026-11-29,0.059,-0.783,laboratorio_tactico
-tac_retroceso_tendencia__cripto|umbral=15,tac_retroceso_tendencia__cripto,retroceso_tendencia,tactico_cripto,umbral=15,2026-11-23,2026-11-29,-0.293,-0.221,laboratorio_tactico
-tac_retroceso_tendencia__cripto|umbral=25,tac_retroceso_tendencia__cripto,retroceso_tendencia,tactico_cripto,umbral=25,2026-11-23,2026-11-29,-0.811,-1.417,laboratorio_tactico
-tac_retroceso_tendencia__cripto|umbral=35,tac_retroceso_tendencia__cripto,retroceso_tendencia,tactico_cripto,umbral=35,2026-11-23,2026-11-29,-1.376,-2.458,laboratorio_tactico
-tac_reversion_horaria__acciones|umbral=10,tac_reversion_horaria__acciones,reversion_horaria,tactico_acciones,umbral=10,2026-11-23,2026-11-29,-0.82,-1.198,laboratorio_tactico
-tac_reversion_horaria__acciones|umbral=20,tac_reversion_horaria__acciones,reversion_horaria,tactico_acciones,umbral=20,2026-11-23,2026-11-29,-0.972,-1.748,laboratorio_tactico
-tac_reversion_horaria__acciones|umbral=5,tac_reversion_horaria__acciones,reversion_horaria,tactico_acciones,umbral=5,2026-11-23,2026-11-29,-0.916,-1.58,laboratorio_tactico
-tac_reversion_horaria__cripto|umbral=10,tac_reversion_horaria__cripto,reversion_horaria,tactico_cripto,umbral=10,2026-11-23,2026-11-29,-6.052,-7.818,laboratorio_tactico
-tac_reversion_horaria__cripto|umbral=20,tac_reversion_horaria__cripto,reversion_horaria,tactico_cripto,umbral=20,2026-11-23,2026-11-29,-8.122,-10.435,laboratorio_tactico
-tac_reversion_horaria__cripto|umbral=5,tac_reversion_horaria__cripto,reversion_horaria,tactico_cripto,umbral=5,2026-11-23,2026-11-29,-4.202,-5.608,laboratorio_tactico
-tac_ruptura_horaria__acciones|velas=24,tac_ruptura_horaria__acciones,ruptura_horaria,tactico_acciones,velas=24,2026-11-23,2026-11-29,0.435,0.311,laboratorio_tactico
-tac_ruptura_horaria__acciones|velas=48,tac_ruptura_horaria__acciones,ruptura_horaria,tactico_acciones,velas=48,2026-11-23,2026-11-29,0.421,-0.569,laboratorio_tactico
-tac_ruptura_horaria__acciones|velas=96,tac_ruptura_horaria__acciones,ruptura_horaria,tactico_acciones,velas=96,2026-11-23,2026-11-29,0.756,0.583,laboratorio_tactico
-tac_ruptura_horaria__cripto|velas=24,tac_ruptura_horaria__cripto,ruptura_horaria,tactico_cripto,velas=24,2026-11-23,2026-11-29,-1.959,-3.19,laboratorio_tactico
-tac_ruptura_horaria__cripto|velas=48,tac_ruptura_horaria__cripto,ruptura_horaria,tactico_cripto,velas=48,2026-11-23,2026-11-29,-1.144,-1.977,laboratorio_tactico
-tac_ruptura_horaria__cripto|velas=96,tac_ruptura_horaria__cripto,ruptura_horaria,tactico_cripto,velas=96,2026-11-23,2026-11-29,-0.124,-1.023,laboratorio_tactico
-tac_ruptura_tendencia__acciones|velas=120,tac_ruptura_tendencia__acciones,ruptura_tendencia,tactico_acciones,velas=120,2026-11-23,2026-11-29,0.568,-0.345,laboratorio_tactico
-tac_ruptura_tendencia__acciones|velas=30,tac_ruptura_tendencia__acciones,ruptura_tendencia,tactico_acciones,velas=30,2026-11-23,2026-11-29,1.254,0.463,laboratorio_tactico
-tac_ruptura_tendencia__acciones|velas=60,tac_ruptura_tendencia__acciones,ruptura_tendencia,tactico_acciones,velas=60,2026-11-23,2026-11-29,0.939,0.263,laboratorio_tactico
-tac_ruptura_tendencia__cripto|velas=120,tac_ruptura_tendencia__cripto,ruptura_tendencia,tactico_cripto,velas=120,2026-11-23,2026-11-29,0.238,0.076,laboratorio_tactico
-tac_ruptura_tendencia__cripto|velas=30,tac_ruptura_tendencia__cripto,ruptura_tendencia,tactico_cripto,velas=30,2026-11-23,2026-11-29,0.162,0.354,laboratorio_tactico
-tac_ruptura_tendencia__cripto|velas=60,tac_ruptura_tendencia__cripto,ruptura_tendencia,tactico_cripto,velas=60,2026-11-23,2026-11-29,0.264,0.333,laboratorio_tactico
+tac_momentum_horario__acciones|velas=168,tac_momentum_horario__acciones,momentum_horario,tactico_acciones,velas=168,2026-11-23,2026-12-06,0.557,0.329,laboratorio_tactico
+tac_momentum_horario__acciones|velas=24,tac_momentum_horario__acciones,momentum_horario,tactico_acciones,velas=24,2026-11-23,2026-12-06,-0.069,-0.796,laboratorio_tactico
+tac_momentum_horario__acciones|velas=72,tac_momentum_horario__acciones,momentum_horario,tactico_acciones,velas=72,2026-11-23,2026-12-06,0.31,0.171,laboratorio_tactico
+tac_momentum_horario__cripto|velas=168,tac_momentum_horario__cripto,momentum_horario,tactico_cripto,velas=168,2026-11-23,2026-12-06,-2.434,-3.01,laboratorio_tactico
+tac_momentum_horario__cripto|velas=24,tac_momentum_horario__cripto,momentum_horario,tactico_cripto,velas=24,2026-11-23,2026-12-06,-4.822,-6.683,laboratorio_tactico
+tac_momentum_horario__cripto|velas=72,tac_momentum_horario__cripto,momentum_horario,tactico_cripto,velas=72,2026-11-23,2026-12-06,-3.45,-4.623,laboratorio_tactico
+tac_momentum_tendencia__acciones|velas=180,tac_momentum_tendencia__acciones,momentum_tendencia,tactico_acciones,velas=180,2026-11-23,2026-12-06,0.785,0.367,laboratorio_tactico
+tac_momentum_tendencia__acciones|velas=42,tac_momentum_tendencia__acciones,momentum_tendencia,tactico_acciones,velas=42,2026-11-23,2026-12-06,1.17,1.235,laboratorio_tactico
+tac_momentum_tendencia__acciones|velas=90,tac_momentum_tendencia__acciones,momentum_tendencia,tactico_acciones,velas=90,2026-11-23,2026-12-06,0.977,1.037,laboratorio_tactico
+tac_momentum_tendencia__cripto|velas=180,tac_momentum_tendencia__cripto,momentum_tendencia,tactico_cripto,velas=180,2026-11-23,2026-12-06,0.192,0.015,laboratorio_tactico
+tac_momentum_tendencia__cripto|velas=42,tac_momentum_tendencia__cripto,momentum_tendencia,tactico_cripto,velas=42,2026-11-23,2026-12-06,-0.06,-0.269,laboratorio_tactico
+tac_momentum_tendencia__cripto|velas=90,tac_momentum_tendencia__cripto,momentum_tendencia,tactico_cripto,velas=90,2026-11-23,2026-12-06,0.129,0.376,laboratorio_tactico
+tac_retroceso_tendencia__acciones|umbral=15,tac_retroceso_tendencia__acciones,retroceso_tendencia,tactico_acciones,umbral=15,2026-11-23,2026-12-06,0.319,0.35,laboratorio_tactico
+tac_retroceso_tendencia__acciones|umbral=25,tac_retroceso_tendencia__acciones,retroceso_tendencia,tactico_acciones,umbral=25,2026-11-23,2026-12-06,-0.254,-0.743,laboratorio_tactico
+tac_retroceso_tendencia__acciones|umbral=35,tac_retroceso_tendencia__acciones,retroceso_tendencia,tactico_acciones,umbral=35,2026-11-23,2026-12-06,0.069,-0.75,laboratorio_tactico
+tac_retroceso_tendencia__cripto|umbral=15,tac_retroceso_tendencia__cripto,retroceso_tendencia,tactico_cripto,umbral=15,2026-11-23,2026-12-06,-0.292,-0.221,laboratorio_tactico
+tac_retroceso_tendencia__cripto|umbral=25,tac_retroceso_tendencia__cripto,retroceso_tendencia,tactico_cripto,umbral=25,2026-11-23,2026-12-06,-0.81,-1.411,laboratorio_tactico
+tac_retroceso_tendencia__cripto|umbral=35,tac_retroceso_tendencia__cripto,retroceso_tendencia,tactico_cripto,umbral=35,2026-11-23,2026-12-06,-1.374,-2.448,laboratorio_tactico
+tac_reversion_horaria__acciones|umbral=10,tac_reversion_horaria__acciones,reversion_horaria,tactico_acciones,umbral=10,2026-11-23,2026-12-06,-0.804,-1.155,laboratorio_tactico
+tac_reversion_horaria__acciones|umbral=20,tac_reversion_horaria__acciones,reversion_horaria,tactico_acciones,umbral=20,2026-11-23,2026-12-06,-0.967,-1.73,laboratorio_tactico
+tac_reversion_horaria__acciones|umbral=5,tac_reversion_horaria__acciones,reversion_horaria,tactico_acciones,umbral=5,2026-11-23,2026-12-06,-0.898,-1.53,laboratorio_tactico
+tac_reversion_horaria__cripto|umbral=10,tac_reversion_horaria__cripto,reversion_horaria,tactico_cripto,umbral=10,2026-11-23,2026-12-06,-6.061,-7.835,laboratorio_tactico
+tac_reversion_horaria__cripto|umbral=20,tac_reversion_horaria__cripto,reversion_horaria,tactico_cripto,umbral=20,2026-11-23,2026-12-06,-8.138,-10.466,laboratorio_tactico
+tac_reversion_horaria__cripto|umbral=5,tac_reversion_horaria__cripto,reversion_horaria,tactico_cripto,umbral=5,2026-11-23,2026-12-06,-4.212,-5.631,laboratorio_tactico
+tac_ruptura_horaria__acciones|velas=24,tac_ruptura_horaria__acciones,ruptura_horaria,tactico_acciones,velas=24,2026-11-23,2026-12-06,0.407,0.237,laboratorio_tactico
+tac_ruptura_horaria__acciones|velas=48,tac_ruptura_horaria__acciones,ruptura_horaria,tactico_acciones,velas=48,2026-11-23,2026-12-06,0.407,-0.597,laboratorio_tactico
+tac_ruptura_horaria__acciones|velas=96,tac_ruptura_horaria__acciones,ruptura_horaria,tactico_acciones,velas=96,2026-11-23,2026-12-06,0.712,0.468,laboratorio_tactico
+tac_ruptura_horaria__cripto|velas=24,tac_ruptura_horaria__cripto,ruptura_horaria,tactico_cripto,velas=24,2026-11-23,2026-12-06,-1.973,-3.23,laboratorio_tactico
+tac_ruptura_horaria__cripto|velas=48,tac_ruptura_horaria__cripto,ruptura_horaria,tactico_cripto,velas=48,2026-11-23,2026-12-06,-1.164,-2.035,laboratorio_tactico
+tac_ruptura_horaria__cripto|velas=96,tac_ruptura_horaria__cripto,ruptura_horaria,tactico_cripto,velas=96,2026-11-23,2026-12-06,-0.126,-1.027,laboratorio_tactico
+tac_ruptura_tendencia__acciones|velas=120,tac_ruptura_tendencia__acciones,ruptura_tendencia,tactico_acciones,velas=120,2026-11-23,2026-12-06,0.548,-0.397,laboratorio_tactico
+tac_ruptura_tendencia__acciones|velas=30,tac_ruptura_tendencia__acciones,ruptura_tendencia,tactico_acciones,velas=30,2026-11-23,2026-12-06,1.227,0.39,laboratorio_tactico
+tac_ruptura_tendencia__acciones|velas=60,tac_ruptura_tendencia__acciones,ruptura_tendencia,tactico_acciones,velas=60,2026-11-23,2026-12-06,0.917,0.199,laboratorio_tactico
+tac_ruptura_tendencia__cripto|velas=120,tac_ruptura_tendencia__cripto,ruptura_tendencia,tactico_cripto,velas=120,2026-11-23,2026-12-06,0.238,0.076,laboratorio_tactico
+tac_ruptura_tendencia__cripto|velas=30,tac_ruptura_tendencia__cripto,ruptura_tendencia,tactico_cripto,velas=30,2026-11-23,2026-12-06,0.161,0.352,laboratorio_tactico
+tac_ruptura_tendencia__cripto|velas=60,tac_ruptura_tendencia__cripto,ruptura_tendencia,tactico_cripto,velas=60,2026-11-23,2026-12-06,0.264,0.331,laboratorio_tactico
 "tsmom|meses=12, largo_corto=False",tsmom,tsmom,multi,"meses=12, largo_corto=False",2026-11-23,2026-12-01,0.386,0.315,biblioteca
 "tsmom|meses=12, largo_corto=True",tsmom,tsmom,multi,"meses=12, largo_corto=True",2026-11-23,2026-12-01,0.189,0.209,biblioteca
 "tsmom|meses=3, largo_corto=False",tsmom,tsmom,multi,"meses=3, largo_corto=False",2026-11-23,2026-12-01,0.456,0.293,biblioteca
