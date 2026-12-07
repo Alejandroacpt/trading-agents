@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-07T20:55+00:00",
+  "actualizado": "2026-12-07T21:59+00:00",
   "modo": "paper",
   "reparto_fase": 0.21,
   "unidades": {
@@ -14,11 +14,11 @@
   ],
   "estrategias": {
     "tac_momentum_tendencia__acciones": {
-      "valor_eur": 1085.33,
-      "liquidativo": 0.982689,
-      "operaciones": 2,
+      "valor_eur": 1084.35,
+      "liquidativo": 0.981802,
+      "operaciones": 3,
       "kill_switch": "NORMAL",
-      "caida_motor": -0.0204
+      "caida_motor": -0.0212
     }
   },
   "posiciones": {
@@ -28,22 +28,10 @@
       "entrada": "2026-11-27 14:00:00",
       "precio_entrada": 56.985,
       "stop": 54.76285714285714,
-      "peso": 0.24514847622489105,
-      "cierre": 56.275,
+      "peso": 0.24532630980172998,
+      "cierre": 56.265,
       "estrategia": "tac_momentum_tendencia__acciones",
-      "importe_eur": 266.07,
-      "unidades_base": 1104.447130590107
-    },
-    "tac_momentum_tendencia__acciones|XLI|2026-12-02 18:00:00": {
-      "activo": "XLI",
-      "lado": "largo",
-      "entrada": "2026-12-02 18:00:00",
-      "precio_entrada": 171.37,
-      "stop": 164.74428571428572,
-      "peso": 0.08007062098462495,
-      "cierre": 166.52,
-      "estrategia": "tac_momentum_tendencia__acciones",
-      "importe_eur": 86.9,
+      "importe_eur": 266.02,
       "unidades_base": 1104.447130590107
     },
     "tac_momentum_tendencia__acciones|XLY|2026-11-24 18:00:00": {
@@ -52,10 +40,10 @@
       "entrada": "2026-11-24 18:00:00",
       "precio_entrada": 117.9,
       "stop": 115.14857142857143,
-      "peso": 0.2531956530427037,
-      "cierre": 117.34,
+      "peso": 0.2534027599005215,
+      "cierre": 117.33,
       "estrategia": "tac_momentum_tendencia__acciones",
-      "importe_eur": 274.8,
+      "importe_eur": 274.78,
       "unidades_base": 1104.447130590107
     },
     "tac_momentum_tendencia__acciones|XLRE|2026-11-24 18:00:00": {
@@ -64,10 +52,22 @@
       "entrada": "2026-11-24 18:00:00",
       "precio_entrada": 43.32,
       "stop": 42.80285714285714,
-      "peso": 0.26051159387468587,
-      "cierre": 44.36,
+      "peso": 0.259747650946958,
+      "cierre": 44.19,
       "estrategia": "tac_momentum_tendencia__acciones",
-      "importe_eur": 282.74,
+      "importe_eur": 281.66,
+      "unidades_base": 1104.447130590107
+    },
+    "tac_momentum_tendencia__acciones|XLC|2026-12-07 18:00:00": {
+      "activo": "XLC",
+      "lado": "largo",
+      "entrada": "2026-12-07 18:00:00",
+      "precio_entrada": 110.02,
+      "stop": 105.27571428571427,
+      "peso": 0.07998774136964486,
+      "cierre": 109.93,
+      "estrategia": "tac_momentum_tendencia__acciones",
+      "importe_eur": 86.73,
       "unidades_base": 1104.447130590107
     },
     "tac_momentum_tendencia__acciones|AMZN|2026-12-01 18:00:00": {
@@ -76,26 +76,27 @@
       "entrada": "2026-12-01 18:00:00",
       "precio_entrada": 260.425,
       "stop": 236.43785714285715,
-      "peso": 0.16107365587309458,
-      "cierre": 254.78,
+      "peso": 0.1615355379811456,
+      "cierre": 255.28,
       "estrategia": "tac_momentum_tendencia__acciones",
-      "importe_eur": 174.82,
+      "importe_eur": 175.16,
       "unidades_base": 1104.447130590107
     }
   },
   "pendientes": {
-    "tac_momentum_tendencia__acciones|XLI|vender": {
-      "activo": "XLI",
+    "tac_momentum_tendencia__acciones|XLC|vender": {
+      "activo": "XLC",
       "accion": "vender",
       "estrategia": "tac_momentum_tendencia__acciones"
     }
   },
   "cerradas": [
     "tac_momentum_tendencia__acciones|TSLA|2026-11-24 18:00:00|2026-11-25 18:00:00",
-    "tac_momentum_tendencia__acciones|JNJ|2026-11-24 18:00:00|2026-12-01 18:00:00"
+    "tac_momentum_tendencia__acciones|JNJ|2026-11-24 18:00:00|2026-12-01 18:00:00",
+    "tac_momentum_tendencia__acciones|XLI|2026-12-02 18:00:00|2026-12-07 18:00:00"
   ],
-  "ultima_vela": "2026-12-07 19:00:00",
-  "valor_total_eur": 1085.33,
+  "ultima_vela": "2026-12-07 20:00:00",
+  "valor_total_eur": 1084.35,
   "historial": [
     [
       "2026-11-24",
@@ -151,7 +152,7 @@
     ],
     [
       "2026-12-07",
-      1085.33
+      1084.35
     ]
   ]
 }
