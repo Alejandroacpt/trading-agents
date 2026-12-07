@@ -3,9 +3,9 @@
     "2026-12-01"
   ],
   "total": {
-    "valor": 1094.13,
+    "valor": 1084.35,
     "maximo": 1104.8,
-    "drawdown": -0.0097,
+    "drawdown": -0.0185,
     "historial": [
       [
         "2026-11-24",
@@ -61,7 +61,7 @@
       ],
       [
         "2026-12-07",
-        1094.13
+        1084.35
       ]
     ]
   },
@@ -90,11 +90,11 @@
   "nucleo": {
     "activo": "VT",
     "valor_eur": 0.0,
-    "precio": 150.83,
+    "precio": 149.59,
     "aportado_eur": 0.0,
     "aportaciones": [
       "2026-12-01"
     ]
   },
-  "reclamo_nucleo_eur": 328.24
+  "reclamo_nucleo_eur": 325.3
 }
