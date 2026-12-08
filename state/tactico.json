@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-08T20:58+00:00",
+  "actualizado": "2026-12-08T21:57+00:00",
   "modo": "paper",
   "reparto_fase": 0.21,
   "unidades": {
@@ -14,11 +14,11 @@
   ],
   "estrategias": {
     "tac_momentum_tendencia__acciones": {
-      "valor_eur": 1084.13,
-      "liquidativo": 0.981604,
+      "valor_eur": 1086.88,
+      "liquidativo": 0.984095,
       "operaciones": 4,
       "kill_switch": "NORMAL",
-      "caida_motor": -0.0214
+      "caida_motor": -0.019
     }
   },
   "posiciones": {
@@ -28,10 +28,10 @@
       "entrada": "2026-11-27 14:00:00",
       "precio_entrada": 56.985,
       "stop": 54.76285714285714,
-      "peso": 0.24443806455500808,
-      "cierre": 56.05,
+      "peso": 0.24516798107377052,
+      "cierre": 56.36,
       "estrategia": "tac_momentum_tendencia__acciones",
-      "importe_eur": 265.0,
+      "importe_eur": 266.47,
       "unidades_base": 1104.447130590107
     },
     "tac_momentum_tendencia__acciones|XLY|2026-11-24 18:00:00": {
@@ -40,10 +40,10 @@
       "entrada": "2026-11-24 18:00:00",
       "precio_entrada": 117.9,
       "stop": 115.14857142857143,
-      "peso": 0.25225487167685706,
-      "cierre": 116.775,
+      "peso": 0.25254302163228337,
+      "cierre": 117.205,
       "estrategia": "tac_momentum_tendencia__acciones",
-      "importe_eur": 273.48,
+      "importe_eur": 274.48,
       "unidades_base": 1104.447130590107
     },
     "tac_momentum_tendencia__acciones|XLRE|2026-11-24 18:00:00": {
@@ -52,10 +52,22 @@
       "entrada": "2026-11-24 18:00:00",
       "precio_entrada": 43.32,
       "stop": 42.80285714285714,
-      "peso": 0.2584183373233327,
-      "cierre": 43.955,
+      "peso": 0.25849739817486983,
+      "cierre": 44.08,
       "estrategia": "tac_momentum_tendencia__acciones",
-      "importe_eur": 280.16,
+      "importe_eur": 280.96,
+      "unidades_base": 1104.447130590107
+    },
+    "tac_momentum_tendencia__acciones|XLC|2026-12-08 18:00:00": {
+      "activo": "XLC",
+      "lado": "largo",
+      "entrada": "2026-12-08 18:00:00",
+      "precio_entrada": 111.77,
+      "stop": 107.45642857142857,
+      "peso": 0.08013877119590251,
+      "cierre": 111.75,
+      "estrategia": "tac_momentum_tendencia__acciones",
+      "importe_eur": 87.1,
       "unidades_base": 1104.447130590107
     },
     "tac_momentum_tendencia__acciones|AMZN|2026-12-01 18:00:00": {
@@ -63,11 +75,11 @@
       "lado": "largo",
       "entrada": "2026-12-01 18:00:00",
       "precio_entrada": 260.425,
-      "stop": 238.41142857142856,
-      "peso": 0.16449207803962698,
-      "cierre": 259.9,
+      "stop": 240.42428571428573,
+      "peso": 0.1636528279231737,
+      "cierre": 259.23,
       "estrategia": "tac_momentum_tendencia__acciones",
-      "importe_eur": 178.33,
+      "importe_eur": 177.87,
       "unidades_base": 1104.447130590107
     }
   },
@@ -78,8 +90,8 @@
     "tac_momentum_tendencia__acciones|XLI|2026-12-02 18:00:00|2026-12-07 18:00:00",
     "tac_momentum_tendencia__acciones|XLC|2026-12-07 18:00:00|2026-12-08 14:00:00"
   ],
-  "ultima_vela": "2026-12-08 19:00:00",
-  "valor_total_eur": 1084.13,
+  "ultima_vela": "2026-12-08 20:00:00",
+  "valor_total_eur": 1086.88,
   "historial": [
     [
       "2026-11-24",
@@ -139,7 +151,7 @@
     ],
     [
       "2026-12-08",
-      1084.13
+      1086.88
     ]
   ]
 }
