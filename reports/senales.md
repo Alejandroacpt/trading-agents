@@ -1,4 +1,4 @@
-# Señales y cartera · 2026-12-07T23:10+00:00 UTC
+# Señales y cartera · 2026-12-08T07:58+00:00 UTC
 
 **Cartera virtual:** 0 € (inicio 2026-11-23 con -3 €) · máximo 0 € · kill-switch **NORMAL**
 
@@ -48,19 +48,19 @@
 
 | Activo | Fecha | Cierre | Día | En cartera de |
 |---|---|---|---|---|
-| BTC-USD Bitcoin | 2026-12-06 | 46.409 | +7.9% | — |
-| ETH-USD Ethereum | 2026-12-06 | 1.431 | +7.8% | — |
-| SOL-USD Solana | 2026-12-06 | 61,25 | +8.3% | — |
+| BTC-USD Bitcoin | 2026-12-07 | 47.403 | +2.1% | — |
+| ETH-USD Ethereum | 2026-12-07 | 1.442 | +0.8% | — |
+| SOL-USD Solana | 2026-12-07 | 59,25 | -3.3% | — |
 
 ### Forex
 
 | Activo | Fecha | Cierre | Día | En cartera de |
 |---|---|---|---|---|
-| EURUSD=X EUR/USD | 2026-12-07 | 1,0872 | +0.5% | — |
-| GBPUSD=X GBP/USD | 2026-12-07 | 1,2998 | +0.2% | — |
-| JPY=X USD/JPY | 2026-12-07 | 160,37 | -0.4% | — |
-| AUDUSD=X AUD/USD | 2026-12-07 | 0,6585 | -0.5% | — |
-| CHF=X USD/CHF | 2026-12-07 | 0,8527 | -0.0% | — |
+| EURUSD=X EUR/USD | 2026-12-07 | 1,0822 | +0.1% | — |
+| GBPUSD=X GBP/USD | 2026-12-07 | 1,2985 | +0.1% | — |
+| JPY=X USD/JPY | 2026-12-07 | 160,74 | -0.1% | — |
+| AUDUSD=X AUD/USD | 2026-12-07 | 0,6586 | -0.5% | — |
+| CHF=X USD/CHF | 2026-12-07 | 0,8536 | +0.1% | — |
 
 *Forex: ninguna estrategia activa opera divisas (la TSMOM fue rechazada).*
 
