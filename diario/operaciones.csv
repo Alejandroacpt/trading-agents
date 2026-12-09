@@ -65,4 +65,4 @@ fecha_utc,tipo,activo,accion,importe,moneda,peso_antes,peso_despues,precio_ref,e
 2026-12-01T21:57+00:00,orden,AMZN,comprar,197.0,USD,,,265.7,filled,5cb6bcb8-1902-4d7e-8d24-81f5c896cc5c,265.0,0.74335849,-0.00263,,modo paper,2026-12-02T14:30:01
 2026-12-02T19:56+00:00,orden,XLI,comprar,97.39,USD,,,170.78,filled,2d93ee0b-b6d1-4873-84d8-c7f4032778dd,170.886,0.569853586,0.00062,,modo paper,2026-12-02T19:56:57
 2026-12-07T18:02+00:00,orden,XLI,cerrar,94.88,USD,,,166.5,filled,3c2807ad-ff8a-4993-b117-414a0a969509,166.502,0.569853586,-1e-05,,modo paper,2026-12-07T18:02:45
-2026-12-08T21:57+00:00,orden,XLC,comprar,94.26,USD,,,,new,ea75e15a-b374-4dbb-bb75-a20193658e6e,,,,,modo paper,
+2026-12-08T21:57+00:00,orden,XLC,comprar,94.26,USD,,,,filled,ea75e15a-b374-4dbb-bb75-a20193658e6e,111.9,0.842269883,,,modo paper,2026-12-09T14:30:01
