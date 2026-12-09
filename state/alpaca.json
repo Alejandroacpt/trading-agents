@@ -1,55 +1,55 @@
 {
   "modo": "paper",
   "fuente_capital": "presupuesto",
-  "capital_gestionado_usd": 1178.74,
-  "equity_cuenta_usd": 99975.86,
-  "valor_posiciones_usd": 1087.55,
+  "capital_gestionado_usd": 1181.1,
+  "equity_cuenta_usd": 99977.17,
+  "valor_posiciones_usd": 1088.86,
   "posiciones": {
-    "AMZN": 191.76,
-    "XLF": 289.46,
-    "XLRE": 309.0,
-    "XLY": 297.33
+    "AMZN": 191.53,
+    "XLF": 289.52,
+    "XLRE": 308.35,
+    "XLY": 299.45
   },
   "detalle_posiciones": {
     "AMZN": {
       "qty": 0.743358,
       "avg_entry_price": 265.0,
-      "current_price": 257.97,
-      "market_value": 191.76419,
+      "current_price": 257.66,
+      "market_value": 191.533749,
       "cost_basis": 196.99,
-      "unrealized_pl": -5.22581,
-      "unrealized_plpc": -0.02653
+      "unrealized_pl": -5.456251,
+      "unrealized_plpc": -0.0277
     },
     "XLF": {
       "qty": 5.139636,
       "avg_entry_price": 57.099374,
-      "current_price": 56.32,
-      "market_value": 289.464301,
+      "current_price": 56.33,
+      "market_value": 289.515698,
       "cost_basis": 293.47,
-      "unrealized_pl": -4.005699,
-      "unrealized_plpc": -0.01365
+      "unrealized_pl": -3.954302,
+      "unrealized_plpc": -0.01347
     },
     "XLRE": {
       "qty": 6.984586,
       "avg_entry_price": 43.335426,
-      "current_price": 44.24,
-      "market_value": 308.998078,
+      "current_price": 44.1474,
+      "market_value": 308.351305,
       "cost_basis": 302.680003,
-      "unrealized_pl": 6.318075,
-      "unrealized_plpc": 0.02087
+      "unrealized_pl": 5.671302,
+      "unrealized_plpc": 0.01874
     },
     "XLY": {
       "qty": 2.561629,
       "avg_entry_price": 118.409024,
-      "current_price": 116.07,
-      "market_value": 297.328289,
+      "current_price": 116.9,
+      "market_value": 299.454441,
       "cost_basis": 303.320001,
-      "unrealized_pl": -5.991712,
-      "unrealized_plpc": -0.01975
+      "unrealized_pl": -3.86556,
+      "unrealized_plpc": -0.01274
     }
   },
-  "eurusd": 1.087146,
-  "actualizado": "2026-12-09T22:12+00:00",
+  "eurusd": 1.089325,
+  "actualizado": "2026-12-09T23:15+00:00",
   "historial": [
     [
       "2026-11-24",
@@ -113,7 +113,7 @@
     ],
     [
       "2026-12-09",
-      99975.86
+      99977.17
     ]
   ],
   "incluye_tactico": true,
