@@ -3,9 +3,9 @@
     "2026-12-01"
   ],
   "total": {
-    "valor": 1084.25,
+    "valor": 1063.05,
     "maximo": 1104.8,
-    "drawdown": -0.0186,
+    "drawdown": -0.0378,
     "historial": [
       [
         "2026-11-24",
@@ -73,16 +73,16 @@
       ],
       [
         "2026-12-10",
-        1084.25
+        1063.05
       ]
     ]
   },
   "candidata": null,
   "fase": 0,
   "reparto": {
-    "tactico": 0.21,
+    "tactico": 0.0,
     "estructural": 0.48999999999999994,
-    "nucleo": 0.3
+    "nucleo": 0.51
   },
   "reclamo_cripto_eur": 0.0,
   "transferencias": [
@@ -93,6 +93,10 @@
     {
       "id": "bc-2026-12-01T09:06+00:00-1",
       "valor_eur": 70.0
+    },
+    {
+      "id": "bc-2026-12-10T20:25+00:00-2",
+      "valor_eur": -269.53
     }
   ],
   "nucleo_tramo": {
@@ -101,12 +105,12 @@
   },
   "nucleo": {
     "activo": "VT",
-    "valor_eur": 0.0,
-    "precio": 150.525,
+    "valor_eur": 269.53,
+    "precio": 146.75,
     "aportado_eur": 0.0,
     "aportaciones": [
       "2026-12-01"
     ]
   },
-  "reclamo_nucleo_eur": 325.27
+  "reclamo_nucleo_eur": 0.0
 }
