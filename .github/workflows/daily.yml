@@ -65,6 +65,14 @@ jobs:
           ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
         run: python scripts/run_execution.py
 
+      - name: Paso 3b · Evaluar el agente de noticias (modo prueba)
+        if: always()
+        continue-on-error: true
+        env:
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+        run: python scripts/evaluar_noticias.py
+
       - name: 4) Panel del sistema
         if: always()
         continue-on-error: true
