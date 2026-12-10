@@ -13,6 +13,10 @@
 # 70 % mientras la cartera total sea < 5.000 €.
 modo: paper
 inicio_vivo: "2026-11-24"     # desde cuándo cuenta la cartera táctica (activación)
+# Alejandro, 10 dic 2026: el táctico de varios días deja de abrir posiciones (ni en su backtest
+# batía al índice). Las abiertas siguen con sus stops y salidas hasta cerrarse solas; su dinero
+# pasa al núcleo (índice mundial). Las señales nuevas se siguen avisando como «solo seguimiento».
+entradas_nuevas: false
 
 riesgo:
   riesgo_por_operacion: 0.015   # 1,5 % del capital del motor si salta el stop

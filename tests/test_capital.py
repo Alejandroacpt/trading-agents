@@ -208,3 +208,10 @@ def test_objetivo_combinado_suma_el_nucleo():
     pesos, total = ejecucion.objetivo_combinado(est, tac, True, 0.0, {"activo": "VT", "valor_eur": 300.0})
     assert total == 1000.0
     assert abs(pesos["VT"] - 0.3) < 1e-12 and abs(pesos["XLF"] - 0.25) < 1e-12
+
+
+def test_reparto_sin_tactico_cede_su_parte_al_nucleo():
+    from src.agents import capital as c
+    fases = [{"hasta_eur": 5000, "tactico": 0.3, "estructural": 0.7}]
+    r = c.reparto(fases, 0, 0.3, tactico_activo=False)
+    assert r["tactico"] == 0.0 and abs(r["estructural"] - 0.49) < 1e-12 and abs(r["nucleo"] - 0.51) < 1e-12

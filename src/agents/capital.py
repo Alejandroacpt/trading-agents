@@ -126,13 +126,25 @@ def actualizar_fase(estado: dict, fases: list[dict], valor_total: float, histere
     return actual, False
 
 
-def reparto(fases: list[dict], fase: int, peso_nucleo: float = 0.0) -> dict:
+def reparto(fases: list[dict], fase: int, peso_nucleo: float = 0.0, tactico_activo: bool = True) -> dict:
     """Parte de la cartera total de cada motor. El núcleo (índice mundial) se lleva su peso
-    y los motores de estrategias se reparten el resto según la fase."""
+    y los motores de estrategias se reparten el resto según la fase. Si el táctico no abre
+    posiciones nuevas, su parte también va al núcleo."""
     f = fases[fase]
     resto = 1.0 - peso_nucleo
-    return {"tactico": float(f["tactico"]) * resto, "estructural": float(f["estructural"]) * resto,
-            "nucleo": float(peso_nucleo)}
+    tac = float(f["tactico"]) * resto
+    if not tactico_activo:
+        return {"tactico": 0.0, "estructural": float(f["estructural"]) * resto, "nucleo": float(peso_nucleo) + tac}
+    return {"tactico": tac, "estructural": float(f["estructural"]) * resto, "nucleo": float(peso_nucleo)}
+
+
+def tactico_activo() -> bool:
+    """¿El motor táctico abre posiciones nuevas? (config/tactico.yaml -> entradas_nuevas)."""
+    try:
+        from src.data.horario import cargar_config
+        return bool(cargar_config().get("entradas_nuevas", True))
+    except Exception:  # noqa: BLE001
+        return True
 
 
 # ----------------------------------------------------------------------
@@ -194,7 +206,7 @@ def fase_vigente(sistema: dict, estado: dict | None = None) -> tuple[int, dict]:
     estado = cargar() if estado is None else estado
     fases = sistema["fases"]["tramos"]
     f = estado.get("fase", fase_por_valor(fases, sistema["capital"]["inicial_eur"]))
-    return f, reparto(fases, f, peso_nucleo(sistema, estado))
+    return f, reparto(fases, f, peso_nucleo(sistema, estado), tactico_activo())
 
 
 def actualizar_total(estado: dict, valor_total: float, aportado_hoy: float, hoy: str | None = None) -> dict:

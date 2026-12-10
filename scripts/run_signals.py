@@ -127,7 +127,10 @@ def main() -> int:
             mensaje_nucleo = (f"🧭 Núcleo: la cartera total ({total['valor']:,.0f} €) ha cruzado un umbral. "
                               f"El índice mundial pasa del {peso_antes:.0%} al "
                               f"{gestor_capital.peso_nucleo(sistema, estado_capital):.0%} de la cartera.").replace(",", ".")
-    parte = gestor_capital.reparto(fases, fase, gestor_capital.peso_nucleo(sistema, estado_capital))
+    tac_activo = gestor_capital.tactico_activo()
+    parte = gestor_capital.reparto(fases, fase, gestor_capital.peso_nucleo(sistema, estado_capital), tac_activo)
+    # Sin táctico activo, lo que la cripto no usa va al núcleo (índice) en vez de al táctico
+    al_nucleo = (not tac_activo) and bool(conf_n.get("activo")) and bool(p_nucleo)
     mensaje_fase = None
     if cambio_fase:
         objetivo_est = total["valor"] * parte["estructural"]
@@ -157,7 +160,20 @@ def main() -> int:
         exposicion = float(ejecutable_nominal.clip(lower=0).sum())
         t = gestor_capital.transferencia_bolsa_comun(virtual["valor"], total["valor"], parte["estructural"], exposicion)
         reclamo = 0.0
-        if t < 0:
+        if al_nucleo and t:
+            # La reserva es el núcleo: recibe lo que la cripto no usa y le devuelve lo que pida
+            if t < 0:
+                t = -round(min(-t, nucleo["valor_eur"]), 2)
+            if abs(t) >= 5:
+                cartera_virtual.transferir(virtual, t)
+                capital -= t
+                nucleo["valor_eur"] += t
+                sentido = "de la cripto al núcleo" if t > 0 else "del núcleo a la cripto"
+                print(f"Bolsa común: {abs(t):.2f} € pasan {sentido} (la cripto quiere invertido el {exposicion:.0%} de su parte)")
+                mensaje_bolsa = (f"🔄 Bolsa común: {abs(t):,.0f} € pasan {sentido}. La cripto quiere invertido el "
+                                 f"{exposicion:.0%} de su {parte['estructural']:.0%} de la cartera.").replace(",", ".")
+            t = 0.0
+        elif t < 0:
             # Sin cierres forzados: solo la liquidez libre del táctico (descontando lo ya traspasado
             # y aún no aplicado); el resto llegará cuando sus posiciones se cierren solas.
             libre = (gestor_capital.liquidez_libre_tactico(tac)
@@ -189,8 +205,13 @@ def main() -> int:
         libre_n = (gestor_capital.liquidez_libre_tactico(tac)
                    + gestor_capital.transferencias_pendientes(estado_capital, tac.get("ajustes"))
                    - float(estado_capital.get("reclamo_cripto_eur", 0.0) or 0.0))
-        tr_n, reclamo_n = gestor_capital.movimiento_nucleo(nucleo["valor_eur"], total["valor"], parte["nucleo"],
-                                                          float(conf_n.get("banda", 0.05)), libre_n)
+        if al_nucleo:
+            # El táctico no abre posiciones: toda su liquidez libre pasa al núcleo, sin banda
+            tr_n = round(libre_n, 2) if libre_n >= 5 else 0.0
+            reclamo_n = 0.0
+        else:
+            tr_n, reclamo_n = gestor_capital.movimiento_nucleo(nucleo["valor_eur"], total["valor"], parte["nucleo"],
+                                                              float(conf_n.get("banda", 0.05)), libre_n)
         if tr_n:
             nucleo["valor_eur"] += tr_n
             valor_tactico -= tr_n
@@ -199,8 +220,8 @@ def main() -> int:
             sentido = "del táctico al núcleo" if tr_n > 0 else "del núcleo al táctico"
             print(f"Núcleo: {abs(tr_n):.2f} € pasan {sentido} (objetivo {parte['nucleo']:.0%} de la cartera)")
             if abs(tr_n) >= 0.05 * total["valor"] and not mensaje_nucleo:
-                mensaje_nucleo = (f"🧭 Núcleo: {abs(tr_n):,.0f} € pasan {sentido} ({conf_n['activo']}, objetivo "
-                                  f"{parte['nucleo']:.0%} de la cartera).").replace(",", ".")
+                mensaje_nucleo = (f"🧭 Núcleo: {abs(tr_n):,.0f} € ".replace(",", ".")
+                                  + f"pasan {sentido} ({conf_n['activo']}, objetivo {parte['nucleo']:.0%} de la cartera).")
         if reclamo_n:
             print(f"Núcleo: espera {reclamo_n:.2f} € que están en posiciones del táctico")
         if not seco:

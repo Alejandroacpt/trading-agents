@@ -146,7 +146,7 @@ def main() -> int:
             unidades[e] = max(unidades[e] + tr["valor_eur"] / len(ids) / liquidativo[e], 0.0)
         ajustes.append(tr["id"])
         avisos_capital.append(f"Bolsa común: {_eur(abs(tr['valor_eur']))} "
-                              + ("llegan del motor estructural" if tr["valor_eur"] > 0 else "vuelven al motor estructural"))
+                              + ("llegan del motor estructural" if tr["valor_eur"] > 0 else ("pasan al núcleo (índice mundial)" if not conf.get("entradas_nuevas", True) else "vuelven al motor estructural")))
     for a in avisos_capital:
         print(a)
 
@@ -229,6 +229,14 @@ def main() -> int:
         for pend in res.pendientes:
             clave = f"{eid}|{pend['activo']}|{pend['accion']}"
             pend = dict(pend)
+            if pend["accion"] == "comprar" and not conf.get("entradas_nuevas", True):
+                # Solo seguimiento: la señal se avisa una vez, pero no se compra ni ocupa dinero
+                aviso = f"{clave}|{datetime.now(timezone.utc).date().isoformat()}"
+                vistos = estado.setdefault("avisos_seguimiento", list(previo.get("avisos_seguimiento", [])))
+                if aviso not in vistos:
+                    estado["avisos_seguimiento"] = (vistos + [aviso])[-200:]
+                    mensajes.append(f"⚡👀 Señal de compra {pend['activo']} (táctico, solo seguimiento: no se compra)")
+                continue
             if pend["accion"] == "comprar":
                 # Importe estimado con la misma regla que el simulador (riesgo por operación,
                 # tope por posición y liquidez disponible), al último cierre.
