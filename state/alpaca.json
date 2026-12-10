@@ -2,54 +2,54 @@
   "modo": "paper",
   "fuente_capital": "presupuesto",
   "capital_gestionado_usd": 1181.1,
-  "equity_cuenta_usd": 99978.25,
-  "valor_posiciones_usd": 1089.94,
+  "equity_cuenta_usd": 99974.14,
+  "valor_posiciones_usd": 1085.83,
   "posiciones": {
-    "AMZN": 191.43,
-    "XLF": 289.41,
-    "XLRE": 308.93,
-    "XLY": 300.17
+    "AMZN": 189.3,
+    "XLF": 288.85,
+    "XLRE": 308.72,
+    "XLY": 298.97
   },
   "detalle_posiciones": {
     "AMZN": {
       "qty": 0.743358,
       "avg_entry_price": 265.0,
-      "current_price": 257.5146,
-      "market_value": 191.425664,
+      "current_price": 254.65,
+      "market_value": 189.296239,
       "cost_basis": 196.99,
-      "unrealized_pl": -5.564336,
-      "unrealized_plpc": -0.02825
+      "unrealized_pl": -7.693761,
+      "unrealized_plpc": -0.03906
     },
     "XLF": {
       "qty": 5.139636,
       "avg_entry_price": 57.099374,
-      "current_price": 56.31,
-      "market_value": 289.412905,
+      "current_price": 56.2,
+      "market_value": 288.847545,
       "cost_basis": 293.47,
-      "unrealized_pl": -4.057095,
-      "unrealized_plpc": -0.01382
+      "unrealized_pl": -4.622455,
+      "unrealized_plpc": -0.01575
     },
     "XLRE": {
       "qty": 6.984586,
       "avg_entry_price": 43.335426,
-      "current_price": 44.23,
-      "market_value": 308.928232,
+      "current_price": 44.2,
+      "market_value": 308.718694,
       "cost_basis": 302.680003,
-      "unrealized_pl": 6.248229,
-      "unrealized_plpc": 0.02064
+      "unrealized_pl": 6.038691,
+      "unrealized_plpc": 0.01995
     },
     "XLY": {
       "qty": 2.561629,
       "avg_entry_price": 118.409024,
-      "current_price": 117.18,
-      "market_value": 300.171697,
+      "current_price": 116.71,
+      "market_value": 298.967732,
       "cost_basis": 303.320001,
-      "unrealized_pl": -3.148304,
-      "unrealized_plpc": -0.01038
+      "unrealized_pl": -4.352269,
+      "unrealized_plpc": -0.01435
     }
   },
   "eurusd": 1.089325,
-  "actualizado": "2026-12-10T00:43+00:00",
+  "actualizado": "2026-12-10T04:18+00:00",
   "historial": [
     [
       "2026-11-24",
@@ -117,7 +117,7 @@
     ],
     [
       "2026-12-10",
-      99978.25
+      99974.14
     ]
   ],
   "incluye_tactico": true,
