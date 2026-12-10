@@ -1,20 +1,21 @@
 {
-  "actualizado": "2026-12-10T18:28+00:00",
+  "actualizado": "2026-12-10T20:28+00:00",
   "modo": "paper",
-  "reparto_fase": 0.21,
+  "reparto_fase": 0.0,
   "unidades": {
-    "tac_momentum_tendencia__acciones": 1104.447130590107
+    "tac_momentum_tendencia__acciones": 824.4218312573
   },
   "aportaciones": [
     "2026-12-01"
   ],
   "ajustes": [
     "bc-2026-11-30T23:17+00:00-0",
-    "bc-2026-12-01T09:06+00:00-1"
+    "bc-2026-12-01T09:06+00:00-1",
+    "bc-2026-12-10T20:25+00:00-2"
   ],
   "estrategias": {
     "tac_momentum_tendencia__acciones": {
-      "valor_eur": 1063.05,
+      "valor_eur": 793.52,
       "liquidativo": 0.96252,
       "operaciones": 6,
       "kill_switch": "NORMAL",
@@ -72,6 +73,12 @@
     }
   },
   "pendientes": {
+    "tac_momentum_tendencia__acciones|XLB|vender": {
+      "activo": "XLB",
+      "accion": "vender",
+      "estrategia": "tac_momentum_tendencia__acciones",
+      "motivo": "stop"
+    },
     "tac_momentum_tendencia__acciones|AMZN|vender": {
       "activo": "AMZN",
       "accion": "vender",
@@ -86,8 +93,8 @@
     "tac_momentum_tendencia__acciones|XLC|2026-12-08 18:00:00|2026-12-09 18:00:00",
     "tac_momentum_tendencia__acciones|XLY|2026-11-24 18:00:00|2026-12-10 14:00:00"
   ],
-  "ultima_vela": "2026-12-10 17:00:00",
-  "valor_total_eur": 1063.05,
+  "ultima_vela": "2026-12-10 19:00:00",
+  "valor_total_eur": 793.52,
   "historial": [
     [
       "2026-11-24",
@@ -155,7 +162,7 @@
     ],
     [
       "2026-12-10",
-      1063.05
+      793.52
     ]
   ]
 }
