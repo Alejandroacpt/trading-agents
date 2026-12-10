@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-10T14:57+00:00",
+  "actualizado": "2026-12-10T16:41+00:00",
   "modo": "paper",
   "reparto_fase": 0.21,
   "unidades": {
@@ -83,7 +83,14 @@
       "unidades_base": 1104.447130590107
     }
   },
-  "pendientes": {},
+  "pendientes": {
+    "tac_momentum_tendencia__acciones|XLY|vender": {
+      "activo": "XLY",
+      "accion": "vender",
+      "estrategia": "tac_momentum_tendencia__acciones",
+      "motivo": "stop"
+    }
+  },
   "cerradas": [
     "tac_momentum_tendencia__acciones|TSLA|2026-11-24 18:00:00|2026-11-25 18:00:00",
     "tac_momentum_tendencia__acciones|JNJ|2026-11-24 18:00:00|2026-12-01 18:00:00",
@@ -91,7 +98,7 @@
     "tac_momentum_tendencia__acciones|XLC|2026-12-07 18:00:00|2026-12-08 14:00:00",
     "tac_momentum_tendencia__acciones|XLC|2026-12-08 18:00:00|2026-12-09 18:00:00"
   ],
-  "ultima_vela": "2026-12-10 13:00:00",
+  "ultima_vela": "2026-12-10 15:00:00",
   "valor_total_eur": 1084.25,
   "historial": [
     [
