@@ -1,56 +1,46 @@
 {
   "modo": "paper",
   "fuente_capital": "presupuesto",
-  "capital_gestionado_usd": 1178.15,
-  "equity_cuenta_usd": 99957.04,
-  "valor_posiciones_usd": 868.21,
+  "capital_gestionado_usd": 1155.11,
+  "equity_cuenta_usd": 99953.6,
+  "valor_posiciones_usd": 864.64,
   "posiciones": {
-    "AMZN": 187.13,
-    "XLB": 92.82,
-    "XLF": 283.14,
-    "XLRE": 304.98,
-    "XLY": 0.13
+    "AMZN": 185.66,
+    "XLB": 92.21,
+    "XLF": 282.17,
+    "XLRE": 304.6
   },
   "detalle_posiciones": {
-    "AMZN": {
-      "qty": 0.743358,
-      "avg_entry_price": 265.0,
-      "current_price": 251.68,
-      "market_value": 187.088465,
-      "cost_basis": 196.99,
-      "unrealized_pl": -9.901535,
-      "unrealized_plpc": -0.05026
-    },
     "XLB": {
       "qty": 1.842754,
       "avg_entry_price": 51.13,
-      "current_price": 50.37,
-      "market_value": 92.819507,
+      "current_price": 50.04,
+      "market_value": 92.211398,
       "cost_basis": 94.22,
-      "unrealized_pl": -1.400493,
-      "unrealized_plpc": -0.01486
+      "unrealized_pl": -2.008602,
+      "unrealized_plpc": -0.02132
     },
     "XLF": {
       "qty": 5.139636,
       "avg_entry_price": 57.099374,
-      "current_price": 55.09,
-      "market_value": 283.142549,
+      "current_price": 54.9,
+      "market_value": 282.166018,
       "cost_basis": 293.47,
-      "unrealized_pl": -10.327451,
-      "unrealized_plpc": -0.03519
+      "unrealized_pl": -11.303982,
+      "unrealized_plpc": -0.03852
     },
     "XLRE": {
       "qty": 6.984586,
       "avg_entry_price": 43.335426,
-      "current_price": 43.665,
-      "market_value": 304.981941,
+      "current_price": 43.61,
+      "market_value": 304.597788,
       "cost_basis": 302.680003,
-      "unrealized_pl": 2.301938,
-      "unrealized_plpc": 0.00761
+      "unrealized_pl": 1.917785,
+      "unrealized_plpc": 0.00634
     }
   },
   "eurusd": 1.086602,
-  "actualizado": "2026-12-10T16:41+00:00",
+  "actualizado": "2026-12-10T18:28+00:00",
   "historial": [
     [
       "2026-11-24",
@@ -118,21 +108,19 @@
     ],
     [
       "2026-12-10",
-      99957.04
+      99953.6
     ]
   ],
   "incluye_tactico": true,
   "stops": {
     "XLF": 54.7629,
     "XLB": 49.9639,
-    "XLRE": 42.8029,
-    "AMZN": 240.4243
+    "XLRE": 42.8029
   },
   "aportacion_invertida": "2026-12-01",
   "objetivo": {
-    "XLRE": 0.2598,
-    "XLF": 0.2451,
-    "AMZN": 0.163,
-    "XLB": 0.0799
+    "XLRE": 0.2614,
+    "XLF": 0.2442,
+    "XLB": 0.079
   }
 }
