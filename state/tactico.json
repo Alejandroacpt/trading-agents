@@ -1,9 +1,9 @@
 {
-  "actualizado": "2026-12-10T22:19+00:00",
+  "actualizado": "2026-12-11T00:43+00:00",
   "modo": "paper",
   "reparto_fase": 0.0,
   "unidades": {
-    "tac_momentum_tendencia__acciones": 824.4218312573
+    "tac_momentum_tendencia__acciones": 287.96620038237313
   },
   "aportaciones": [
     "2026-12-01"
@@ -11,11 +11,12 @@
   "ajustes": [
     "bc-2026-11-30T23:17+00:00-0",
     "bc-2026-12-01T09:06+00:00-1",
-    "bc-2026-12-10T20:25+00:00-2"
+    "bc-2026-12-10T20:25+00:00-2",
+    "bc-2026-12-10T23:28+00:00-3"
   ],
   "estrategias": {
     "tac_momentum_tendencia__acciones": {
-      "valor_eur": 791.56,
+      "valor_eur": 276.49,
       "liquidativo": 0.960135,
       "operaciones": 9,
       "kill_switch": "NORMAL",
@@ -48,8 +49,8 @@
     "tac_momentum_tendencia__acciones|XLF|2026-11-27 14:00:00|2026-12-10 18:00:00",
     "tac_momentum_tendencia__acciones|XLB|2026-12-09 18:00:00|2026-12-10 18:00:00"
   ],
-  "ultima_vela": "2026-12-10 21:00:00",
-  "valor_total_eur": 791.56,
+  "ultima_vela": "2026-12-10 23:00:00",
+  "valor_total_eur": 276.49,
   "historial": [
     [
       "2026-11-24",
@@ -118,6 +119,10 @@
     [
       "2026-12-10",
       791.56
+    ],
+    [
+      "2026-12-11",
+      276.49
     ]
   ]
 }
