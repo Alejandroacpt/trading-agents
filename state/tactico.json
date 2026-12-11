@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-11T20:29+00:00",
+  "actualizado": "2026-12-11T22:07+00:00",
   "modo": "paper",
   "reparto_fase": 0.0,
   "unidades": {
@@ -16,11 +16,11 @@
   ],
   "estrategias": {
     "tac_momentum_tendencia__acciones": {
-      "valor_eur": 277.49,
-      "liquidativo": 0.963627,
+      "valor_eur": 276.39,
+      "liquidativo": 0.959802,
       "operaciones": 9,
       "kill_switch": "NORMAL",
-      "caida_motor": -0.0394
+      "caida_motor": -0.0432
     }
   },
   "posiciones": {
@@ -30,14 +30,32 @@
       "entrada": "2026-11-24 18:00:00",
       "precio_entrada": 43.32,
       "stop": 42.80285714285714,
-      "peso": 0.2634191206307302,
-      "cierre": 43.985,
+      "peso": 0.2619135093813201,
+      "cierre": 43.56,
       "estrategia": "tac_momentum_tendencia__acciones",
-      "importe_eur": 280.35,
+      "importe_eur": 277.64,
       "unidades_base": 1104.447130590107
+    },
+    "tac_momentum_tendencia__acciones|XLC|2026-12-11 18:00:00": {
+      "activo": "XLC",
+      "lado": "largo",
+      "entrada": "2026-12-11 18:00:00",
+      "precio_entrada": 111.61,
+      "stop": 107.31892857142857,
+      "peso": 0.24969196646203104,
+      "cierre": 111.03,
+      "estrategia": "tac_momentum_tendencia__acciones",
+      "importe_eur": 69.01,
+      "unidades_base": 287.96620038237313
     }
   },
-  "pendientes": {},
+  "pendientes": {
+    "tac_momentum_tendencia__acciones|XLC|vender": {
+      "activo": "XLC",
+      "accion": "vender",
+      "estrategia": "tac_momentum_tendencia__acciones"
+    }
+  },
   "cerradas": [
     "tac_momentum_tendencia__acciones|TSLA|2026-11-24 18:00:00|2026-11-25 18:00:00",
     "tac_momentum_tendencia__acciones|JNJ|2026-11-24 18:00:00|2026-12-01 18:00:00",
@@ -49,11 +67,8 @@
     "tac_momentum_tendencia__acciones|XLF|2026-11-27 14:00:00|2026-12-10 18:00:00",
     "tac_momentum_tendencia__acciones|XLB|2026-12-09 18:00:00|2026-12-10 18:00:00"
   ],
-  "avisos_seguimiento": [
-    "tac_momentum_tendencia__acciones|XLC|comprar|2026-12-11"
-  ],
-  "ultima_vela": "2026-12-11 19:00:00",
-  "valor_total_eur": 277.49,
+  "ultima_vela": "2026-12-11 21:00:00",
+  "valor_total_eur": 276.39,
   "historial": [
     [
       "2026-11-24",
@@ -125,7 +140,7 @@
     ],
     [
       "2026-12-11",
-      277.49
+      276.39
     ]
   ]
 }
