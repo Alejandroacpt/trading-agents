@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-11T16:34+00:00",
+  "actualizado": "2026-12-11T18:24+00:00",
   "modo": "paper",
   "reparto_fase": 0.0,
   "unidades": {
@@ -16,11 +16,11 @@
   ],
   "estrategias": {
     "tac_momentum_tendencia__acciones": {
-      "valor_eur": 276.49,
-      "liquidativo": 0.960135,
+      "valor_eur": 277.49,
+      "liquidativo": 0.963627,
       "operaciones": 9,
       "kill_switch": "NORMAL",
-      "caida_motor": -0.0428
+      "caida_motor": -0.0394
     }
   },
   "posiciones": {
@@ -30,10 +30,10 @@
       "entrada": "2026-11-24 18:00:00",
       "precio_entrada": 43.32,
       "stop": 42.80285714285714,
-      "peso": 0.2607406004106669,
-      "cierre": 43.38,
+      "peso": 0.2634191206307302,
+      "cierre": 43.985,
       "estrategia": "tac_momentum_tendencia__acciones",
-      "importe_eur": 276.49,
+      "importe_eur": 280.35,
       "unidades_base": 1104.447130590107
     }
   },
@@ -49,8 +49,11 @@
     "tac_momentum_tendencia__acciones|XLF|2026-11-27 14:00:00|2026-12-10 18:00:00",
     "tac_momentum_tendencia__acciones|XLB|2026-12-09 18:00:00|2026-12-10 18:00:00"
   ],
-  "ultima_vela": "2026-12-11 15:00:00",
-  "valor_total_eur": 276.49,
+  "avisos_seguimiento": [
+    "tac_momentum_tendencia__acciones|XLC|comprar|2026-12-11"
+  ],
+  "ultima_vela": "2026-12-11 17:00:00",
+  "valor_total_eur": 277.49,
   "historial": [
     [
       "2026-11-24",
@@ -122,7 +125,7 @@
     ],
     [
       "2026-12-11",
-      276.49
+      277.49
     ]
   ]
 }
