@@ -1,7 +1,24 @@
 # Agente de noticias · resultados (modo prueba)
 
-_Actualizado: 2026-12-11 08:32 UTC · prueba del 2026-12-11 al 2027-02-05 (8 semanas). No opera: solo se miden sus predicciones._
+_Actualizado: 2026-12-11 23:14 UTC · prueba del 2026-12-11 al 2027-02-05 (8 semanas). No opera: solo se miden sus predicciones._
 
 Entrada a la apertura del día de la predicción; resultado con el signo de la dirección y 0,10 % de coste. «Exceso» = frente al SPY en el mismo tramo.
 
-Aún no hay predicciones.
+Predicciones: 5 · con datos: 5
+
+| Horizonte | N | % aciertos (exceso > 0) | Exceso medio | Rentabilidad media |
+|---|---|---|---|---|
+| 1 sesión(es) | 5 | 20% | -1.48% | -1.41% |
+
+**Criterio para darle dinero (fijado antes de empezar):** al final de la prueba, con al menos 60 predicciones completas, exceso medio a 5 sesiones > +0,5 % después de costes y más del 55 % de aciertos. Si no, se descarta o se replantea.
+
+
+## Últimas predicciones
+
+| Fecha | Acción | Dirección | Confianza | 1 s | 5 s | Motivo |
+|---|---|---|---|---|---|---|
+| 2026-12-11 | DUOL | sube | 2 | -1.7% | - | Mejora de banco grande con tesis concreta (DAU +25% en 2027, ~100 M en 2028); +3% en preap |
+| 2026-12-11 | RBLX | sube | 3 | -1.4% | - | Doble mejora simultánea con subidas de precio objetivo de ~65-75% tras fuerte caída; solo  |
+| 2026-12-11 | COST | sube | 2 | -2.5% | - | Batida amplia y comparables fuertes con reacción plana; perfil defensivo en un mercado que |
+| 2026-12-11 | PL | baja | 2 | -6.7% | - | Guía por debajo del consenso en valor de crecimiento caro con mercado en modo riesgo (Fed  |
+| 2026-12-11 | GME | baja | 3 | +4.8% | - | Dilución potencial >100% para financiar parte de la compra de eBay; la venta continua del  |
