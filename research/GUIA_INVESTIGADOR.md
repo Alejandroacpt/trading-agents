@@ -98,6 +98,16 @@ casi todo 2022). No pasaron el cribado: índice COT de comerciales (materias pri
 cripto y Supertrend (cripto y apalancados). Fichas `research/fichas/2026-12-05-*`. Desde el 5 dic el mercado `apalancados`
 está fijado en el código (TQQQ, UPRO, SOXL, TECL, TNA, SH, PSQ, SQQQ, SPXU): `config/investigacion.yaml` ya tiene otros
 activos (China, ADRs, índices) que no son de ese mercado.
+**Sábado 12 dic (semana 7-13 dic: 8 de 10 cribados, 1 de 3 validaciones).** Como desde el 10 dic la base de la cartera es el
+índice mundial (VT), la semana se dedicó a versiones del índice que pudieran batir al SPY. Nuevo: ETFs x2/x3 **sintéticos**
+desde 1993 (`src/data/sinteticos.py`, calibrados con SSO/UPRO/QLD/TQQQ reales 2020-26) y mercados de investigación
+`indices_apalancados` (SPY, QQQ, SPYx2, SPYx3, QQQx2, QQQx3) y `multiactivo_tlt` (SPY, VGK, TLT). Rechazadas en el cribado
+(fallan casi todas por caídas > 35 % en 2000-02 o 2008): rotación apalancada de Gayed y Bilello x2 (11,7 % anual, −44 %) y x3,
+SPY con banda +4/−3 % → Nasdaq x3 (−85 %), cambio de mes x1 (Sharpe 0,47) y x3 (−66 %), GEM de Antonacci (Sharpe 0,47) e
+índice gestionado por volatilidad de Moreira y Muir (−48 %). Pasó el cribado y se **rechazó** en la validación el momentum
+dual acelerado (test 11,8 % anual frente al 13,2 % del SPY, caída −32 % en 2022). Fichas `research/fichas/2026-12-12-*`.
+Lección: con datos desde 1993, cualquier índice apalancado (x2/x3) con filtro de tendencia sufre −44 % o más; no repetir
+variantes de parámetros de estas ideas.
 
 Prioridad actual:
 

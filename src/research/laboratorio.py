@@ -42,6 +42,14 @@ MERCADOS_INVESTIGACION = {
     # EEM y IEF (en lugar de AGG/BND) como ofensivos; IEF y BIL (en lugar de SHY) de refugio.
     "multiactivo": {"nombre": "Multiactivo (acciones + bonos)", "activos": ["SPY", "VGK", "EEM", "IEF"],
                     "largo_corto": False, "max_dd": 0.30, "min_activos": 4},
+    # Índices de EEUU y sus ETFs x2/x3 SINTÉTICOS (src/data/sinteticos.py: reajuste
+    # diario, financiación y gastos incluidos). Investigador 12 dic 2026.
+    "indices_apalancados": {"nombre": "Índices EEUU y ETFs x2/x3 (sintéticos)",
+                            "activos": ["SPY", "QQQ", "SPYx2", "SPYx3", "QQQx2", "QQQx3"],
+                            "largo_corto": False, "max_dd": 0.30, "min_activos": 1},
+    # Momentum dual acelerado: EEUU, internacional (VGK) y bonos largos (TLT). Investigador 12 dic 2026.
+    "multiactivo_tlt": {"nombre": "Multiactivo (SPY, VGK, TLT)", "activos": ["SPY", "VGK", "TLT"],
+                        "largo_corto": False, "max_dd": 0.30, "min_activos": 3},
 }
 
 

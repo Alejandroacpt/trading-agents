@@ -160,7 +160,8 @@ def cribar_diario(familia_id: str, mercado_id: str, params: dict | None = None) 
     params = {**e["parametros"], **(params or {})}
     universo = load_universe()
     clases = {a["ticker"]: a["clase"] for a in universo}
-    precios = forex_con_carry(close_matrix(universo))
+    from src.data.sinteticos import anadir_apalancados
+    precios = anadir_apalancados(forex_con_carry(close_matrix(universo)))
     precios = precios[precios.index < INICIO_TEST]
     cols = [c for c in e["universo"] if c in precios.columns]
     p = precios[cols].dropna(how="all")

@@ -107,7 +107,8 @@ def main() -> int:
 
     universo = load_universe()
     clases = {a["ticker"]: a["clase"] for a in universo}
-    precios = forex_con_carry(close_matrix(universo))
+    from src.data.sinteticos import anadir_apalancados
+    precios = anadir_apalancados(forex_con_carry(close_matrix(universo)))  # ETFs x2/x3 sintéticos (investigación)
     liq_fn = lambda idx: rent_liquidez(precios, idx)  # noqa: E731
     spy = precios["SPY"].dropna()
     rent_spy_12m = float(radar.tramo(spy.pct_change(), 12).add(1).prod() - 1)

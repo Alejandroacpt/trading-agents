@@ -299,6 +299,140 @@ def cot_comerciales(precios, activos, largo_corto=False, semanas=26, alto=0.75, 
 
 
 # ----------------------------------------------------------------------
+# INVESTIGADOR 12 DIC 2026 (fichas research/fichas/2026-12-12-*)
+# Mercado de investigación "indices_apalancados": SPY, QQQ y sus ETFs x2/x3
+# sintéticos (src/data/sinteticos.py). Todo el capital en UN activo o en liquidez.
+# ----------------------------------------------------------------------
+
+def _todo_en(precios: pd.DataFrame, activo: str, dentro: pd.Series) -> pd.DataFrame:
+    """Pesos: 100 % en `activo` cuando dentro == 1, 0 % (liquidez) cuando 0, NaN = sin opinión."""
+    obj = pd.DataFrame(0.0, index=precios.index, columns=precios.columns)
+    obj[activo] = dentro.reindex(precios.index)
+    return obj.where(dentro.reindex(precios.index).notna(), axis=0)
+
+
+def tendencia_apalancada(precios, activos, largo_corto=False, senal="SPY", activo="SPYx2",
+                         dias=200, banda_entrada=0.0, banda_salida=0.0):
+    """Rotación con apalancamiento (Gayed y Bilello 2016). Con el cierre DIARIO
+    del índice `senal`: dentro (100 % en `activo`, normalmente un ETF x2/x3)
+    cuando cierra por encima de su media de `dias` × (1 + banda_entrada); fuera
+    (liquidez, letras del Tesoro) cuando cierra por debajo de la media ×
+    (1 − banda_salida). Con bandas 0 es la regla de la fuente; con bandas
+    (variante de TradingView +4 % / −3 %) hay menos entradas y salidas falsas."""
+    s = serie_propia(precios, senal)
+    ma = media_movil(s, dias)
+    pos, dentro = np.full(len(s), np.nan), False
+    for i in range(len(s)):
+        if np.isnan(ma.iloc[i]):
+            continue
+        if not dentro and s.iloc[i] > ma.iloc[i] * (1 + banda_entrada):
+            dentro = True
+        elif dentro and s.iloc[i] < ma.iloc[i] * (1 - banda_salida):
+            dentro = False
+        pos[i] = 1.0 if dentro else 0.0
+    return _todo_en(precios, activo, pd.Series(pos, index=s.index))
+
+
+def cambio_de_mes(precios, activos, largo_corto=False, activo="SPY", senal="SPY", dias_antes=4, dias_despues=3):
+    """Efecto cambio de mes (Lakonishok y Smidt 1988; McConnell y Xu 2008;
+    reglas de Quantified Strategies). Invertido en `activo` durante los
+    `dias_antes` últimos días hábiles de cada mes y los `dias_despues` primeros
+    del siguiente; el resto, liquidez. El calendario de días hábiles (de
+    `senal`) se conoce de antemano, así que la orden se puede dar el día anterior."""
+    dias = serie_propia(precios, senal).index
+    s = pd.Series(dias, index=dias)
+    mes = dias.to_period("M")
+    desde_fin = s.groupby(mes).cumcount(ascending=False)   # 0 = último día del mes
+    desde_ini = s.groupby(mes).cumcount()                   # 0 = primer día del mes
+    # Para GANAR la rentabilidad de los días elegidos hay que tener la posición al
+    # cierre del día anterior a cada uno: el motor ejecuta al cierre siguiente a la
+    # señal, así que la señal se da DOS días antes del primer día que se quiere ganar.
+    gana = (desde_fin < dias_antes) | (desde_ini < dias_despues)
+    tener_al_cierre = gana.shift(-1, fill_value=False)
+    senal_hoy = tener_al_cierre.shift(-1, fill_value=False).astype(float)
+    return _todo_en(precios, activo, senal_hoy)
+
+
+def momentum_dual(precios, activos, largo_corto=False, eeuu="SPY", internacional="VGK", bonos="IEF", meses=12):
+    """Momentum dual GEM (Antonacci 2012/2014). Cada fin de mes:
+      - si el rendimiento de `meses` meses de EEUU supera al de las letras del
+        Tesoro (momentum absoluto), 100 % en el mejor de EEUU e internacional
+        (momentum relativo);
+      - si no, 100 % en bonos.
+    Letras del Tesoro: tipo a 3 meses de EEUU (FRED) acumulado en el periodo."""
+    from src.data.sinteticos import tipo_diario_usd
+
+    p_m = precios_fin_de_mes(precios[[eeuu, internacional, bonos]])
+    mom = p_m / p_m.shift(meses) - 1
+    tipo = tipo_diario_usd(p_m.index)
+    letras = tipo.rolling(meses, min_periods=meses).mean() * meses / 12
+    filas = {}
+    for fecha, fila in mom.iterrows():
+        if fila.isna().any() or np.isnan(letras.get(fecha, np.nan)):
+            continue
+        pesos = pd.Series(0.0, index=precios.columns)
+        if fila[eeuu] > letras[fecha]:
+            pesos[eeuu if fila[eeuu] >= fila[internacional] else internacional] = 1.0
+        else:
+            pesos[bonos] = 1.0
+        filas[fecha] = pesos
+    obj = pd.DataFrame(filas).T.reindex(columns=precios.columns)
+    return obj.reindex(precios.index)   # NaN entre fines de mes = no tocar
+
+
+def momentum_acelerado(precios, activos, largo_corto=False, eeuu="SPY", internacional="VGK", bonos="TLT",
+                       horizontes=(1, 3, 6)):
+    """Momentum dual acelerado (Engineered Portfolio, 2018). Cada fin de mes:
+    puntuación = suma de los rendimientos de 1, 3 y 6 meses. Si alguno de los
+    dos índices de acciones tiene puntuación positiva → 100 % en el de mayor
+    puntuación; si los dos son negativos → 100 % en bonos largos."""
+    p_m = precios_fin_de_mes(precios[[eeuu, internacional, bonos]])
+    punt = sum(p_m / p_m.shift(h) - 1 for h in horizontes)
+    filas = {}
+    for fecha, fila in punt.iterrows():
+        if fila[[eeuu, internacional]].isna().any() or np.isnan(p_m.loc[fecha, bonos]):
+            continue
+        pesos = pd.Series(0.0, index=precios.columns)
+        mejor = eeuu if fila[eeuu] >= fila[internacional] else internacional
+        pesos[mejor if fila[mejor] > 0 else bonos] = 1.0
+        filas[fecha] = pesos
+    obj = pd.DataFrame(filas).T.reindex(columns=precios.columns)
+    return obj.reindex(precios.index)
+
+
+def volatilidad_gestionada(precios, activos, largo_corto=False, indice="SPY", apalancado="SPYx2", tope=1.5):
+    """Cartera gestionada por volatilidad (Moreira y Muir 2017, JF 72(4)). Cada
+    fin de mes: exposición al índice = c / varianza realizada del mes (con las
+    rentabilidades diarias), con tope `tope` (la fuente: 1,5 = 50 % de
+    apalancamiento). La fuente fija c con toda la muestra; aquí, sin mirar el
+    futuro, c = varianza mensual media HASTA ese mes (exposición 1 cuando la
+    volatilidad es la normal). Exposición > 1: parte en el índice y parte en
+    el ETF x2 (índice (2 − e) + x2 (e − 1)), sin pasar del 100 % del capital."""
+    s = serie_propia(precios, indice)
+    r = s.pct_change()
+    var_mes = (r ** 2).groupby(s.index.to_period("M")).sum()
+    var_mes = var_mes.iloc[:-1] if not _mes_completo(s.index) else var_mes   # el mes en curso no cuenta
+    c = var_mes.expanding(min_periods=12).mean()
+    expo = (c / var_mes).clip(upper=tope)
+    fm = s.index.to_series().groupby(s.index.to_period("M")).max()
+    filas = {}
+    for mes, e in expo.dropna().items():
+        pesos = pd.Series(0.0, index=precios.columns)
+        if e <= 1 or apalancado not in precios.columns:
+            pesos[indice] = min(e, 1.0)
+        else:
+            pesos[indice], pesos[apalancado] = 2 - e, e - 1
+        filas[fm[mes]] = pesos
+    obj = pd.DataFrame(filas).T.reindex(columns=precios.columns)
+    return obj.reindex(precios.index)
+
+
+def _mes_completo(indice: pd.DatetimeIndex) -> bool:
+    from src.strategies.indicadores import mes_cerrado
+    return mes_cerrado(indice[-1])
+
+
+# ----------------------------------------------------------------------
 # Catálogo (las rejillas se fijan ANTES de ver resultados)
 # ----------------------------------------------------------------------
 
@@ -392,5 +526,73 @@ FAMILIAS = {
         "mercados": ["materias_primas", "forex"],
         "laboratorio": False,   # solo cribado; si pasa, se valida con la rejilla de la ficha
         "anadida": "2026-12-05",
+    },
+    # --- investigador 12 dic 2026 (rejillas fijadas en las fichas ANTES de ver resultados) ---
+    "tendencia_apalancada": {
+        "nombre": "Rotación apalancada con la media de 200 días (x2)",
+        "funcion": tendencia_apalancada,
+        "referencia": "Gayed y Bilello (2016), Leverage for the Long Run, SSRN 2741701 (premio NAAIM Wagner)",
+        "publicacion": "2016-03-01",
+        "parametros": {"senal": "SPY", "activo": "SPYx2", "dias": 200},
+        "rejilla": [{"senal": "SPY", "activo": "SPYx2", "dias": d} for d in (100, 200, 300)],
+        "mercados": ["indices_apalancados"],
+        "laboratorio": False,   # solo cribado; si pasa, se valida con la rejilla de la ficha
+        "anadida": "2026-12-12",
+    },
+    "tendencia_apalancada_banda": {
+        "nombre": "SPY sobre su media de 200 días (+4 % / −3 %) → Nasdaq x3",
+        "funcion": tendencia_apalancada,
+        "referencia": "Script de TradingView «SPY 200SMA +4% Entry -3% Exit Strategy (QQQ/TQQQ)»; Gayed y Bilello (2016)",
+        "publicacion": "2016-03-01",
+        "parametros": {"senal": "SPY", "activo": "QQQx3", "dias": 200, "banda_entrada": 0.04, "banda_salida": 0.03},
+        "rejilla": [{"senal": "SPY", "activo": "QQQx3", "dias": 200, "banda_entrada": e, "banda_salida": x}
+                    for e, x in ((0.02, 0.015), (0.04, 0.03), (0.06, 0.045))],
+        "mercados": ["indices_apalancados"],
+        "laboratorio": False,
+        "anadida": "2026-12-12",
+    },
+    "cambio_de_mes": {
+        "nombre": "Efecto cambio de mes",
+        "funcion": cambio_de_mes,
+        "referencia": "McConnell y Xu (2008), Equity Returns at the Turn of the Month, FAJ 64(2); Quantified Strategies",
+        "publicacion": "2008-03-01",
+        "parametros": {"activo": "SPY", "dias_antes": 4, "dias_despues": 3},
+        "rejilla": [{"activo": "SPY", "dias_antes": a, "dias_despues": d} for a, d in ((3, 2), (4, 3), (5, 4))],
+        "mercados": ["indices_apalancados"],
+        "laboratorio": False,
+        "anadida": "2026-12-12",
+    },
+    "momentum_dual": {
+        "nombre": "Momentum dual (GEM)",
+        "funcion": momentum_dual,
+        "referencia": "Antonacci (2014), Dual Momentum Investing; Antonacci (2012), Risk Premia Harvesting Through Dual Momentum, SSRN 2042750",
+        "publicacion": "2012-10-01",
+        "parametros": {"meses": 12},
+        "rejilla": [{"meses": m} for m in (6, 12, 18)],
+        "mercados": ["multiactivo"],
+        "laboratorio": False,
+        "anadida": "2026-12-12",
+    },
+    "momentum_acelerado": {
+        "nombre": "Momentum dual acelerado",
+        "funcion": momentum_acelerado,
+        "referencia": "Engineered Portfolio (2018), Accelerating Dual Momentum Investing; script de TradingView «Accelerating Dual Momentum Score»",
+        "publicacion": "2018-01-01",
+        "parametros": {"horizontes": (1, 3, 6)},
+        "rejilla": [{"horizontes": h} for h in ((1, 2, 4), (1, 3, 6), (2, 4, 8))],
+        "mercados": ["multiactivo_tlt"],
+        "laboratorio": False,
+        "anadida": "2026-12-12",
+    },
+    "volatilidad_gestionada": {
+        "nombre": "Índice gestionado por volatilidad (hasta x1,5)",
+        "funcion": volatilidad_gestionada,
+        "referencia": "Moreira y Muir (2017), Volatility-Managed Portfolios, JF 72(4), NBER w22208",
+        "publicacion": "2016-04-01",
+        "parametros": {"tope": 1.5},
+        "rejilla": [{"tope": t} for t in (1.0, 1.5, 2.0)],
+        "mercados": ["indices_apalancados"],
+        "laboratorio": False,
+        "anadida": "2026-12-12",
     },
 }
