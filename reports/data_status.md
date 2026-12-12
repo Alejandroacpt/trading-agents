@@ -1,4 +1,4 @@
-# Estado de los datos · 2026-12-11
+# Estado de los datos · 2026-12-12
 
 | Estado | Ticker | Activo | Clase | Desde | Hasta | Días | Último cierre | Var. día | Fuente |
 |---|---|---|---|---|---|---|---|---|---|
@@ -13,14 +13,14 @@
 | ✅ | SLV | Plata | commodities | 2006-04-28 | 2026-12-11 | 5189 | 39.3200 | +0.13% | yahoo |
 | ✅ | USO | Petróleo (ETF) | commodities | 2006-04-10 | 2026-12-11 | 5202 | 128.8700 | -5.47% | yahoo |
 | ✅ | DBC | Cesta de materias primas | commodities | 2006-02-06 | 2026-12-11 | 5246 | 28.7300 | -1.98% | yahoo |
-| ✅ | BTC-USD | Bitcoin | crypto | 2014-09-17 | 2026-12-10 | 4468 | 46,876.6289 | -7.03% | yahoo |
-| ✅ | ETH-USD | Ethereum | crypto | 2017-11-09 | 2026-12-10 | 3319 | 1,448.0616 | -4.08% | yahoo |
-| ✅ | SOL-USD | Solana | crypto | 2020-04-10 | 2026-12-10 | 2436 | 57.8792 | -7.22% | yahoo |
-| ✅ | EURUSD=X | EUR/USD | forex | 2003-12-01 | 2026-12-11 | 5976 | 1.0791 | -0.93% | yahoo |
-| ✅ | GBPUSD=X | GBP/USD | forex | 2003-12-01 | 2026-12-11 | 5988 | 1.2918 | -1.02% | yahoo |
-| ✅ | JPY=X | USD/JPY | forex | 1996-10-30 | 2026-12-11 | 7810 | 161.3700 | +0.17% | yahoo |
-| ✅ | AUDUSD=X | AUD/USD | forex | 2006-05-16 | 2026-12-11 | 5352 | 0.6526 | -1.13% | yahoo |
-| ✅ | CHF=X | USD/CHF | forex | 2003-09-17 | 2026-12-11 | 6042 | 0.8630 | +1.12% | yahoo |
+| ✅ | BTC-USD | Bitcoin | crypto | 2014-09-17 | 2026-12-11 | 4469 | 46,930.4453 | +0.11% | yahoo |
+| ✅ | ETH-USD | Ethereum | crypto | 2017-11-09 | 2026-12-11 | 3320 | 1,448.6273 | +0.04% | yahoo |
+| ✅ | SOL-USD | Solana | crypto | 2020-04-10 | 2026-12-11 | 2437 | 57.2734 | -1.05% | yahoo |
+| ✅ | EURUSD=X | EUR/USD | forex | 2003-12-01 | 2026-12-11 | 5976 | 1.0762 | -1.19% | yahoo |
+| ✅ | GBPUSD=X | GBP/USD | forex | 2003-12-01 | 2026-12-11 | 5988 | 1.2908 | -1.09% | yahoo |
+| ✅ | JPY=X | USD/JPY | forex | 1996-10-30 | 2026-12-11 | 7810 | 161.5600 | +0.29% | yahoo |
+| ✅ | AUDUSD=X | AUD/USD | forex | 2006-05-16 | 2026-12-11 | 5352 | 0.6493 | -1.64% | yahoo |
+| ✅ | CHF=X | USD/CHF | forex | 2003-09-17 | 2026-12-11 | 6042 | 0.8650 | +1.36% | yahoo |
 | ✅ | BIL | Letras del Tesoro 1-3 meses (liquidez) | cash | 2007-05-30 | 2026-12-11 | 4917 | 91.5100 | +0.03% | yahoo |
 
 ## Avisos de los últimos 30 días
