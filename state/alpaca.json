@@ -29,7 +29,7 @@
     }
   },
   "eurusd": 1.076195,
-  "actualizado": "2026-12-12T22:39+00:00",
+  "actualizado": "2026-12-12T23:05+00:00",
   "historial": [
     [
       "2026-11-24",
@@ -112,6 +112,6 @@
   "stops": {},
   "aportacion_invertida": "2026-12-01",
   "objetivo": {
-    "VT": 0.7314
+    "VT": 1.0
   }
 }

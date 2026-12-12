@@ -1,10 +1,10 @@
-# Panel del sistema · 12/12/2026 08:20 UTC
+# Panel del sistema · 12/12/2026 23:05 UTC
 
 ## Cartera
 
 | Cartera total | Aportado | Resultado | Caída desde máximo | Fase |
 |---|---|---|---|---|
-| **1.061 €** | 1.100 € | -39 € (-3,6 %) | -4,0 % | agresiva: 51% núcleo / 0% táctico / 49% estructural |
+| **1.072 €** | 1.100 € | -28 € (-2,5 %) | -2,9 % | agresiva: 51% núcleo / 0% táctico / 49% estructural |
 
 ![Cartera](panel/cartera.png)
 
@@ -14,29 +14,22 @@ Próximas aportaciones: 200 € el día 1 de cada mes. Siguiente fase al superar
 
 | Motor | Valor | Kill-switch | Estrategias |
 |---|---|---|---|
-| ⚡ Táctico (paper) | 276 € | NORMAL | Momentum con tendencia diaria (media sesión) (observacion) |
+| ⚡ Táctico (paper) | 288 € | NORMAL | Momentum con tendencia diaria (media sesión) (observacion) |
 | 🧱 Estructural | 0 € | NORMAL | Tendencia en cripto + control de volatilidad (aprobada) |
-| 🧭 Núcleo (VT) | 784 € | - | Índice mundial, objetivo 51% de la cartera |
+| 🧭 Núcleo (VT) | 1.072 € | - | Índice mundial, objetivo 51% de la cartera |
 
 ## Posiciones
 
-| Activo | Importe | Entrada | Stop | Resultado | Desde |
-|---|---|---|---|---|---|
-| ⚡ XLRE | 278 € | 43.32 | 42.80 | +0,6 % | 2026-11-24 |
-| ⚡ XLC | 69 € | 111.61 | 107.32 | -0,5 % | 2026-12-11 |
-
-**Stops reales en Alpaca:** XLRE 42.80
-
-**Señales pendientes** (se ejecutan en la próxima apertura): venta XLC
+Sin posiciones abiertas: todo en liquidez a la espera de señales.
 
 ## Cuenta paper (Alpaca)
 
-Capital gestionado 1,142 $ · posiciones 1,148 $ · actualizado 2026-12-12 08:20 UTC
+Capital gestionado 1,154 $ · posiciones 1,148 $ · actualizado 2026-12-12 23:05 UTC
 
 | Activo | Real | Objetivo | Diferencia |
 |---|---|---|---|
-| VT | +73,9 % | +73,9 % | -0,0 % |
-| XLRE | +26,7 % | +26,2 % | +0,5 % |
+| VT | +73,1 % | +100,0 % | -26,9 % ⚠️ |
+| XLRE | +26,4 % | +0,0 % | +26,4 % ⚠️ |
 
 ## Estrategias en vivo (último auditor)
 
@@ -49,14 +42,14 @@ Capital gestionado 1,142 $ · posiciones 1,148 $ · actualizado 2026-12-12 08:20
 
 | Fecha (UTC) | Activo | Acción | Importe | Estado |
 |---|---|---|---|---|
-| 2026-12-08 21:57 | XLC | comprar | 94 $ | filled |
-| 2026-12-09 18:20 | XLC | cerrar | 93 $ | filled |
 | 2026-12-09 22:12 | XLB | comprar | 94 $ | filled |
 | 2026-12-10 16:41 | XLY | cerrar | 0 $ | filled |
 | 2026-12-10 18:28 | AMZN | cerrar | 186 $ | filled |
 | 2026-12-10 20:25 | XLF | cerrar | 1 $ | filled |
 | 2026-12-10 20:25 | VT | comprar | 293 $ | filled |
 | 2026-12-10 23:28 | VT | comprar | 551 $ | filled |
+| 2026-12-12 21:28 | XLRE | cerrar | 304 $ | accepted |
+| 2026-12-12 23:05 | VT | comprar | 310 $ | accepted |
 
 ## Investigación
 

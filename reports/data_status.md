@@ -17,10 +17,10 @@
 | ✅ | ETH-USD | Ethereum | crypto | 2017-11-09 | 2026-12-11 | 3320 | 1,448.6273 | +0.04% | yahoo |
 | ✅ | SOL-USD | Solana | crypto | 2020-04-10 | 2026-12-11 | 2437 | 57.2734 | -1.05% | yahoo |
 | ✅ | EURUSD=X | EUR/USD | forex | 2003-12-01 | 2026-12-11 | 5976 | 1.0762 | -1.19% | yahoo |
-| ✅ | GBPUSD=X | GBP/USD | forex | 2003-12-01 | 2026-12-11 | 5988 | 1.2908 | -1.09% | yahoo |
+| ✅ | GBPUSD=X | GBP/USD | forex | 2003-12-01 | 2026-12-12 | 5989 | 1.2918 | +0.08% | yahoo |
 | ✅ | JPY=X | USD/JPY | forex | 1996-10-30 | 2026-12-11 | 7810 | 161.5600 | +0.29% | yahoo |
-| ✅ | AUDUSD=X | AUD/USD | forex | 2006-05-16 | 2026-12-11 | 5352 | 0.6493 | -1.64% | yahoo |
-| ✅ | CHF=X | USD/CHF | forex | 2003-09-17 | 2026-12-11 | 6042 | 0.8650 | +1.36% | yahoo |
+| ✅ | AUDUSD=X | AUD/USD | forex | 2006-05-16 | 2026-12-12 | 5353 | 0.6526 | +0.52% | yahoo |
+| ✅ | CHF=X | USD/CHF | forex | 2003-09-17 | 2026-12-12 | 6043 | 0.8625 | -0.29% | yahoo |
 | ✅ | BIL | Letras del Tesoro 1-3 meses (liquidez) | cash | 2007-05-30 | 2026-12-11 | 4917 | 91.5100 | +0.03% | yahoo |
 
 ## Avisos de los últimos 30 días
