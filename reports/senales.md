@@ -1,4 +1,4 @@
-# Señales y cartera · 2026-12-13T08:36+00:00 UTC
+# Señales y cartera · 2026-12-13T23:11+00:00 UTC
 
 **Cartera virtual:** 0 € (inicio 2026-11-23 con -3 €) · máximo 0 € · kill-switch **NORMAL**
 
@@ -56,11 +56,11 @@
 
 | Activo | Fecha | Cierre | Día | En cartera de |
 |---|---|---|---|---|
-| EURUSD=X EUR/USD | 2026-12-11 | 1,0762 | -1.2% | — |
-| GBPUSD=X GBP/USD | 2026-12-12 | 1,2918 | +0.1% | — |
-| JPY=X USD/JPY | 2026-12-11 | 161,56 | +0.3% | — |
-| AUDUSD=X AUD/USD | 2026-12-12 | 0,6526 | +0.5% | — |
-| CHF=X USD/CHF | 2026-12-12 | 0,8625 | -0.3% | — |
+| EURUSD=X EUR/USD | 2026-12-13 | 1,0791 | +0.3% | — |
+| GBPUSD=X GBP/USD | 2026-12-13 | 1,2921 | +0.1% | — |
+| JPY=X USD/JPY | 2026-12-13 | 161,41 | -0.1% | — |
+| AUDUSD=X AUD/USD | 2026-12-13 | 0,6524 | +0.5% | — |
+| CHF=X USD/CHF | 2026-12-13 | 0,8626 | -0.3% | — |
 
 *Forex: ninguna estrategia activa opera divisas (la TSMOM fue rechazada).*
 
