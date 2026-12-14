@@ -1,4 +1,4 @@
-# Estado de los datos · 2026-12-13
+# Estado de los datos · 2026-12-14
 
 | Estado | Ticker | Activo | Clase | Desde | Hasta | Días | Último cierre | Var. día | Fuente |
 |---|---|---|---|---|---|---|---|---|---|
@@ -13,9 +13,9 @@
 | ✅ | SLV | Plata | commodities | 2006-04-28 | 2026-12-11 | 5189 | 39.3200 | +0.13% | yahoo |
 | ✅ | USO | Petróleo (ETF) | commodities | 2006-04-10 | 2026-12-11 | 5202 | 128.8700 | -5.47% | yahoo |
 | ✅ | DBC | Cesta de materias primas | commodities | 2006-02-06 | 2026-12-11 | 5246 | 28.7300 | -1.98% | yahoo |
-| ✅ | BTC-USD | Bitcoin | crypto | 2014-09-17 | 2026-12-12 | 4470 | 47,602.0625 | +1.43% | yahoo |
-| ✅ | ETH-USD | Ethereum | crypto | 2017-11-09 | 2026-12-12 | 3321 | 1,457.7064 | +0.63% | yahoo |
-| ✅ | SOL-USD | Solana | crypto | 2020-04-10 | 2026-12-12 | 2438 | 57.0893 | -0.32% | yahoo |
+| ✅ | BTC-USD | Bitcoin | crypto | 2014-09-17 | 2026-12-13 | 4471 | 47,585.7734 | -0.03% | yahoo |
+| ✅ | ETH-USD | Ethereum | crypto | 2017-11-09 | 2026-12-13 | 3322 | 1,469.5276 | +0.81% | yahoo |
+| ✅ | SOL-USD | Solana | crypto | 2020-04-10 | 2026-12-13 | 2439 | 57.4743 | +0.67% | yahoo |
 | ✅ | EURUSD=X | EUR/USD | forex | 2003-12-01 | 2026-12-13 | 5977 | 1.0791 | +0.27% | yahoo |
 | ✅ | GBPUSD=X | GBP/USD | forex | 2003-12-01 | 2026-12-13 | 5989 | 1.2921 | +0.10% | yahoo |
 | ✅ | JPY=X | USD/JPY | forex | 1996-10-30 | 2026-12-13 | 7811 | 161.4130 | -0.09% | yahoo |
@@ -44,4 +44,8 @@ Informativo: incidencias antiguas (cierres de mercado, saltos reales, huecos de 
 
 ## Descargas no guardadas
 
-Ninguna: todas las descargas se guardaron.
+- **EURUSD=X**: se mantienen los datos anteriores (la descarga termina antes (2026-12-11) que lo guardado (2026-12-13))
+- **GBPUSD=X**: se mantienen los datos anteriores (la descarga termina antes (2026-12-11) que lo guardado (2026-12-13))
+- **JPY=X**: se mantienen los datos anteriores (la descarga termina antes (2026-12-11) que lo guardado (2026-12-13))
+- **AUDUSD=X**: se mantienen los datos anteriores (la descarga termina antes (2026-12-11) que lo guardado (2026-12-13))
+- **CHF=X**: se mantienen los datos anteriores (la descarga termina antes (2026-12-11) que lo guardado (2026-12-13))
