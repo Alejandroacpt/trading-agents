@@ -1,10 +1,10 @@
-# Panel del sistema · 14/12/2026 09:09 UTC
+# Panel del sistema · 14/12/2026 23:29 UTC
 
 ## Cartera
 
 | Cartera total | Aportado | Resultado | Caída desde máximo | Fase |
 |---|---|---|---|---|
-| **1.072 €** | 1.100 € | -28 € (-2,5 %) | -2,9 % | agresiva: 51% núcleo / 0% táctico / 49% estructural |
+| **1.061 €** | 1.100 € | -39 € (-3,6 %) | -4,0 % | agresiva: 51% núcleo / 0% táctico / 49% estructural |
 
 ![Cartera](panel/cartera.png)
 
@@ -16,7 +16,7 @@ Próximas aportaciones: 200 € el día 1 de cada mes. Siguiente fase al superar
 |---|---|---|---|
 | ⚡ Táctico (paper) | 0 € | NORMAL | Momentum con tendencia diaria (media sesión) (observacion) |
 | 🧱 Estructural | 0 € | NORMAL | Tendencia en cripto + control de volatilidad (aprobada) |
-| 🧭 Núcleo (VT) | 1.072 € | - | Índice mundial, objetivo 51% de la cartera |
+| 🧭 Núcleo (VT) | 1.061 € | - | Índice mundial, objetivo 51% de la cartera |
 
 ## Posiciones
 
@@ -24,19 +24,18 @@ Sin posiciones abiertas: todo en liquidez a la espera de señales.
 
 ## Cuenta paper (Alpaca)
 
-Capital gestionado 1,157 $ · posiciones 1,154 $ · actualizado 2026-12-14 09:09 UTC
+Capital gestionado 1,140 $ · posiciones 1,145 $ · actualizado 2026-12-14 23:29 UTC
 
 | Activo | Real | Objetivo | Diferencia |
 |---|---|---|---|
-| VT | +73,4 % | +100,0 % | -26,6 % ⚠️ |
-| XLRE | +26,4 % | +0,0 % | +26,4 % ⚠️ |
+| VT | +100,5 % | +100,0 % | +0,5 % |
 
 ## Estrategias en vivo (último auditor)
 
 | Motor | Estrategia | Estado | Días | Resultado en vivo | Caída en vivo | Backtest: CAGR / Sharpe / peor caída | Semáforo |
 |---|---|---|---|---|---|---|---|
-| estructural | Tendencia en cripto + control de volatilidad | aprobada | 12 | -0,2 % | -0,3 % | +43,4 % / 1,28 / -40 % | ⚪ POCOS DATOS |
-| táctico | Momentum con tendencia diaria (media sesión) | observacion | 9 | -1,0 % | -1,2 % | +13,4 % / 0,98 / -20 % | ⚪ POCOS DATOS |
+| estructural | Tendencia en cripto + control de volatilidad | aprobada | 19 | +0,2 % | +0,0 % | +43,4 % / 1,28 / -40 % | ⚪ POCOS DATOS |
+| táctico | Momentum con tendencia diaria (media sesión) | observacion | 0 | +0,0 % | +0,0 % | +15,6 % / 0,58 / -17 % | ⚪ POCOS DATOS |
 
 ## Últimas órdenes
 
@@ -48,8 +47,8 @@ Capital gestionado 1,157 $ · posiciones 1,154 $ · actualizado 2026-12-14 09:09
 | 2026-12-10 20:25 | XLF | cerrar | 1 $ | filled |
 | 2026-12-10 20:25 | VT | comprar | 293 $ | filled |
 | 2026-12-10 23:28 | VT | comprar | 551 $ | filled |
-| 2026-12-12 21:28 | XLRE | cerrar | 304 $ | new |
-| 2026-12-12 23:05 | VT | comprar | 310 $ | new |
+| 2026-12-12 21:28 | XLRE | cerrar | 304 $ | filled |
+| 2026-12-12 23:05 | VT | comprar | 310 $ | filled |
 
 ## Investigación
 
