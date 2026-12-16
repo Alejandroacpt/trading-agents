@@ -1,10 +1,10 @@
-# Panel del sistema · 16/12/2026 07:39 UTC
+# Panel del sistema · 16/12/2026 22:40 UTC
 
 ## Cartera
 
 | Cartera total | Aportado | Resultado | Caída desde máximo | Fase |
 |---|---|---|---|---|
-| **1.048 €** | 1.100 € | -52 € (-4,7 %) | -5,1 % | agresiva: 51% núcleo / 0% táctico / 49% estructural |
+| **1.057 €** | 1.100 € | -43 € (-3,9 %) | -4,3 % | agresiva: 51% núcleo / 0% táctico / 49% estructural |
 
 ![Cartera](panel/cartera.png)
 
@@ -16,7 +16,7 @@ Próximas aportaciones: 200 € el día 1 de cada mes. Siguiente fase al superar
 |---|---|---|---|
 | ⚡ Táctico (paper) | 0 € | NORMAL | Momentum con tendencia diaria (media sesión) (observacion) |
 | 🧱 Estructural | 0 € | NORMAL | Tendencia en cripto + control de volatilidad (aprobada) |
-| 🧭 Núcleo (VT) | 1.048 € | - | Índice mundial, objetivo 51% de la cartera |
+| 🧭 Núcleo (VT) | 1.057 € | - | Índice mundial, objetivo 51% de la cartera |
 
 ## Posiciones
 
@@ -24,11 +24,11 @@ Sin posiciones abiertas: todo en liquidez a la espera de señales.
 
 ## Cuenta paper (Alpaca)
 
-Capital gestionado 1,126 $ · posiciones 1,131 $ · actualizado 2026-12-16 07:38 UTC
+Capital gestionado 1,128 $ · posiciones 1,137 $ · actualizado 2026-12-16 22:40 UTC
 
 | Activo | Real | Objetivo | Diferencia |
 |---|---|---|---|
-| VT | +100,5 % | +100,0 % | +0,5 % |
+| VT | +100,8 % | +100,0 % | +0,8 % |
 
 ## Estrategias en vivo (último auditor)
 
