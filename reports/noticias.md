@@ -1,14 +1,22 @@
 # Agente de noticias · resultados (modo prueba)
 
-_Actualizado: 2026-12-17 07:39 UTC · prueba del 2026-12-11 al 2027-02-05 (8 semanas). No opera: solo se miden sus predicciones._
+_Actualizado: 2026-12-17 22:39 UTC · prueba del 2026-12-11 al 2027-02-05 (8 semanas). No opera: solo se miden sus predicciones._
 
 Entrada a la apertura del día de la predicción; resultado con el signo de la dirección y 0,10 % de coste. «Exceso» = frente al SPY en el mismo tramo.
 
-Predicciones: 19 · con datos: 19
+Predicciones: 20 · con datos: 20
 
 | Horizonte | N | % aciertos (exceso > 0) | Exceso medio | Rentabilidad media |
 |---|---|---|---|---|
-| 1 sesión(es) | 19 | 53% | +0.29% | -0.08% |
+| 1 sesión(es) | 20 | 50% | +0.26% | -0.19% |
+| 5 sesión(es) | 5 | 20% | -2.97% | -2.51% |
+
+**Por confianza (exceso a 5 sesiones):**
+
+| Confianza | N | % aciertos | Exceso medio |
+|---|---|---|---|
+| 2 | 3 | 0% | -5.38% |
+| 3 | 2 | 50% | +0.64% |
 
 **Criterio para darle dinero (fijado antes de empezar):** al final de la prueba, con al menos 60 predicciones completas, exceso medio a 5 sesiones > +0,5 % después de costes y más del 55 % de aciertos. Si no, se descarta o se replantea.
 
@@ -17,6 +25,7 @@ Predicciones: 19 · con datos: 19
 
 | Fecha | Acción | Dirección | Confianza | 1 s | 5 s | Motivo |
 |---|---|---|---|---|---|---|
+| 2026-12-17 | LEN | baja | 3 | -0.3% | - | Guía de margen aún más baja y tono muy negativo (tipos hipotecarios al alza, comprador e i |
 | 2026-12-16 | ALL | baja | 2 | +0.3% | - | Alcance aún desconocido (sin aclarar si hubo robo de datos) y un mes de ventas nuevas afec |
 | 2026-12-16 | PRAX | baja | 2 | -7.5% | - | Rechazo sorpresa del primer fármaco tras una subida del 7% el martes y retraso del ensayo  |
 | 2026-12-16 | CLF | sube | 2 | -0.8% | - | Tesis concreta (revisiones de contratos, precios del acero +25% en 2027, menos deuda) en v |
@@ -31,4 +40,3 @@ Predicciones: 19 · con datos: 19
 | 2026-12-14 | VRTX | sube | 2 | +2.0% | - | Cambio de opinión de un banco que llevaba tiempo en Hold; objetivo ~9% por encima del prec |
 | 2026-12-14 | BKR | sube | 2 | -2.5% | - | Desinversión que simplifica el grupo y aporta 1.925 M$ en efectivo más participación en el |
 | 2026-12-14 | RYTM | sube | 2 | +0.6% | - | Cierre del viernes 125,67 $ ya cerca de la oferta previa (124 $ + hasta 10 $ en hitos); si |
-| 2026-12-11 | DUOL | sube | 2 | -1.7% | - | Mejora de banco grande con tesis concreta (DAU +25% en 2027, ~100 M en 2028); +3% en preap |
