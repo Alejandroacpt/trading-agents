@@ -427,6 +427,45 @@ def volatilidad_gestionada(precios, activos, largo_corto=False, indice="SPY", ap
     return obj.reindex(precios.index)
 
 
+# ----------------------------------------------------------------------
+# INVESTIGADOR 19 DIC 2026 (fichas research/fichas/2026-12-19-*)
+# Mejoras para la parte cripto (prioridad 2 de la guía).
+# ----------------------------------------------------------------------
+
+def _ultimos_de_semana(indice: pd.DatetimeIndex) -> pd.DatetimeIndex:
+    """Último día con datos de cada semana (lunes a domingo). La semana en curso
+    solo cuenta si ya es domingo (así, en vivo, no se decide con media semana)."""
+    s = indice.to_series()
+    ult = pd.DatetimeIndex(s.groupby(indice.to_period("W-SUN")).max().values)
+    if len(ult) and ult[-1].dayofweek != 6:
+        ult = ult[:-1]
+    return ult
+
+
+def momentum_semanal(precios, activos, largo_corto=False, dias=7):
+    """Momentum temporal semanal (Liu y Tsyvinski 2021, RFS 34(6)). Cada domingo
+    (cierre de la semana): comprado durante la semana siguiente si el
+    rendimiento de los últimos `dias` días es positivo; si no, liquidez."""
+    def f(s):
+        ult = _ultimos_de_semana(s.index)
+        previo = s.reindex(ult - pd.Timedelta(days=dias), method="ffill").to_numpy()
+        senal = pd.Series(np.sign(s.loc[ult].to_numpy() / previo - 1), index=ult)
+        senal = senal.where(~np.isnan(previo))
+        senal = senal if largo_corto else senal.clip(lower=0)
+        return senal.reindex(s.index)          # NaN entre domingos: se mantiene la última
+    return _a_objetivos(_senal_diaria(precios, activos, f), precios, activos)
+
+
+def cruce_medias(precios, activos, largo_corto=False, rapida=50, lenta=200):
+    """Cruce de medias (cruce dorado / cruce de la muerte): comprado mientras la
+    media de `rapida` días está por encima de la de `lenta` días."""
+    def f(s):
+        mr, ml = media_movil(s, rapida), media_movil(s, lenta)
+        senal = np.sign(mr - ml).where(ml.notna())
+        return senal if largo_corto else senal.clip(lower=0)
+    return _a_objetivos(_senal_diaria(precios, activos, f), precios, activos)
+
+
 def _mes_completo(indice: pd.DatetimeIndex) -> bool:
     from src.strategies.indicadores import mes_cerrado
     return mes_cerrado(indice[-1])
@@ -594,5 +633,28 @@ FAMILIAS = {
         "mercados": ["indices_apalancados"],
         "laboratorio": False,
         "anadida": "2026-12-12",
+    },
+    # --- investigador 19 dic 2026 (rejillas fijadas en las fichas ANTES de ver resultados) ---
+    "momentum_semanal": {
+        "nombre": "Momentum temporal semanal",
+        "funcion": momentum_semanal,
+        "referencia": "Liu y Tsyvinski (2021), Risks and Returns of Cryptocurrency, RFS 34(6), NBER w24877",
+        "publicacion": "2018-08-01",
+        "parametros": {"dias": 7},
+        "rejilla": [{"dias": d} for d in (4, 7, 14)],
+        "mercados": ["cripto"],
+        "laboratorio": False,   # solo cribado; si pasa, se valida con la rejilla de la ficha
+        "anadida": "2026-12-19",
+    },
+    "cruce_medias": {
+        "nombre": "Cruce de medias (50/200)",
+        "funcion": cruce_medias,
+        "referencia": "Cruce dorado (golden cross) 50/200 de TradingView/YouTube; Brock, Lakonishok y LeBaron (1992)",
+        "publicacion": "1992-12-01",
+        "parametros": {"rapida": 50, "lenta": 200},
+        "rejilla": [{"rapida": r, "lenta": l} for r, l in ((20, 100), (50, 200), (100, 300))],
+        "mercados": ["cripto"],
+        "laboratorio": False,
+        "anadida": "2026-12-19",
     },
 }

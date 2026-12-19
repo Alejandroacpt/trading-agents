@@ -108,6 +108,16 @@ SPY con banda +4/−3 % → Nasdaq x3 (−85 %), cambio de mes x1 (Sharpe 0,47) 
 dual acelerado (test 11,8 % anual frente al 13,2 % del SPY, caída −32 % en 2022). Fichas `research/fichas/2026-12-12-*`.
 Lección: con datos desde 1993, cualquier índice apalancado (x2/x3) con filtro de tendencia sufre −44 % o más; no repetir
 variantes de parámetros de estas ideas.
+**Sábado 19 dic (semana 14-20 dic: 7 de 10 cribados, 1 de 3 validaciones).** Enfoque: la parte cripto (la tendencia en cripto
+«pierde fuelle» en el radar) y estrategias populares de YouTube/TradingView. Nuevo: columna opcional `objetivo` (objetivo de
+beneficio) en el simulador táctico, solo investigación; familias `momentum_semanal`, `cruce_medias` (diarias), `macd_tendencia`
+y `ruptura_asiatica` (tácticas). No pasaron el cribado: momentum semanal en cripto (Liu y Tsyvinski 2021; Sharpe 1,80, caída
+−42 %, correlación 0,71), media de 20 días en cripto (Grobys y otros 2020; Sharpe 2,04, −40 %, 0,75), cruce dorado 50/200 en
+cripto (Sharpe 2,22, −36 %, 0,89), «MACD + 200 EMA» de YouTube en cripto 4 h (Sharpe −0,65) y ruptura de Londres del rango
+asiático en forex (Sharpe −4,29; −0,24 sin costes). Pasó el cribado y se **rechazó** «MACD + 200 EMA» en `apalancados` (test
+−5,9 % anual, Sharpe −0,47). Fichas `research/fichas/2026-12-19-*`. Lección: las tendencias diarias sencillas en cripto tienen
+mucha ventaja antes de 2018 pero caen −36 a −42 % y se parecen demasiado (0,71-0,89) a lo que ya opera; no repetirlas con otros
+parámetros.
 
 Prioridad actual:
 

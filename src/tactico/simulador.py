@@ -29,6 +29,11 @@ Reglas (las mismas que se aplicarán en vivo):
    SOLO INVESTIGACIÓN: Alpaca no permite cortos en cripto ni con fracciones,
    así que la ejecución en vivo no sabe operar cortos (se haría con ETFs
    inversos o en otro bróker).
+10. Objetivo de beneficio opcional (columna "objetivo": distancia en precio
+   desde la entrada, NaN = sin él). Si la vela lo toca, se sale a ese precio
+   (o a la apertura, si abrió ya más allá). Si en la misma vela se tocan el
+   stop y el objetivo, se supone lo peor: salta el stop. SOLO INVESTIGACIÓN
+   (añadido el 19 dic 2026): la ejecución en vivo aún no pone objetivos.
 """
 
 from dataclasses import dataclass
@@ -61,7 +66,8 @@ def simular(ohlc: dict[str, pd.DataFrame], senales: dict[str, pd.DataFrame], p: 
                  dinamico(float, opcional) -> distancia del stop dinámico (NaN = sin él)
                  max_velas (float, opcional) -> salida por tiempo (NaN = sin límite)
                  limite (float, opcional)    -> precio límite de la entrada (NaN = a mercado)
-                 corto (bool, opcional)      -> la entrada de esta vela es en corto}
+                 corto (bool, opcional)      -> la entrada de esta vela es en corto
+                 objetivo (float, opcional)  -> distancia del objetivo de beneficio (NaN = sin él)}
     calentamiento : velas iniciales que no cuentan en el resultado (indicadores aún sin datos).
     """
     activos = [a for a in ohlc if a in senales and not ohlc[a].empty]
@@ -80,6 +86,7 @@ def simular(ohlc: dict[str, pd.DataFrame], senales: dict[str, pd.DataFrame], p: 
     MV = matriz(senales, "max_velas")
     LIM = matriz(senales, "limite")
     CO = np.nan_to_num(matriz(senales, "corto", 0.0)).astype(bool)
+    OBJ = matriz(senales, "objetivo")
     fechas = indice.normalize()
 
     caja = 1.0
@@ -91,6 +98,8 @@ def simular(ohlc: dict[str, pd.DataFrame], senales: dict[str, pd.DataFrame], p: 
     t_entrada = np.full(N, -1)
     dist_pendiente = np.full(N, np.nan)
     limite_pendiente = np.full(N, np.nan)
+    objetivo_pendiente = np.full(N, np.nan)
+    objetivo = np.full(N, np.nan)     # precio del objetivo de beneficio de cada posición
     entrada_pendiente = np.zeros(N, dtype=bool)
     salida_pendiente = np.zeros(N, dtype=bool)
     ultimo_cierre = np.full(N, np.nan)
@@ -161,6 +170,7 @@ def simular(ohlc: dict[str, pd.DataFrame], senales: dict[str, pd.DataFrame], p: 
             precio_entrada[i] = precio
             lado[i] = s
             stop[i] = precio - s * d
+            objetivo[i] = precio + s * objetivo_pendiente[i]   # NaN si no hay objetivo
             t_entrada[i] = t
         entrada_pendiente[:] = False
 
@@ -174,6 +184,13 @@ def simular(ohlc: dict[str, pd.DataFrame], senales: dict[str, pd.DataFrame], p: 
             elif lado[i] < 0 and H[t, i] >= stop[i]:
                 cerrar(i, t, max(O[t, i], stop[i]), "stop")
                 salida_pendiente[i] = False
+            elif not np.isnan(objetivo[i]):
+                if lado[i] > 0 and H[t, i] >= objetivo[i]:
+                    cerrar(i, t, max(O[t, i], objetivo[i]), "objetivo")
+                    salida_pendiente[i] = False
+                elif lado[i] < 0 and L[t, i] <= objetivo[i]:
+                    cerrar(i, t, min(O[t, i], objetivo[i]), "objetivo")
+                    salida_pendiente[i] = False
 
         # Financiación de los cortos: proporcional al tiempo desde la vela anterior
         if p.financiacion_corto and t > 0:
@@ -209,6 +226,7 @@ def simular(ohlc: dict[str, pd.DataFrame], senales: dict[str, pd.DataFrame], p: 
                 dist_pendiente[i] = SD[t, i]
                 limite_pendiente[i] = LIM[t, i]
                 corto_pendiente[i] = CO[t, i]
+                objetivo_pendiente[i] = OBJ[t, i]
 
         # Peso con signo: negativo en los cortos
         pesos[t] = np.where(lado > 0, 1.0, -1.0) * qty * cierre_ok / equity[t] if equity[t] > 0 else 0

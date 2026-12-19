@@ -356,6 +356,63 @@ def supertrend(ohlc: dict, periodo: int = 10, multiplicador: float = 3.0) -> dic
     return out
 
 
+# ----------------------------------------------------------------------
+# INVESTIGADOR 19 DIC 2026 (fichas research/fichas/2026-12-19-*)
+# Usan el objetivo de beneficio del simulador (columna "objetivo").
+# ----------------------------------------------------------------------
+
+def macd_tendencia(ohlc: dict, rr: float = 1.5, ema_tendencia: int = 200, rapida: int = 12,
+                   lenta: int = 26, senal: int = 9, minimo_velas: int = 10) -> dict:
+    """«MACD + media de 200» (estrategia viral de YouTube, «probada 100 veces»).
+    Solo compras. Entrada: cierre por encima de la media exponencial de 200
+    velas y la línea MACD (12, 26) cruza al alza su línea de señal (9) POR
+    DEBAJO de cero. Stop: bajo el mínimo del retroceso (mínimo de las últimas
+    10 velas). Objetivo: rr × el riesgo (la fuente: 1,5). Sin otra salida."""
+    out = {}
+    for a, df in ohlc.items():
+        c = df["close"]
+        macd = ema(c, rapida) - ema(c, lenta)
+        linea_senal = macd.ewm(span=senal, adjust=False, min_periods=senal).mean()
+        cruce = (macd > linea_senal) & (macd.shift(1) <= linea_senal.shift(1))
+        entrada = (c > ema(c, ema_tendencia)) & cruce & (macd < 0)
+        riesgo = (c - df["low"].rolling(minimo_velas).min()).where(lambda x: x > 0)
+        t = _tabla(df, entrada & riesgo.notna(), pd.Series(False, index=df.index), riesgo)
+        t["objetivo"] = rr * riesgo
+        out[a] = t
+    return out
+
+
+def ruptura_asiatica(ohlc: dict, rr: float = 1.0, fin_asia: int = 7, fin_entradas: int = 16,
+                     cierre: int = 23) -> dict:
+    """Ruptura de Londres del rango asiático (script «London BreakOut Classic» de
+    TradingView). Velas de 1 hora en UTC. Rango asiático = máximo y mínimo de
+    00:00 a 07:00. Entre 07:00 y 16:00, la primera vela que CIERRA fuera del
+    rango da la entrada en la apertura siguiente: compra si cierra por encima,
+    venta en corto si cierra por debajo (una operación al día como mucho).
+    Stop: la mitad del rango. Objetivo: rr × el riesgo (la fuente: 1:1).
+    Salida por tiempo a las 23:00 (señal en la vela de las 22:00)."""
+    out = {}
+    for a, df in ohlc.items():
+        hora = pd.Series(df.index.hour, index=df.index)
+        dia = pd.Series(df.index.normalize(), index=df.index)
+        asia = hora < fin_asia
+        alto = df["high"].where(asia).groupby(dia.values).transform("max")
+        bajo = df["low"].where(asia).groupby(dia.values).transform("min")
+        n_asia = asia.astype(int).groupby(dia.values).transform("sum")
+        medio = (alto + bajo) / 2
+        ventana = (hora >= fin_asia) & (hora < fin_entradas) & (n_asia >= fin_asia - 1)
+        c = df["close"]
+        largo, corto = ventana & (c > alto), ventana & (c < bajo)
+        senal = largo | corto
+        primera = senal & (senal.astype(int).groupby(dia.values).cumsum() == 1)
+        riesgo = (c - medio).abs().where(primera)
+        t = _tabla(df, primera, hora == cierre - 1, riesgo)
+        t["corto"] = (primera & corto).to_numpy()
+        t["objetivo"] = rr * riesgo
+        out[a] = t
+    return out
+
+
 FAMILIAS_TACTICAS = {
     "ruptura_horaria": {
         "nombre": "Ruptura horaria (canal de N velas)",
@@ -488,5 +545,27 @@ FAMILIAS_TACTICAS = {
         "publicacion": "2009-01-01",
         "parametros": {"periodo": 10, "multiplicador": 3.0},
         "rejilla": [{"periodo": 10, "multiplicador": m} for m in (2.0, 3.0, 4.0)],
+    },
+    # --- investigador 19 dic 2026 (rejillas fijadas en las fichas ANTES de ver resultados) ---
+    "macd_tendencia": {
+        "nombre": "MACD + media de 200 con objetivo 1,5R (4 h)",
+        "funcion": macd_tendencia,
+        "velas": "4h",
+        "mercados": ["cripto", "apalancados"],
+        "laboratorio": False,   # solo cribado; si pasa, se valida con la rejilla de la ficha
+        "referencia": "Estrategia viral de YouTube «MACD + 200 EMA, tested 100 times» (Trading Rush); re-test de Trader's Second Brain",
+        "publicacion": "2019-01-01",
+        "parametros": {"rr": 1.5},
+        "rejilla": [{"rr": r} for r in (1.0, 1.5, 2.0)],
+    },
+    "ruptura_asiatica": {
+        "nombre": "Ruptura de Londres del rango asiático (1 h)",
+        "funcion": ruptura_asiatica,
+        "mercados": ["forex"],
+        "laboratorio": False,
+        "referencia": "Script de TradingView «London BreakOut Classic» (rango 00-07 UTC, stop en la mitad del rango, 1:1, cierre a las 23:00)",
+        "publicacion": "2015-01-01",
+        "parametros": {"rr": 1.0},
+        "rejilla": [{"rr": r} for r in (0.5, 1.0, 2.0)],
     },
 }

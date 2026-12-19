@@ -62,3 +62,23 @@ def test_momentum_dual_elige_bonos_si_eeuu_no_bate_a_las_letras():
                        "IEF": np.linspace(100, 101, n)}, index=idx)
     obj2 = momentum_dual(p2, ["SPY", "VGK", "IEF"], meses=12).dropna(how="all")
     assert (obj2["VGK"] == 1.0).all()
+
+
+def test_momentum_semanal_decide_el_domingo_con_la_semana_cerrada():
+    from src.research.familias import momentum_semanal
+    idx = pd.date_range("2024-01-01", periods=210, freq="D")         # empieza en lunes
+    s = np.r_[np.linspace(100, 160, 105), np.linspace(160, 90, 105)]   # (los pesos por riesgo necesitan ~60 días)
+    p = pd.DataFrame({"BTC-USD": s, "ETH-USD": s}, index=idx)
+    obj = momentum_semanal(p, ["BTC-USD", "ETH-USD"])
+    cambios = obj.dropna(how="all")
+    assert all(d.dayofweek == 6 or d in cambios.index[:1] for d in cambios.index)
+    assert obj["BTC-USD"].ffill().iloc[100] > 0 and obj["BTC-USD"].ffill().iloc[-1] == 0
+
+
+def test_cruce_medias_comprado_solo_con_la_rapida_encima():
+    from src.research.familias import cruce_medias
+    idx = pd.date_range("2024-01-01", periods=200, freq="D")
+    s = np.r_[np.linspace(100, 150, 100), np.linspace(150, 60, 100)]
+    p = pd.DataFrame({"BTC-USD": s}, index=idx)
+    obj = cruce_medias(p, ["BTC-USD"], rapida=5, lenta=20).ffill()
+    assert obj["BTC-USD"].iloc[95] > 0 and obj["BTC-USD"].iloc[-1] == 0

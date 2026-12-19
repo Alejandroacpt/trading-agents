@@ -337,3 +337,46 @@ def test_mercado_apalancados_solo_etfs_x3_e_inversos():
     activos = lab._activos("apalancados", False)
     assert set(activos) <= set(lab.APALANCADOS) and "KWEB" not in activos and "VT" not in activos
     assert set(lab._activos("sectores", False)) <= set(lab.SECTORES)
+
+
+# --- investigador 19 dic 2026: objetivo de beneficio y familias nuevas ---
+
+def test_objetivo_de_beneficio_cierra_al_tocarlo():
+    df = velas([100, 100, 100, 104, 112, 120], amplitud=0.0)
+    s = senal(df, entradas=[1], stop=5.0)
+    s["objetivo"] = 10.0
+    res = simular({"A": df}, {"A": s}, P0)
+    op = res.operaciones.iloc[0]
+    assert op["motivo"] == "objetivo" and op["salida"] == df.index[4]
+    # entra en 100, sale en 110 (la vela 4 va de 104 a 112): 20 % del capital × 10 % = +2 %
+    assert res.equity.iloc[-1] == pytest.approx(1.02)
+
+
+def test_objetivo_del_corto_y_stop_primero_si_toca_los_dos():
+    df = velas([100, 100, 100, 92, 88], amplitud=0.0)
+    s = senal(df, entradas=[1], stop=5.0)
+    s["objetivo"], s["corto"] = 10.0, True
+    res = simular({"A": df}, {"A": s}, P0)
+    assert res.operaciones.iloc[0]["motivo"] == "objetivo"
+    assert res.equity.iloc[-1] == pytest.approx(1.02)
+    # Vela que toca stop (95) y objetivo (110) a la vez: se supone lo peor
+    df2 = velas([100, 100, 100, 100], amplitud=0.0)
+    df2.loc[df2.index[3], ["high", "low"]] = [111, 94]
+    s2 = senal(df2, entradas=[1], stop=5.0)
+    s2["objetivo"] = 10.0
+    assert simular({"A": df2}, {"A": s2}, P0).operaciones.iloc[0]["motivo"] == "stop"
+
+
+def test_ruptura_asiatica_una_al_dia_corto_si_rompe_por_abajo():
+    idx = pd.date_range("2024-01-02 00:00", periods=48, freq="h")
+    c = np.full(48, 100.0)
+    c[9] = 101.0           # día 1, 09:00: cierra por encima del rango asiático -> compra
+    c[10] = 99.0           # ruptura contraria el mismo día: no cuenta (una al día)
+    c[24 + 8] = 99.0       # día 2, 08:00: cierra por debajo -> corto
+    df = pd.DataFrame({"open": c, "high": c + 0.2, "low": c - 0.2, "close": c}, index=idx)
+    t = familias.ruptura_asiatica({"A": df})["A"]
+    ent = t.index[t["entrada"]]
+    assert list(ent.hour) == [9, 8]
+    assert not t["corto"].iloc[9] and t["corto"].iloc[24 + 8]
+    assert t["objetivo"].iloc[9] == pytest.approx(t["stop"].iloc[9])
+    assert t["salida"].iloc[22] and t["salida"].iloc[24 + 22]
