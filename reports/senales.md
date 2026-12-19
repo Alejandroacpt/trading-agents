@@ -1,4 +1,4 @@
-# Señales y cartera · 2026-12-18T22:39+00:00 UTC
+# Señales y cartera · 2026-12-19T07:28+00:00 UTC
 
 **Cartera virtual:** 0 € (inicio 2026-11-23 con -3 €) · máximo 0 € · kill-switch **NORMAL**
 
@@ -22,7 +22,7 @@
 
 | Activo | Fecha | Cierre | Día | En cartera de |
 |---|---|---|---|---|
-| SPY S&P 500 | 2026-12-18 | 727,39 | +1.1% | — |
+| SPY S&P 500 | 2026-12-18 | 727,39 | +1.5% | — |
 | QQQ Nasdaq 100 | 2026-12-18 | 677,90 | +1.6% | — |
 | VGK Europa | 2026-12-18 | 82,62 | -0.9% | — |
 | EWJ Japón | 2026-12-18 | 88,63 | +0.3% | — |
@@ -32,8 +32,8 @@
 
 | Activo | Fecha | Cierre | Día | En cartera de |
 |---|---|---|---|---|
-| IEF Tesoro EEUU 7-10 años | 2026-12-18 | 90,95 | -0.2% | — |
-| TLT Tesoro EEUU 20+ años | 2026-12-18 | 80,34 | -0.3% | — |
+| IEF Tesoro EEUU 7-10 años | 2026-12-18 | 90,95 | +0.1% | — |
+| TLT Tesoro EEUU 20+ años | 2026-12-18 | 80,34 | +0.1% | — |
 
 ### Materias primas
 
@@ -48,19 +48,19 @@
 
 | Activo | Fecha | Cierre | Día | En cartera de |
 |---|---|---|---|---|
-| BTC-USD Bitcoin | 2026-12-17 | 44.773 | +1.8% | — |
-| ETH-USD Ethereum | 2026-12-17 | 1.435 | +5.6% | — |
-| SOL-USD Solana | 2026-12-17 | 55,99 | +3.4% | — |
+| BTC-USD Bitcoin | 2026-12-18 | 45.703 | +2.1% | — |
+| ETH-USD Ethereum | 2026-12-18 | 1.515 | +5.5% | — |
+| SOL-USD Solana | 2026-12-18 | 57,69 | +3.0% | — |
 
 ### Forex
 
 | Activo | Fecha | Cierre | Día | En cartera de |
 |---|---|---|---|---|
-| EURUSD=X EUR/USD | 2026-12-18 | 1,0671 | -0.0% | — |
-| GBPUSD=X GBP/USD | 2026-12-18 | 1,2770 | +0.1% | — |
-| JPY=X USD/JPY | 2026-12-18 | 161,78 | -0.2% | — |
-| AUDUSD=X AUD/USD | 2026-12-18 | 0,6462 | +1.1% | — |
-| CHF=X USD/CHF | 2026-12-18 | 0,8693 | -0.4% | — |
+| EURUSD=X EUR/USD | 2026-12-18 | 1,0731 | +0.6% | — |
+| GBPUSD=X GBP/USD | 2026-12-18 | 1,2792 | +0.2% | — |
+| JPY=X USD/JPY | 2026-12-18 | 161,50 | -0.4% | — |
+| AUDUSD=X AUD/USD | 2026-12-18 | 0,6446 | +0.8% | — |
+| CHF=X USD/CHF | 2026-12-18 | 0,8668 | -0.7% | — |
 
 *Forex: ninguna estrategia activa opera divisas (la TSMOM fue rechazada).*
 
