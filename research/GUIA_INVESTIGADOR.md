@@ -108,7 +108,7 @@ SPY con banda +4/−3 % → Nasdaq x3 (−85 %), cambio de mes x1 (Sharpe 0,47) 
 dual acelerado (test 11,8 % anual frente al 13,2 % del SPY, caída −32 % en 2022). Fichas `research/fichas/2026-12-12-*`.
 Lección: con datos desde 1993, cualquier índice apalancado (x2/x3) con filtro de tendencia sufre −44 % o más; no repetir
 variantes de parámetros de estas ideas.
-**Sábado 19 dic (semana 14-20 dic: 7 de 10 cribados, 1 de 3 validaciones).** Enfoque: la parte cripto (la tendencia en cripto
+**Sábado 19 dic (semana 14-20 dic: 6 de 10 cribados, 1 de 3 validaciones).** Enfoque: la parte cripto (la tendencia en cripto
 «pierde fuelle» en el radar) y estrategias populares de YouTube/TradingView. Nuevo: columna opcional `objetivo` (objetivo de
 beneficio) en el simulador táctico, solo investigación; familias `momentum_semanal`, `cruce_medias` (diarias), `macd_tendencia`
 y `ruptura_asiatica` (tácticas). No pasaron el cribado: momentum semanal en cripto (Liu y Tsyvinski 2021; Sharpe 1,80, caída
