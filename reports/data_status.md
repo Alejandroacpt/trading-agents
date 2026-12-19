@@ -16,10 +16,10 @@
 | ✅ | BTC-USD | Bitcoin | crypto | 2014-09-17 | 2026-12-18 | 4476 | 45,702.8281 | +2.08% | yahoo |
 | ✅ | ETH-USD | Ethereum | crypto | 2017-11-09 | 2026-12-18 | 3327 | 1,514.7931 | +5.54% | yahoo |
 | ✅ | SOL-USD | Solana | crypto | 2020-04-10 | 2026-12-18 | 2444 | 57.6936 | +3.05% | yahoo |
-| ✅ | EURUSD=X | EUR/USD | forex | 2003-12-01 | 2026-12-18 | 5981 | 1.0731 | +0.55% | yahoo |
-| ✅ | GBPUSD=X | GBP/USD | forex | 2003-12-01 | 2026-12-18 | 5993 | 1.2792 | +0.25% | yahoo |
+| ✅ | EURUSD=X | EUR/USD | forex | 2003-12-01 | 2026-12-19 | 5982 | 1.0669 | -0.58% | yahoo |
+| ✅ | GBPUSD=X | GBP/USD | forex | 2003-12-01 | 2026-12-19 | 5994 | 1.2772 | -0.16% | yahoo |
 | ✅ | JPY=X | USD/JPY | forex | 1996-10-30 | 2026-12-18 | 7815 | 161.4960 | -0.40% | yahoo |
-| ✅ | AUDUSD=X | AUD/USD | forex | 2006-05-16 | 2026-12-18 | 5357 | 0.6446 | +0.84% | yahoo |
+| ✅ | AUDUSD=X | AUD/USD | forex | 2006-05-16 | 2026-12-19 | 5358 | 0.6462 | +0.26% | yahoo |
 | ✅ | CHF=X | USD/CHF | forex | 2003-09-17 | 2026-12-18 | 6047 | 0.8668 | -0.67% | yahoo |
 | ✅ | BIL | Letras del Tesoro 1-3 meses (liquidez) | cash | 2007-05-30 | 2026-12-18 | 4922 | 91.5700 | +0.03% | yahoo |
 

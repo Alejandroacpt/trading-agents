@@ -1,4 +1,4 @@
-# Panel del sistema · 19/12/2026 07:28 UTC
+# Panel del sistema · 19/12/2026 22:36 UTC
 
 ## Cartera
 
@@ -24,11 +24,11 @@ Sin posiciones abiertas: todo en liquidez a la espera de señales.
 
 ## Cuenta paper (Alpaca)
 
-Capital gestionado 1,167 $ · posiciones 1,170 $ · actualizado 2026-12-19 07:28 UTC
+Capital gestionado 1,160 $ · posiciones 1,170 $ · actualizado 2026-12-19 22:36 UTC
 
 | Activo | Real | Objetivo | Diferencia |
 |---|---|---|---|
-| VT | +100,3 % | +100,0 % | +0,3 % |
+| VT | +100,8 % | +100,0 % | +0,8 % |
 
 ## Estrategias en vivo (último auditor)
 
@@ -52,8 +52,8 @@ Capital gestionado 1,167 $ · posiciones 1,170 $ · actualizado 2026-12-19 07:28
 
 ## Investigación
 
-- Pruebas acumuladas (listón del Sharpe deflactado): **265**
-- Ideas cribadas: 32 · pasaron el cribado: 5
-- Últimas fichas: [patrones_graficos](../research/fichas/patrones_graficos.md), [2026-12-12-volatilidad-gestionada-spy](../research/fichas/2026-12-12-volatilidad-gestionada-spy.md), [2026-12-12-sma200-banda-qqq-x3](../research/fichas/2026-12-12-sma200-banda-qqq-x3.md), [2026-12-12-momentum-dual-acelerado](../research/fichas/2026-12-12-momentum-dual-acelerado.md), [2026-12-12-lrs-spy-x3](../research/fichas/2026-12-12-lrs-spy-x3.md)
+- Pruebas acumuladas (listón del Sharpe deflactado): **274**
+- Ideas cribadas: 38 · pasaron el cribado: 6
+- Últimas fichas: [patrones_graficos](../research/fichas/patrones_graficos.md), [2026-12-19-vma-20-cripto](../research/fichas/2026-12-19-vma-20-cripto.md), [2026-12-19-momentum-semanal-cripto](../research/fichas/2026-12-19-momentum-semanal-cripto.md), [2026-12-19-macd-ema200-cripto](../research/fichas/2026-12-19-macd-ema200-cripto.md), [2026-12-19-macd-ema200-apalancados](../research/fichas/2026-12-19-macd-ema200-apalancados.md)
 - Informes: [laboratorio](laboratorio/ultimo.md) · [laboratorio táctico](laboratorio/tactico.md) · [auditor](auditor/ultimo.md) · [señales](senales.md)
 
