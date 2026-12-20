@@ -1,4 +1,4 @@
-# Señales y cartera · 2026-12-19T22:36+00:00 UTC
+# Señales y cartera · 2026-12-20T07:30+00:00 UTC
 
 **Cartera virtual:** 0 € (inicio 2026-11-23 con -3 €) · máximo 0 € · kill-switch **NORMAL**
 
@@ -48,9 +48,9 @@
 
 | Activo | Fecha | Cierre | Día | En cartera de |
 |---|---|---|---|---|
-| BTC-USD Bitcoin | 2026-12-18 | 45.703 | +2.1% | — |
-| ETH-USD Ethereum | 2026-12-18 | 1.515 | +5.5% | — |
-| SOL-USD Solana | 2026-12-18 | 57,69 | +3.0% | — |
+| BTC-USD Bitcoin | 2026-12-19 | 47.047 | +2.9% | — |
+| ETH-USD Ethereum | 2026-12-19 | 1.563 | +3.2% | — |
+| SOL-USD Solana | 2026-12-19 | 60,28 | +4.5% | — |
 
 ### Forex
 

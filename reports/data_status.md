@@ -1,4 +1,4 @@
-# Estado de los datos · 2026-12-19
+# Estado de los datos · 2026-12-20
 
 | Estado | Ticker | Activo | Clase | Desde | Hasta | Días | Último cierre | Var. día | Fuente |
 |---|---|---|---|---|---|---|---|---|---|
@@ -13,9 +13,9 @@
 | ✅ | SLV | Plata | commodities | 2006-04-28 | 2026-12-18 | 5194 | 38.5100 | -1.99% | yahoo |
 | ✅ | USO | Petróleo (ETF) | commodities | 2006-04-10 | 2026-12-18 | 5207 | 136.6200 | +0.44% | yahoo |
 | ✅ | DBC | Cesta de materias primas | commodities | 2006-02-06 | 2026-12-18 | 5251 | 29.1700 | -0.07% | yahoo |
-| ✅ | BTC-USD | Bitcoin | crypto | 2014-09-17 | 2026-12-18 | 4476 | 45,702.8281 | +2.08% | yahoo |
-| ✅ | ETH-USD | Ethereum | crypto | 2017-11-09 | 2026-12-18 | 3327 | 1,514.7931 | +5.54% | yahoo |
-| ✅ | SOL-USD | Solana | crypto | 2020-04-10 | 2026-12-18 | 2444 | 57.6936 | +3.05% | yahoo |
+| ✅ | BTC-USD | Bitcoin | crypto | 2014-09-17 | 2026-12-19 | 4477 | 47,046.8398 | +2.94% | yahoo |
+| ✅ | ETH-USD | Ethereum | crypto | 2017-11-09 | 2026-12-19 | 3328 | 1,563.3582 | +3.21% | yahoo |
+| ✅ | SOL-USD | Solana | crypto | 2020-04-10 | 2026-12-19 | 2445 | 60.2820 | +4.49% | yahoo |
 | ✅ | EURUSD=X | EUR/USD | forex | 2003-12-01 | 2026-12-19 | 5982 | 1.0669 | -0.58% | yahoo |
 | ✅ | GBPUSD=X | GBP/USD | forex | 2003-12-01 | 2026-12-19 | 5994 | 1.2772 | -0.16% | yahoo |
 | ✅ | JPY=X | USD/JPY | forex | 1996-10-30 | 2026-12-18 | 7815 | 161.4960 | -0.40% | yahoo |
@@ -44,4 +44,4 @@ Informativo: incidencias antiguas (cierres de mercado, saltos reales, huecos de 
 
 ## Descargas no guardadas
 
-Ninguna: todas las descargas se guardaron.
+- **AUDUSD=X**: se mantienen los datos anteriores (la descarga termina antes (2026-12-18) que lo guardado (2026-12-19))
