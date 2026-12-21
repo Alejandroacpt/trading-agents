@@ -1,4 +1,4 @@
-# Señales y cartera · 2026-12-21T07:57+00:00 UTC
+# Señales y cartera · 2026-12-21T22:44+00:00 UTC
 
 **Cartera virtual:** 0 € (inicio 2026-11-23 con -3 €) · máximo 0 € · kill-switch **NORMAL**
 
@@ -22,27 +22,27 @@
 
 | Activo | Fecha | Cierre | Día | En cartera de |
 |---|---|---|---|---|
-| SPY S&P 500 | 2026-12-18 | 727,39 | +1.5% | — |
-| QQQ Nasdaq 100 | 2026-12-18 | 677,90 | +1.6% | — |
-| VGK Europa | 2026-12-18 | 82,62 | -0.9% | — |
-| EWJ Japón | 2026-12-18 | 88,63 | +0.3% | — |
-| EEM Emergentes | 2026-12-18 | 57,05 | -0.8% | — |
+| SPY S&P 500 | 2026-12-21 | 731,48 | +0.6% | — |
+| QQQ Nasdaq 100 | 2026-12-21 | 677,99 | +0.0% | — |
+| VGK Europa | 2026-12-21 | 83,54 | +1.1% | — |
+| EWJ Japón | 2026-12-21 | 89,44 | +0.9% | — |
+| EEM Emergentes | 2026-12-21 | 57,54 | +0.9% | — |
 
 ### Bonos
 
 | Activo | Fecha | Cierre | Día | En cartera de |
 |---|---|---|---|---|
-| IEF Tesoro EEUU 7-10 años | 2026-12-18 | 90,95 | +0.1% | — |
-| TLT Tesoro EEUU 20+ años | 2026-12-18 | 80,34 | +0.1% | — |
+| IEF Tesoro EEUU 7-10 años | 2026-12-21 | 90,72 | -0.3% | — |
+| TLT Tesoro EEUU 20+ años | 2026-12-21 | 79,98 | -0.4% | — |
 
 ### Materias primas
 
 | Activo | Fecha | Cierre | Día | En cartera de |
 |---|---|---|---|---|
-| GLD Oro | 2026-12-18 | 333,99 | -1.5% | — |
-| SLV Plata | 2026-12-18 | 38,51 | -2.0% | — |
-| USO Petróleo (ETF) | 2026-12-18 | 136,62 | +0.4% | — |
-| DBC Cesta de materias primas | 2026-12-18 | 29,17 | -0.1% | — |
+| GLD Oro | 2026-12-21 | 331,29 | -0.8% | — |
+| SLV Plata | 2026-12-21 | 37,90 | -1.6% | — |
+| USO Petróleo (ETF) | 2026-12-21 | 137,94 | +1.0% | — |
+| DBC Cesta de materias primas | 2026-12-21 | 28,46 | -2.4% | — |
 
 ### Cripto
 
@@ -56,11 +56,11 @@
 
 | Activo | Fecha | Cierre | Día | En cartera de |
 |---|---|---|---|---|
-| EURUSD=X EUR/USD | 2026-12-20 | 1,0675 | -0.5% | — |
-| GBPUSD=X GBP/USD | 2026-12-20 | 1,2775 | -0.1% | — |
-| JPY=X USD/JPY | 2026-12-20 | 161,71 | +0.1% | — |
-| AUDUSD=X AUD/USD | 2026-12-20 | 0,6460 | +0.2% | — |
-| CHF=X USD/CHF | 2026-12-20 | 0,8684 | +0.2% | — |
+| EURUSD=X EUR/USD | 2026-12-21 | 1,0708 | -0.2% | — |
+| GBPUSD=X GBP/USD | 2026-12-21 | 1,2777 | -0.1% | — |
+| JPY=X USD/JPY | 2026-12-21 | 161,59 | +0.1% | — |
+| AUDUSD=X AUD/USD | 2026-12-21 | 0,6495 | +0.8% | — |
+| CHF=X USD/CHF | 2026-12-21 | 0,8650 | -0.2% | — |
 
 *Forex: ninguna estrategia activa opera divisas (la TSMOM fue rechazada).*
 

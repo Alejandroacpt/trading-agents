@@ -1,10 +1,10 @@
-# Panel del sistema · 21/12/2026 07:57 UTC
+# Panel del sistema · 21/12/2026 22:44 UTC
 
 ## Cartera
 
 | Cartera total | Aportado | Resultado | Caída desde máximo | Fase |
 |---|---|---|---|---|
-| **1.087 €** | 1.100 € | -13 € (-1,2 %) | -1,6 % | agresiva: 51% núcleo / 0% táctico / 49% estructural |
+| **1.095 €** | 1.100 € | -5 € (-0,5 %) | -0,9 % | agresiva: 51% núcleo / 0% táctico / 49% estructural |
 
 ![Cartera](panel/cartera.png)
 
@@ -16,7 +16,7 @@ Próximas aportaciones: 200 € el día 1 de cada mes. Siguiente fase al superar
 |---|---|---|---|
 | ⚡ Táctico (paper) | 0 € | NORMAL | Momentum con tendencia diaria (media sesión) (observacion) |
 | 🧱 Estructural | 0 € | NORMAL | Tendencia en cripto + control de volatilidad (aprobada) |
-| 🧭 Núcleo (VT) | 1.087 € | - | Índice mundial, objetivo 51% de la cartera |
+| 🧭 Núcleo (VT) | 1.095 € | - | Índice mundial, objetivo 51% de la cartera |
 
 ## Posiciones
 
@@ -24,18 +24,18 @@ Sin posiciones abiertas: todo en liquidez a la espera de señales.
 
 ## Cuenta paper (Alpaca)
 
-Capital gestionado 1,160 $ · posiciones 1,174 $ · actualizado 2026-12-21 07:57 UTC
+Capital gestionado 1,172 $ · posiciones 1,178 $ · actualizado 2026-12-21 22:44 UTC
 
 | Activo | Real | Objetivo | Diferencia |
 |---|---|---|---|
-| VT | +101,1 % | +100,0 % | +1,1 % |
+| VT | +100,5 % | +100,0 % | +0,5 % |
 
 ## Estrategias en vivo (último auditor)
 
 | Motor | Estrategia | Estado | Días | Resultado en vivo | Caída en vivo | Backtest: CAGR / Sharpe / peor caída | Semáforo |
 |---|---|---|---|---|---|---|---|
-| estructural | Tendencia en cripto + control de volatilidad | aprobada | 19 | +0,2 % | +0,0 % | +43,4 % / 1,28 / -40 % | ⚪ POCOS DATOS |
-| táctico | Momentum con tendencia diaria (media sesión) | observacion | 0 | +0,0 % | +0,0 % | +15,6 % / 0,58 / -17 % | ⚪ POCOS DATOS |
+| estructural | Tendencia en cripto + control de volatilidad | aprobada | 26 | +0,3 % | +0,0 % | +43,3 % / 1,28 / -40 % | ⚪ POCOS DATOS |
+| táctico | Momentum con tendencia diaria (media sesión) | observacion | 3 | +0,0 % | +0,0 % | +15,7 % / 0,61 / -17 % | ⚪ POCOS DATOS |
 
 ## Últimas órdenes
 

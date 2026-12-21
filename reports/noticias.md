@@ -1,22 +1,22 @@
 # Agente de noticias · resultados (modo prueba)
 
-_Actualizado: 2026-12-21 07:57 UTC · prueba del 2026-12-11 al 2027-02-05 (8 semanas). No opera: solo se miden sus predicciones._
+_Actualizado: 2026-12-21 22:44 UTC · prueba del 2026-12-11 al 2027-02-05 (8 semanas). No opera: solo se miden sus predicciones._
 
 Entrada a la apertura del día de la predicción; resultado con el signo de la dirección y 0,10 % de coste. «Exceso» = frente al SPY en el mismo tramo.
 
-Predicciones: 22 · con datos: 22
+Predicciones: 26 · con datos: 26
 
 | Horizonte | N | % aciertos (exceso > 0) | Exceso medio | Rentabilidad media |
 |---|---|---|---|---|
-| 1 sesión(es) | 22 | 50% | +0.46% | +0.05% |
-| 5 sesión(es) | 8 | 12% | -2.99% | -1.53% |
+| 1 sesión(es) | 26 | 50% | +0.55% | +0.20% |
+| 5 sesión(es) | 11 | 27% | -0.13% | +2.20% |
 
 **Por confianza (exceso a 5 sesiones):**
 
 | Confianza | N | % aciertos | Exceso medio |
 |---|---|---|---|
-| 2 | 6 | 0% | -4.19% |
-| 3 | 2 | 50% | +0.64% |
+| 2 | 8 | 12% | -2.30% |
+| 3 | 3 | 67% | +5.66% |
 
 **Criterio para darle dinero (fijado antes de empezar):** al final de la prueba, con al menos 60 predicciones completas, exceso medio a 5 sesiones > +0,5 % después de costes y más del 55 % de aciertos. Si no, se descarta o se replantea.
 
@@ -25,6 +25,10 @@ Predicciones: 22 · con datos: 22
 
 | Fecha | Acción | Dirección | Confianza | 1 s | 5 s | Motivo |
 |---|---|---|---|---|---|---|
+| 2026-12-21 | SMG | sube | 2 | -1.1% | - | Banco grande ve la caída (-12% en el año vs S&P +7%) desligada de la caja: flujo de caja l |
+| 2026-12-21 | DG | sube | 2 | -3.0% | - | Encuestas propias muestran trasvase de gasto en alimentación hacia DG y entrada de cliente |
+| 2026-12-21 | NBIS | baja | 2 | +6.6% | - | Rebaja con tesis concreta (retrasos en Vineland y en colocation; la batida del 3T vino de  |
+| 2026-12-21 | VST | sube | 2 | +1.6% | - | El sábado solo se hablaba de interés; hoy el contrato de la planta existente está firmado: |
 | 2026-12-18 | ACN | sube | 2 | -0.4% | - | Batió en BPA e ingresos y mantuvo previsión en moneda local, pero cayó -3,1% el jueves con |
 | 2026-12-18 | NKE | baja | 2 | +5.3% | - | Fallo en ingresos y BPA con caídas en todas las regiones y provisión fiscal sobre activos  |
 | 2026-12-17 | LEN | baja | 3 | -0.3% | - | Guía de margen aún más baja y tono muy negativo (tipos hipotecarios al alza, comprador e i |
@@ -36,7 +40,3 @@ Predicciones: 22 · con datos: 22
 | 2026-12-16 | TRMB | sube | 2 | +3.7% | - | Desinversión a buen múltiplo de un negocio de menor crecimiento y recompra de ~13-14% de l |
 | 2026-12-16 | WOR | sube | 2 | +5.1% | - | Batida amplia en BPA y ventas con crecimiento orgánico de doble dígito y EBITDA +33%; sube |
 | 2026-12-16 | JBL | sube | 3 | -2.6% | - | Batida y subida de previsión enorme (BPA anual ~26% sobre consenso, IA +92%): fuerza revis |
-| 2026-12-15 | TSN | sube | 2 | +2.3% | - | Mejora de un banco grande con objetivo ~25% por encima del precio (~62,6 $); valor defensi |
-| 2026-12-15 | ORCL | sube | 2 | +7.1% | - | Batida amplia (nube +80%) y guía algo mejor tras una caída fuerte del valor (~99 $); solo  |
-| 2026-12-15 | NET | sube | 3 | +5.9% | - | Contrato de ~1.200 M$/año frente a ~3.000 M$ de ingresos anuales: cambia la escala del neg |
-| 2026-12-14 | VRTX | sube | 2 | +2.0% | -3.5% | Cambio de opinión de un banco que llevaba tiempo en Hold; objetivo ~9% por encima del prec |
