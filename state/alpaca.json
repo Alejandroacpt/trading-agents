@@ -2,24 +2,24 @@
   "modo": "paper",
   "fuente_capital": "presupuesto",
   "capital_gestionado_usd": 1168.43,
-  "equity_cuenta_usd": 99981.8,
-  "valor_posiciones_usd": 1181.04,
+  "equity_cuenta_usd": 99982.84,
+  "valor_posiciones_usd": 1182.08,
   "posiciones": {
-    "VT": 1181.04
+    "VT": 1182.08
   },
   "detalle_posiciones": {
     "VT": {
       "qty": 7.889626,
       "avg_entry_price": 146.271823,
-      "current_price": 149.695,
-      "market_value": 1181.037587,
+      "current_price": 149.8277,
+      "market_value": 1182.084541,
       "cost_basis": 1154.03,
-      "unrealized_pl": 27.007587,
-      "unrealized_plpc": 0.0234
+      "unrealized_pl": 28.054541,
+      "unrealized_plpc": 0.02431
     }
   },
   "eurusd": 1.070664,
-  "actualizado": "2026-12-23T20:39+00:00",
+  "actualizado": "2026-12-23T21:38+00:00",
   "historial": [
     [
       "2026-11-24",
@@ -139,7 +139,7 @@
     ],
     [
       "2026-12-23",
-      99981.8
+      99982.84
     ]
   ],
   "incluye_tactico": true,
