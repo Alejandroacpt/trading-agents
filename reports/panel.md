@@ -1,4 +1,4 @@
-# Panel del sistema · 22/12/2026 22:43 UTC
+# Panel del sistema · 23/12/2026 07:44 UTC
 
 ## Cartera
 
@@ -24,11 +24,11 @@ Sin posiciones abiertas: todo en liquidez a la espera de señales.
 
 ## Cuenta paper (Alpaca)
 
-Capital gestionado 1,168 $ · posiciones 1,174 $ · actualizado 2026-12-22 22:43 UTC
+Capital gestionado 1,168 $ · posiciones 1,173 $ · actualizado 2026-12-23 07:44 UTC
 
 | Activo | Real | Objetivo | Diferencia |
 |---|---|---|---|
-| VT | +100,5 % | +100,0 % | +0,5 % |
+| VT | +100,4 % | +100,0 % | +0,4 % |
 
 ## Estrategias en vivo (último auditor)
 
