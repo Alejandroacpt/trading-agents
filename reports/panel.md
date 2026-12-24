@@ -1,4 +1,6 @@
-# Panel del sistema · 23/12/2026 22:44 UTC
+# Panel del sistema · 24/12/2026 07:44 UTC
+
+> 🚨 **Vigilante:** Escáner táctico: sin ejecutarse desde hace 7 h (último: 24/12 00:10 UTC) · Ejecución en Alpaca: sin ejecutarse desde hace 7 h (último: 24/12 00:10 UTC)
 
 ## Cartera
 
@@ -24,11 +26,11 @@ Sin posiciones abiertas: todo en liquidez a la espera de señales.
 
 ## Cuenta paper (Alpaca)
 
-Capital gestionado 1,174 $ · posiciones 1,183 $ · actualizado 2026-12-23 22:44 UTC
+Capital gestionado 1,177 $ · posiciones 1,187 $ · actualizado 2026-12-24 07:44 UTC
 
 | Activo | Real | Objetivo | Diferencia |
 |---|---|---|---|
-| VT | +100,8 % | +100,0 % | +0,8 % |
+| VT | +100,9 % | +100,0 % | +0,9 % |
 
 ## Estrategias en vivo (último auditor)
 
