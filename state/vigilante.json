@@ -1,4 +1,13 @@
 {
-  "revisado": "2026-12-23T21:15+00:00",
-  "activos": {}
+  "revisado": "2026-12-24T06:40+00:00",
+  "activos": {
+    "tactico": {
+      "texto": "Escáner táctico: sin ejecutarse desde hace 7 h (último: 24/12 00:10 UTC)",
+      "avisado": "2026-12-24T06:40:35.422510+00:00"
+    },
+    "alpaca": {
+      "texto": "Ejecución en Alpaca: sin ejecutarse desde hace 7 h (último: 24/12 00:10 UTC)",
+      "avisado": "2026-12-24T06:40:35.422510+00:00"
+    }
+  }
 }
