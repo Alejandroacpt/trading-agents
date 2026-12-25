@@ -2,26 +2,26 @@
 
 | Estado | Ticker | Activo | Clase | Desde | Hasta | Días | Último cierre | Var. día | Fuente |
 |---|---|---|---|---|---|---|---|---|---|
-| ✅ | SPY | S&P 500 | equity | 1993-01-29 | 2026-12-23 | 8534 | 734.4400 | +0.79% | yahoo |
-| ✅ | QQQ | Nasdaq 100 | equity | 1999-03-10 | 2026-12-23 | 6992 | 677.2600 | +1.21% | yahoo |
-| ✅ | VGK | Europa | equity | 2005-03-10 | 2026-12-23 | 5483 | 84.6400 | +0.74% | yahoo |
-| ✅ | EWJ | Japón | equity | 1996-03-18 | 2026-12-23 | 7743 | 89.8400 | +0.42% | yahoo |
-| ✅ | EEM | Emergentes | equity | 2003-04-14 | 2026-12-23 | 5963 | 56.9400 | +0.44% | yahoo |
-| ✅ | IEF | Tesoro EEUU 7-10 años | bonds | 2002-07-30 | 2026-12-23 | 6141 | 90.7500 | -0.01% | yahoo |
-| ✅ | TLT | Tesoro EEUU 20+ años | bonds | 2002-07-30 | 2026-12-23 | 6141 | 79.8900 | +0.01% | yahoo |
-| ✅ | GLD | Oro | commodities | 2004-11-18 | 2026-12-23 | 5559 | 331.3100 | +0.49% | yahoo |
-| ✅ | SLV | Plata | commodities | 2006-04-28 | 2026-12-23 | 5197 | 37.8600 | +1.18% | yahoo |
-| ✅ | USO | Petróleo (ETF) | commodities | 2006-04-10 | 2026-12-23 | 5210 | 137.4700 | -3.59% | yahoo |
-| ✅ | DBC | Cesta de materias primas | commodities | 2006-02-06 | 2026-12-23 | 5254 | 28.4400 | -0.73% | yahoo |
-| ✅ | BTC-USD | Bitcoin | crypto | 2014-09-17 | 2026-12-23 | 4481 | 46,998.7852 | -2.05% | yahoo |
-| ✅ | ETH-USD | Ethereum | crypto | 2017-11-09 | 2026-12-23 | 3332 | 1,524.1122 | -1.35% | yahoo |
-| ✅ | SOL-USD | Solana | crypto | 2020-04-10 | 2026-12-23 | 2449 | 59.1451 | -2.09% | yahoo |
+| ✅ | SPY | S&P 500 | equity | 1993-01-29 | 2026-12-24 | 8535 | 740.2300 | +0.79% | yahoo |
+| ✅ | QQQ | Nasdaq 100 | equity | 1999-03-10 | 2026-12-24 | 6993 | 680.8400 | +0.53% | yahoo |
+| ✅ | VGK | Europa | equity | 2005-03-10 | 2026-12-24 | 5484 | 85.6100 | +1.15% | yahoo |
+| ✅ | EWJ | Japón | equity | 1996-03-18 | 2026-12-24 | 7744 | 89.8700 | +0.03% | yahoo |
+| ✅ | EEM | Emergentes | equity | 2003-04-14 | 2026-12-24 | 5964 | 57.1100 | +0.30% | yahoo |
+| ✅ | IEF | Tesoro EEUU 7-10 años | bonds | 2002-07-30 | 2026-12-24 | 6142 | 90.7300 | -0.02% | yahoo |
+| ✅ | TLT | Tesoro EEUU 20+ años | bonds | 2002-07-30 | 2026-12-24 | 6142 | 79.6700 | -0.28% | yahoo |
+| ✅ | GLD | Oro | commodities | 2004-11-18 | 2026-12-24 | 5560 | 332.4400 | +0.34% | yahoo |
+| ✅ | SLV | Plata | commodities | 2006-04-28 | 2026-12-24 | 5198 | 38.3000 | +1.16% | yahoo |
+| ✅ | USO | Petróleo (ETF) | commodities | 2006-04-10 | 2026-12-24 | 5211 | 136.0200 | -1.05% | yahoo |
+| ✅ | DBC | Cesta de materias primas | commodities | 2006-02-06 | 2026-12-24 | 5255 | 28.3000 | -0.49% | yahoo |
+| ✅ | BTC-USD | Bitcoin | crypto | 2014-09-17 | 2026-12-24 | 4482 | 49,187.4961 | +4.66% | yahoo |
+| ✅ | ETH-USD | Ethereum | crypto | 2017-11-09 | 2026-12-24 | 3333 | 1,559.9957 | +2.35% | yahoo |
+| ✅ | SOL-USD | Solana | crypto | 2020-04-10 | 2026-12-24 | 2450 | 61.2576 | +3.57% | yahoo |
 | ✅ | EURUSD=X | EUR/USD | forex | 2003-12-01 | 2026-12-24 | 5985 | 1.0675 | -0.26% | yahoo |
 | ✅ | GBPUSD=X | GBP/USD | forex | 2003-12-01 | 2026-12-24 | 5997 | 1.2750 | -0.37% | yahoo |
 | ✅ | JPY=X | USD/JPY | forex | 1996-10-30 | 2026-12-24 | 7819 | 161.8090 | +0.12% | yahoo |
 | ✅ | AUDUSD=X | AUD/USD | forex | 2006-05-16 | 2026-12-24 | 5361 | 0.6503 | -0.03% | yahoo |
 | ✅ | CHF=X | USD/CHF | forex | 2003-09-17 | 2026-12-24 | 6051 | 0.8654 | +0.07% | yahoo |
-| ✅ | BIL | Letras del Tesoro 1-3 meses (liquidez) | cash | 2007-05-30 | 2026-12-23 | 4925 | 91.2800 | +0.00% | yahoo |
+| ✅ | BIL | Letras del Tesoro 1-3 meses (liquidez) | cash | 2007-05-30 | 2026-12-24 | 4926 | 91.3200 | +0.04% | yahoo |
 
 ## Avisos de los últimos 30 días
 
