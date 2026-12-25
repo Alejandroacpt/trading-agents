@@ -1,7 +1,7 @@
 {
   "modo": "paper",
   "fuente_capital": "presupuesto",
-  "capital_gestionado_usd": 1176.51,
+  "capital_gestionado_usd": 1181.42,
   "equity_cuenta_usd": 99991.46,
   "valor_posiciones_usd": 1190.7,
   "posiciones": {
@@ -18,8 +18,8 @@
       "unrealized_plpc": 0.03178
     }
   },
-  "eurusd": 1.070297,
-  "actualizado": "2026-12-25T00:03+00:00",
+  "eurusd": 1.067464,
+  "actualizado": "2026-12-25T02:29+00:00",
   "historial": [
     [
       "2026-11-24",
