@@ -118,6 +118,16 @@ asiático en forex (Sharpe −4,29; −0,24 sin costes). Pasó el cribado y se *
 −5,9 % anual, Sharpe −0,47). Fichas `research/fichas/2026-12-19-*`. Lección: las tendencias diarias sencillas en cripto tienen
 mucha ventaja antes de 2018 pero caen −36 a −42 % y se parecen demasiado (0,71-0,89) a lo que ya opera; no repetirlas con otros
 parámetros.
+**Sábado 26 dic (semana 21-27 dic: 4 de 10 cribados, 2 de 3 validaciones).** Enfoque: reversión a la media (poco parecida al
+momentum que opera). **Arreglo de datos:** el 12 dic Alpaca falló y el escáner táctico rellenó 36 archivos de
+`data/horario/acciones/` con velas de Yahoo (a las :30 y con otro ajuste por dividendos, ~2 % de diferencia) mezcladas con las
+de Alpaca desde ene-2024. Limpiados; `src/data/horario.py` ya no usa Yahoo si el archivo tiene datos ni en acciones, y descarta
+solas las velas que no empiezan en punto. Los laboratorios tácticos del 13 y 20 dic en acciones salieron con esos datos.
+Nuevo: familia diaria `extremos_n_dias` («Double 7s» de Connors) y parámetro `orden="peores"` en `momentum_transversal`
+(reversión). Rechazadas: Double 7s en SPY (pasa el cribado, test 4,3 % anual frente al 13,7 % del SPY, Sharpe 0,21), Double 7s
+con QQQ x3 (−89 %: sin stop no sale en los desplomes) y retroceso en tendencia en ETFs x3 (Sharpe 0,44). 🟡 OBSERVACIÓN sin
+propuesta: reversión semanal en acciones (comprar las 3 más castigadas de la semana; test 8,5 % anual frente al 14,5 % del
+SPY, Sharpe 0,61, correlación 0,46; falla DSR y SPY). Fichas `research/fichas/2026-12-26-*`.
 
 Prioridad actual:
 

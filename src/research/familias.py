@@ -353,6 +353,30 @@ def cambio_de_mes(precios, activos, largo_corto=False, activo="SPY", senal="SPY"
     return _todo_en(precios, activo, senal_hoy)
 
 
+def extremos_n_dias(precios, activos, largo_corto=False, senal="SPY", activo="SPY", dias=7, media=200):
+    """«Double 7s» (Connors y Alvarez 2009, Short Term Trading Strategies That
+    Work, cap. 10). Con el cierre DIARIO del índice `senal`:
+      - entrada: cierre por encima de su media de `media` días y cierre igual o
+        menor que el mínimo de los últimos `dias` cierres (incluido el de hoy);
+      - salida: cierre igual o mayor que el máximo de los últimos `dias` cierres.
+    Sin stop. Mientras está dentro, 100 % en `activo` (el índice o su ETF x2/x3);
+    fuera, liquidez. La fuente compra al cierre del día de señal; aquí el motor
+    ejecuta al cierre siguiente (el sistema decide con los cierres del día)."""
+    s = serie_propia(precios, senal)
+    ma = media_movil(s, media)
+    minimo, maximo = s.rolling(dias).min(), s.rolling(dias).max()
+    pos, dentro = np.full(len(s), np.nan), False
+    for i in range(len(s)):
+        if np.isnan(ma.iloc[i]) or np.isnan(minimo.iloc[i]):
+            continue
+        if not dentro and s.iloc[i] > ma.iloc[i] and s.iloc[i] <= minimo.iloc[i]:
+            dentro = True
+        elif dentro and s.iloc[i] >= maximo.iloc[i]:
+            dentro = False
+        pos[i] = 1.0 if dentro else 0.0
+    return _todo_en(precios, activo, pd.Series(pos, index=s.index))
+
+
 def momentum_dual(precios, activos, largo_corto=False, eeuu="SPY", internacional="VGK", bonos="IEF", meses=12):
     """Momentum dual GEM (Antonacci 2012/2014). Cada fin de mes:
       - si el rendimiento de `meses` meses de EEUU supera al de las letras del
@@ -656,5 +680,16 @@ FAMILIAS = {
         "mercados": ["cripto"],
         "laboratorio": False,
         "anadida": "2026-12-19",
+    },
+    "extremos_n_dias": {
+        "nombre": "Double 7s (mínimo de 7 días con tendencia)",
+        "funcion": extremos_n_dias,
+        "referencia": "Connors y Alvarez (2009), Short Term Trading Strategies That Work, cap. 10 (Double 7s)",
+        "publicacion": "2009-01-01",
+        "parametros": {"senal": "SPY", "activo": "SPY", "dias": 7, "media": 200},
+        "rejilla": [{"senal": "SPY", "activo": "SPY", "dias": d, "media": 200} for d in (5, 7, 10)],
+        "mercados": ["indices_apalancados"],
+        "laboratorio": False,
+        "anadida": "2026-12-26",
     },
 }

@@ -211,7 +211,8 @@ def corto_debilidad_relativa(ohlc: dict, velas: int = 90, referencia: str = "BTC
 # 28 nov 2026: research/fichas/2026-11-28-momentum-transversal-cripto.md
 # ----------------------------------------------------------------------
 
-def momentum_transversal(ohlc: dict, velas: int = 126, mejores: int = 2, frecuencia: str = "W") -> dict:
+def momentum_transversal(ohlc: dict, velas: int = 126, mejores: int = 2, frecuencia: str = "W",
+                         orden: str = "mejores") -> dict:
     """Rotación semanal hacia las monedas más fuertes. En la primera vela de
     cada semana (lunes, UTC) se ordenan TODAS las monedas por su rendimiento de
     las últimas N velas (126 velas de 4 h = 3 semanas); se compran las `mejores`
@@ -219,13 +220,16 @@ def momentum_transversal(ohlc: dict, velas: int = 126, mejores: int = 2, frecuen
     Solo compras (Alpaca no permite cortos en cripto). Stop 3 ATR(14) como el
     resto de familias de 4 h; tras un stop solo se vuelve a entrar en un rebalanceo.
     frecuencia: "W" rebalanceo semanal (por defecto) o "M" mensual (primera vela
-    del mes; rotación sectorial de Faber, 2010)."""
+    del mes; rotación sectorial de Faber, 2010).
+    orden: "mejores" (momentum, por defecto) o "peores" (reversión a corto plazo:
+    se compran los `mejores` activos con PEOR rendimiento; Jegadeesh 1990, Lehmann 1990)."""
     indice = pd.DatetimeIndex(sorted(set().union(*[df.index for df in ohlc.values()])))
     semana = indice.to_period(frecuencia)
     rebalanceo = pd.Series(np.r_[False, semana[1:] != semana[:-1]], index=indice)
     rend = pd.DataFrame({a: (df["close"] / df["close"].shift(velas) - 1).reindex(indice)
                          for a, df in ohlc.items()})
-    puesto = rend.rank(axis=1, ascending=False, method="first")   # 1 = la más fuerte
+    # 1 = la más fuerte (o, con orden="peores", la más débil)
+    puesto = rend.rank(axis=1, ascending=(orden == "peores"), method="first")
     out = {}
     for a, df in ohlc.items():
         reb = rebalanceo.reindex(df.index).fillna(False).astype(bool)

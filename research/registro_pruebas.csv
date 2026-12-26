@@ -235,3 +235,9 @@ tac_ruptura_volatilidad__apalancados|k=0.7,tac_ruptura_volatilidad__apalancados,
 tac_macd_tendencia__apalancados|rr=1.0,tac_macd_tendencia__apalancados,macd_tendencia,tactico_apalancados,rr=1.0,2026-12-19,2026-12-19,-0.064,-0.428,investigador
 tac_macd_tendencia__apalancados|rr=1.5,tac_macd_tendencia__apalancados,macd_tendencia,tactico_apalancados,rr=1.5,2026-12-19,2026-12-19,0.063,-0.474,investigador
 tac_macd_tendencia__apalancados|rr=2.0,tac_macd_tendencia__apalancados,macd_tendencia,tactico_apalancados,rr=2.0,2026-12-19,2026-12-19,0.184,-0.248,investigador
+"lab_extremos_n_dias__spy|senal=SPY, activo=SPY, dias=10, media=200",lab_extremos_n_dias__spy,extremos_n_dias,indices_apalancados,"senal=SPY, activo=SPY, dias=10, media=200",2026-12-26,2026-12-26,0.491,0.242,investigador
+"lab_extremos_n_dias__spy|senal=SPY, activo=SPY, dias=5, media=200",lab_extremos_n_dias__spy,extremos_n_dias,indices_apalancados,"senal=SPY, activo=SPY, dias=5, media=200",2026-12-26,2026-12-26,0.551,0.365,investigador
+"lab_extremos_n_dias__spy|senal=SPY, activo=SPY, dias=7, media=200",lab_extremos_n_dias__spy,extremos_n_dias,indices_apalancados,"senal=SPY, activo=SPY, dias=7, media=200",2026-12-26,2026-12-26,0.642,0.208,investigador
+"tac_reversion_semanal__acciones|velas=10, mejores=3, frecuencia=W, orden=peores",tac_reversion_semanal__acciones,momentum_transversal,tactico_acciones,"velas=10, mejores=3, frecuencia=W, orden=peores",2026-12-26,2026-12-26,0.733,0.608,investigador
+"tac_reversion_semanal__acciones|velas=20, mejores=3, frecuencia=W, orden=peores",tac_reversion_semanal__acciones,momentum_transversal,tactico_acciones,"velas=20, mejores=3, frecuencia=W, orden=peores",2026-12-26,2026-12-26,0.849,0.842,investigador
+"tac_reversion_semanal__acciones|velas=5, mejores=3, frecuencia=W, orden=peores",tac_reversion_semanal__acciones,momentum_transversal,tactico_acciones,"velas=5, mejores=3, frecuencia=W, orden=peores",2026-12-26,2026-12-26,0.297,0.066,investigador

@@ -76,6 +76,16 @@ def solo_sesion_regular(df: pd.DataFrame) -> pd.DataFrame:
     return df[mascara]
 
 
+def solo_velas_en_punto(df: pd.DataFrame) -> pd.DataFrame:
+    """Acciones: solo velas que empiezan en punto (las de Alpaca). Las de Yahoo
+    empiezan a las :30 y vienen con otro ajuste por dividendos; mezcladas con las
+    de Alpaca dan saltos falsos de ~2 % cada media hora (pasó el 12 dic 2026:
+    investigador del 26 dic). Limpia también los archivos que ya las tengan."""
+    if df.empty:
+        return df
+    return df[df.index.minute == 0]
+
+
 def sin_vela_en_curso(df: pd.DataFrame, ahora: pd.Timestamp | None = None) -> pd.DataFrame:
     ahora = ahora or pd.Timestamp.now(tz="UTC").tz_localize(None)
     return df[df.index + pd.Timedelta(hours=1) <= ahora]
@@ -161,6 +171,8 @@ def actualizar(mercado: str | None = None, historico: bool = False, dias_solape:
         lista = list(datos["activos"]) + [a for a in activos_investigacion(m) if a not in datos["activos"]]
         for s in lista:
             previo = cargar(m, s)
+            if m == "acciones":
+                previo = solo_velas_en_punto(previo)
             if historico and _al_dia(previo, datos["desde"]):
                 actualizados += 1
                 continue
@@ -172,6 +184,11 @@ def actualizar(mercado: str | None = None, historico: bool = False, dias_solape:
                 nuevo = descargar_alpaca(m, [s], desde).get(s, pd.DataFrame())
                 fuente = "alpaca"
             except Exception as e:  # noqa: BLE001
+                # Yahoo solo para empezar un archivo de cripto vacío: no se mezclan fuentes
+                # (en acciones sus velas no encajan con las de Alpaca: ver solo_velas_en_punto).
+                if m == "acciones" or not previo.empty:
+                    print(f"  {s}: Alpaca falló ({type(e).__name__}); se reintenta en la próxima ejecución", flush=True)
+                    continue
                 print(f"  {s}: Alpaca falló ({type(e).__name__}); pruebo Yahoo", flush=True)
                 try:
                     nuevo, fuente = descargar_yahoo(s), "yahoo"
@@ -181,7 +198,7 @@ def actualizar(mercado: str | None = None, historico: bool = False, dias_solape:
                 print(f"  {s}: sin datos", flush=True)
                 continue
             if m == "acciones":
-                nuevo = solo_sesion_regular(nuevo)
+                nuevo = solo_velas_en_punto(solo_sesion_regular(nuevo))
             nuevo = sin_vela_en_curso(nuevo)
             df = pd.concat([previo, nuevo]) if not previo.empty else nuevo
             df = df[~df.index.duplicated(keep="last")].sort_index()
