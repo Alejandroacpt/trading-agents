@@ -1,4 +1,4 @@
-# Panel del sistema · 26/12/2026 02:16 UTC
+# Panel del sistema · 26/12/2026 13:39 UTC
 
 ## Cartera
 
@@ -20,11 +20,17 @@ Próximas aportaciones: 200 € el día 1 de cada mes. Siguiente fase al superar
 
 ## Posiciones
 
-Sin posiciones abiertas: todo en liquidez a la espera de señales.
+| Activo | Importe | Entrada | Stop | Resultado | Desde |
+|---|---|---|---|---|---|
+| ⚡ XLRE | 0 € | 43.71 | 43.77 | +3,4 % | 2026-12-17 |
+| ⚡ XLC | 0 € | 111.25 | 113.10 | +6,1 % | 2026-12-18 |
+| ⚡ AMZN | 0 € | 265.36 | 258.64 | +3,4 % | 2026-12-18 |
+| ⚡ AVGO | 0 € | 357.29 | 354.90 | +11,5 % | 2026-12-16 |
+| ⚡ MA | 0 € | 644.74 | 657.26 | +6,2 % | 2026-12-16 |
 
 ## Cuenta paper (Alpaca)
 
-Capital gestionado 1,181 $ · posiciones 1,191 $ · actualizado 2026-12-26 02:16 UTC
+Capital gestionado 1,181 $ · posiciones 1,191 $ · actualizado 2026-12-26 13:39 UTC
 
 | Activo | Real | Objetivo | Diferencia |
 |---|---|---|---|
@@ -52,8 +58,8 @@ Capital gestionado 1,181 $ · posiciones 1,191 $ · actualizado 2026-12-26 02:16
 
 ## Investigación
 
-- Pruebas acumuladas (listón del Sharpe deflactado): **274**
-- Ideas cribadas: 38 · pasaron el cribado: 6
-- Últimas fichas: [patrones_graficos](../research/fichas/patrones_graficos.md), [2026-12-19-vma-20-cripto](../research/fichas/2026-12-19-vma-20-cripto.md), [2026-12-19-momentum-semanal-cripto](../research/fichas/2026-12-19-momentum-semanal-cripto.md), [2026-12-19-macd-ema200-cripto](../research/fichas/2026-12-19-macd-ema200-cripto.md), [2026-12-19-macd-ema200-apalancados](../research/fichas/2026-12-19-macd-ema200-apalancados.md)
+- Pruebas acumuladas (listón del Sharpe deflactado): **284**
+- Ideas cribadas: 42 · pasaron el cribado: 8
+- Últimas fichas: [patrones_graficos](../research/fichas/patrones_graficos.md), [2026-12-26-reversion-semanal-acciones](../research/fichas/2026-12-26-reversion-semanal-acciones.md), [2026-12-26-retroceso-apalancados](../research/fichas/2026-12-26-retroceso-apalancados.md), [2026-12-26-double-7s-spy](../research/fichas/2026-12-26-double-7s-spy.md), [2026-12-26-double-7s-qqq-x3](../research/fichas/2026-12-26-double-7s-qqq-x3.md)
 - Informes: [laboratorio](laboratorio/ultimo.md) · [laboratorio táctico](laboratorio/tactico.md) · [auditor](auditor/ultimo.md) · [señales](senales.md)
 
