@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-20T09:48+00:00",
+ "fecha": "2026-12-27T09:50+00:00",
  "tipo": "tactico",
  "estrategias": [
   {
@@ -18,14 +18,14 @@
     "Drawdown máximo",
     "Bate al SPY (test)"
    ],
-   "sharpe": -0.9815,
-   "sharpe_test": -1.4789,
-   "cagr": -0.3935,
-   "max_dd": -0.9706,
-   "operaciones": 2359,
-   "aciertos": 0.212,
-   "cagr_test": -0.4308,
-   "cagr_spy_test": 0.1383
+   "sharpe": -1.008,
+   "sharpe_test": -1.5541,
+   "cagr": -0.3999,
+   "max_dd": -0.9713,
+   "operaciones": 2370,
+   "aciertos": 0.2118,
+   "cagr_test": -0.4448,
+   "cagr_spy_test": 0.1454
   },
   {
    "id": "tac_reversion_horaria__cripto",
@@ -43,14 +43,14 @@
     "Drawdown máximo",
     "Bate al SPY (test)"
    ],
-   "sharpe": -6.1411,
-   "sharpe_test": -8.084,
-   "cagr": -0.7168,
+   "sharpe": -6.152,
+   "sharpe_test": -8.091,
+   "cagr": -0.7176,
    "max_dd": -0.9995,
-   "operaciones": 7012,
-   "aciertos": 0.3983,
-   "cagr_test": -0.7604,
-   "cagr_spy_test": 0.1383
+   "operaciones": 7045,
+   "aciertos": 0.3979,
+   "cagr_test": -0.7618,
+   "cagr_spy_test": 0.1454
   },
   {
    "id": "tac_momentum_horario__cripto",
@@ -68,14 +68,14 @@
     "Drawdown máximo",
     "Bate al SPY (test)"
    ],
-   "sharpe": -2.9233,
-   "sharpe_test": -3.2079,
-   "cagr": -0.7125,
+   "sharpe": -2.9522,
+   "sharpe_test": -3.2831,
+   "cagr": -0.7158,
    "max_dd": -0.9995,
-   "operaciones": 6866,
+   "operaciones": 6902,
    "aciertos": 0.2266,
-   "cagr_test": -0.698,
-   "cagr_spy_test": 0.1383
+   "cagr_test": -0.7064,
+   "cagr_spy_test": 0.1454
   },
   {
    "id": "tac_ruptura_tendencia__cripto",
@@ -93,14 +93,14 @@
     "Drawdown máximo",
     "Bate al SPY (test)"
    ],
-   "sharpe": 0.2385,
-   "sharpe_test": 0.2656,
-   "cagr": 0.0269,
+   "sharpe": 0.2381,
+   "sharpe_test": 0.2646,
+   "cagr": 0.0268,
    "max_dd": -0.4478,
    "operaciones": 396,
    "aciertos": 0.303,
-   "cagr_test": 0.0359,
-   "cagr_spy_test": 0.1383
+   "cagr_test": 0.0357,
+   "cagr_spy_test": 0.1454
   },
   {
    "id": "tac_retroceso_tendencia__cripto",
@@ -118,14 +118,14 @@
     "Drawdown máximo",
     "Bate al SPY (test)"
    ],
-   "sharpe": -0.7792,
-   "sharpe_test": -1.3256,
-   "cagr": -0.1034,
+   "sharpe": -0.778,
+   "sharpe_test": -1.3205,
+   "cagr": -0.103,
    "max_dd": -0.5897,
    "operaciones": 1238,
    "aciertos": 0.5695,
-   "cagr_test": -0.1603,
-   "cagr_spy_test": 0.1383
+   "cagr_test": -0.1592,
+   "cagr_spy_test": 0.1454
   },
   {
    "id": "tac_momentum_tendencia__cripto",
@@ -142,32 +142,37 @@
     "Drawdown máximo",
     "Bate al SPY (test)"
    ],
-   "sharpe": 0.144,
-   "sharpe_test": 0.4106,
+   "sharpe": 0.1437,
+   "sharpe_test": 0.409,
    "cagr": -0.0075,
    "max_dd": -0.5792,
    "operaciones": 958,
    "aciertos": 0.2965,
-   "cagr_test": 0.0833,
-   "cagr_spy_test": 0.1383
+   "cagr_test": 0.0826,
+   "cagr_spy_test": 0.1454
   },
   {
    "id": "tac_ruptura_horaria__acciones",
    "nombre": "Ruptura horaria (canal de N velas) · Acciones y ETFs",
    "mercado": "tactico_acciones",
    "tipo": "tactico",
-   "veredicto": "OBSERVACIÓN",
+   "veredicto": "RECHAZADA",
    "fallos": [
-    "Sharpe deflactado (DSR)"
+    "Sharpe en test",
+    "Sharpe walk-forward",
+    "Sharpe con costes x2",
+    "Sharpe deflactado (DSR)",
+    "Drawdown máximo",
+    "Bate al SPY (test)"
    ],
-   "sharpe": 1.2181,
-   "sharpe_test": 1.7004,
-   "cagr": 0.8052,
-   "max_dd": -0.1795,
-   "operaciones": 1340,
-   "aciertos": 0.5522,
-   "cagr_test": 2.0058,
-   "cagr_spy_test": 0.1383
+   "sharpe": 0.4349,
+   "sharpe_test": -0.4959,
+   "cagr": 0.0562,
+   "max_dd": -0.3405,
+   "operaciones": 1092,
+   "aciertos": 0.2949,
+   "cagr_test": -0.08,
+   "cagr_spy_test": 0.1454
   },
   {
    "id": "tac_reversion_horaria__acciones",
@@ -185,33 +190,39 @@
     "Drawdown máximo",
     "Bate al SPY (test)"
    ],
-   "sharpe": -2.8953,
-   "sharpe_test": -6.0058,
-   "cagr": -0.376,
-   "max_dd": -0.9486,
-   "operaciones": 4057,
-   "aciertos": 0.4309,
-   "cagr_test": -0.6037,
-   "cagr_spy_test": 0.1383
+   "sharpe": -0.88,
+   "sharpe_test": -1.3374,
+   "cagr": -0.1236,
+   "max_dd": -0.5803,
+   "operaciones": 5283,
+   "aciertos": 0.4988,
+   "cagr_test": -0.1777,
+   "cagr_spy_test": 0.1454
   },
   {
    "id": "tac_momentum_horario__acciones",
    "nombre": "Momentum horario con stop dinámico · Acciones y ETFs",
    "mercado": "tactico_acciones",
    "tipo": "tactico",
-   "veredicto": "OBSERVACIÓN",
+   "veredicto": "RECHAZADA",
    "fallos": [
+    "Sharpe en test",
+    "Sharpe post-publicación",
+    "Robustez de parámetros",
+    "Sharpe walk-forward",
+    "Sharpe con costes x2",
     "Sharpe deflactado (DSR)",
-    "Drawdown máximo"
+    "Drawdown máximo",
+    "Bate al SPY (test)"
    ],
-   "sharpe": 0.8354,
-   "sharpe_test": 1.1691,
-   "cagr": 0.4127,
+   "sharpe": 0.2691,
+   "sharpe_test": 0.0688,
+   "cagr": 0.0301,
    "max_dd": -0.3034,
-   "operaciones": 2792,
-   "aciertos": 0.4774,
-   "cagr_test": 0.9475,
-   "cagr_spy_test": 0.1383
+   "operaciones": 2673,
+   "aciertos": 0.3883,
+   "cagr_test": -0.0011,
+   "cagr_spy_test": 0.1454
   },
   {
    "id": "tac_ruptura_tendencia__acciones",
@@ -221,16 +232,17 @@
    "veredicto": "RECHAZADA",
    "fallos": [
     "Sharpe en test",
-    "Sharpe deflactado (DSR)"
+    "Sharpe deflactado (DSR)",
+    "Bate al SPY (test)"
    ],
-   "sharpe": 0.8521,
-   "sharpe_test": null,
-   "cagr": 0.1983,
-   "max_dd": -0.135,
-   "operaciones": 154,
-   "aciertos": 0.4416,
-   "cagr_test": null,
-   "cagr_spy_test": null
+   "sharpe": 0.891,
+   "sharpe_test": 0.1355,
+   "cagr": 0.1313,
+   "max_dd": -0.1812,
+   "operaciones": 322,
+   "aciertos": 0.4286,
+   "cagr_test": 0.0092,
+   "cagr_spy_test": 0.1454
   },
   {
    "id": "tac_retroceso_tendencia__acciones",
@@ -242,36 +254,38 @@
     "Sharpe en test",
     "Sharpe post-publicación",
     "Robustez de parámetros",
+    "Sharpe walk-forward",
     "Sharpe con costes x2",
-    "Sharpe deflactado (DSR)"
+    "Sharpe deflactado (DSR)",
+    "Drawdown máximo",
+    "Bate al SPY (test)"
    ],
-   "sharpe": 0.2693,
-   "sharpe_test": null,
-   "cagr": 0.0256,
-   "max_dd": -0.1886,
-   "operaciones": 817,
-   "aciertos": 0.6095,
-   "cagr_test": null,
-   "cagr_spy_test": null
+   "sharpe": -0.3512,
+   "sharpe_test": -0.9783,
+   "cagr": -0.0417,
+   "max_dd": -0.2997,
+   "operaciones": 1654,
+   "aciertos": 0.601,
+   "cagr_test": -0.0998,
+   "cagr_spy_test": 0.1454
   },
   {
    "id": "tac_momentum_tendencia__acciones",
    "nombre": "Momentum con tendencia diaria (media sesión) · Acciones y ETFs",
    "mercado": "tactico_acciones",
    "tipo": "tactico",
-   "veredicto": "RECHAZADA",
+   "veredicto": "OBSERVACIÓN",
    "fallos": [
-    "Sharpe en test",
     "Sharpe deflactado (DSR)"
    ],
-   "sharpe": 0.6108,
-   "sharpe_test": null,
-   "cagr": 0.1573,
-   "max_dd": -0.1706,
-   "operaciones": 271,
-   "aciertos": 0.3985,
-   "cagr_test": null,
-   "cagr_spy_test": null
+   "sharpe": 0.9852,
+   "sharpe_test": 1.0576,
+   "cagr": 0.1354,
+   "max_dd": -0.2033,
+   "operaciones": 527,
+   "aciertos": 0.3757,
+   "cagr_test": 0.1311,
+   "cagr_spy_test": 0.1454
   }
  ]
 }
