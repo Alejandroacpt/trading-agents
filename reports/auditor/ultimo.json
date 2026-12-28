@@ -1,19 +1,19 @@
 {
- "fecha": "2026-12-21",
+ "fecha": "2026-12-28",
  "estrategias": [
   {
    "id": "crypto_trend_vol",
    "nombre": "Tendencia en cripto + control de volatilidad",
    "motor": "estructural",
    "estado": "aprobada",
-   "dias": 26,
-   "rent_vivo": 0.0029,
+   "dias": 32,
+   "rent_vivo": 0.0037,
    "dd_vivo": 0.0,
    "semaforo": "⚪ POCOS DATOS",
-   "motivo": "26 días en vivo: aún no se puede juzgar (mínimo 3 meses).",
+   "motivo": "32 días en vivo: aún no se puede juzgar (mínimo 3 meses).",
    "ref": {
-    "cagr": 0.4329,
-    "sharpe": 1.2764,
+    "cagr": 0.4322,
+    "sharpe": 1.2755,
     "max_drawdown": -0.3972
    }
   },
@@ -22,15 +22,15 @@
    "nombre": "Momentum con tendencia diaria (media sesión)",
    "motor": "táctico",
    "estado": "observacion",
-   "dias": 3,
-   "rent_vivo": 0.0,
-   "dd_vivo": 0.0,
+   "dias": 29,
+   "rent_vivo": 0.0121,
+   "dd_vivo": -0.0481,
    "semaforo": "⚪ POCOS DATOS",
-   "motivo": "3 días en vivo: aún no se puede juzgar (mínimo 3 meses).",
+   "motivo": "29 días en vivo: aún no se puede juzgar (mínimo 3 meses).",
    "ref": {
-    "cagr": 0.1568,
-    "sharpe": 0.6097,
-    "max_drawdown": -0.1706
+    "cagr": 0.1354,
+    "sharpe": 0.9852,
+    "max_drawdown": -0.2033
    }
   }
  ],

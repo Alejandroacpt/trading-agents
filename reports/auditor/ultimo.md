@@ -1,4 +1,4 @@
-# Informe del auditor · 2026-12-21
+# Informe del auditor · 2026-12-28
 
 En vivo desde el 2026-11-23. Kill-switch: **NORMAL**.
 
@@ -6,19 +6,19 @@ En vivo desde el 2026-11-23. Kill-switch: **NORMAL**.
 
 | Motor | Estrategia | Estado | Días | Resultado en vivo | Caída en vivo | Backtest: CAGR / Sharpe / peor caída | Semáforo |
 |---|---|---|---|---|---|---|---|
-| estructural | Tendencia en cripto + control de volatilidad | aprobada | 26 | +0,3 % | +0,0 % | +43,3 % / 1,28 / -40 % | ⚪ POCOS DATOS |
-| táctico | Momentum con tendencia diaria (media sesión) | observacion | 3 | +0,0 % | +0,0 % | +15,7 % / 0,61 / -17 % | ⚪ POCOS DATOS |
+| estructural | Tendencia en cripto + control de volatilidad | aprobada | 32 | +0,4 % | +0,0 % | +43,2 % / 1,28 / -40 % | ⚪ POCOS DATOS |
+| táctico | Momentum con tendencia diaria (media sesión) | observacion | 29 | +1,2 % | -4,8 % | +13,5 % / 0,99 / -20 % | ⚪ POCOS DATOS |
 
-- **Tendencia en cripto + control de volatilidad**: 26 días en vivo: aún no se puede juzgar (mínimo 3 meses).
-- **Momentum con tendencia diaria (media sesión)**: 3 días en vivo: aún no se puede juzgar (mínimo 3 meses).
+- **Tendencia en cripto + control de volatilidad**: 32 días en vivo: aún no se puede juzgar (mínimo 3 meses).
+- **Momentum con tendencia diaria (media sesión)**: 29 días en vivo: aún no se puede juzgar (mínimo 3 meses).
 
 ## Carteras
 
-- **Cartera total: 1.087,13 €** · aportado 1.100,00 € · resultado -12,87 € · caída desde máximo -1,6 % · fase agresiva (0% táctico / 49% estructural)
+- **Cartera total: 1.106,75 €** · aportado 1.100,00 € · resultado 6,75 € · caída desde máximo +0,0 % · fase agresiva (0% táctico / 49% estructural)
 - Motor táctico: 0,00 € · kill-switch NORMAL
 - Motor estructural: 0,00 € (-100,0 % sobre su capital); máximo 0,00 €
 - Cuenta paper (modo paper, capital: presupuesto): sin comparación (cuenta sin ajustar al capital del sistema)
-- Cuenta paper frente a la cartera objetivo: desviación total +1,1 % (todo en su sitio)
+- Cuenta paper frente a la cartera objetivo: desviación total +0,4 % (todo en su sitio)
 
 ## Actividad de la semana
 
