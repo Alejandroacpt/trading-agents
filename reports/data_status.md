@@ -1,4 +1,4 @@
-# Estado de los datos · 2026-12-27
+# Estado de los datos · 2026-12-28
 
 | Estado | Ticker | Activo | Clase | Desde | Hasta | Días | Último cierre | Var. día | Fuente |
 |---|---|---|---|---|---|---|---|---|---|
