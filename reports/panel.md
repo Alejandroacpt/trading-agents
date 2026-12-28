@@ -1,4 +1,6 @@
-# Panel del sistema · 28/12/2026 02:04 UTC
+# Panel del sistema · 28/12/2026 17:11 UTC
+
+> 🚨 **Vigilante:** Escáner táctico: sin ejecutarse desde hace 6 h (último: 28/12 01:39 UTC) · Ejecución en Alpaca: sin ejecutarse desde hace 5 h (último: 28/12 02:04 UTC)
 
 ## Cartera
 
@@ -30,18 +32,18 @@ Próximas aportaciones: 200 € el día 1 de cada mes. Siguiente fase al superar
 
 ## Cuenta paper (Alpaca)
 
-Capital gestionado 1,181 $ · posiciones 1,192 $ · actualizado 2026-12-28 02:04 UTC
+Capital gestionado 1,181 $ · posiciones 1,185 $ · actualizado 2026-12-28 17:11 UTC
 
 | Activo | Real | Objetivo | Diferencia |
 |---|---|---|---|
-| VT | +100,9 % | +100,0 % | +0,9 % |
+| VT | +100,3 % | +100,0 % | +0,3 % |
 
 ## Estrategias en vivo (último auditor)
 
 | Motor | Estrategia | Estado | Días | Resultado en vivo | Caída en vivo | Backtest: CAGR / Sharpe / peor caída | Semáforo |
 |---|---|---|---|---|---|---|---|
-| estructural | Tendencia en cripto + control de volatilidad | aprobada | 26 | +0,3 % | +0,0 % | +43,3 % / 1,28 / -40 % | ⚪ POCOS DATOS |
-| táctico | Momentum con tendencia diaria (media sesión) | observacion | 3 | +0,0 % | +0,0 % | +15,7 % / 0,61 / -17 % | ⚪ POCOS DATOS |
+| estructural | Tendencia en cripto + control de volatilidad | aprobada | 32 | +0,4 % | +0,0 % | +43,2 % / 1,28 / -40 % | ⚪ POCOS DATOS |
+| táctico | Momentum con tendencia diaria (media sesión) | observacion | 29 | +1,2 % | -4,8 % | +13,5 % / 0,99 / -20 % | ⚪ POCOS DATOS |
 
 ## Últimas órdenes
 
