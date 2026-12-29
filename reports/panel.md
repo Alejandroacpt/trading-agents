@@ -1,12 +1,10 @@
-# Panel del sistema · 28/12/2026 17:11 UTC
-
-> 🚨 **Vigilante:** Escáner táctico: sin ejecutarse desde hace 6 h (último: 28/12 01:39 UTC) · Ejecución en Alpaca: sin ejecutarse desde hace 5 h (último: 28/12 02:04 UTC)
+# Panel del sistema · 29/12/2026 04:12 UTC
 
 ## Cartera
 
 | Cartera total | Aportado | Resultado | Caída desde máximo | Fase |
 |---|---|---|---|---|
-| **1.107 €** | 1.100 € | 7 € (+0,6 %) | +0,0 % | agresiva: 51% núcleo / 0% táctico / 49% estructural |
+| **1.104 €** | 1.100 € | 4 € (+0,3 %) | -0,3 % | agresiva: 51% núcleo / 0% táctico / 49% estructural |
 
 ![Cartera](panel/cartera.png)
 
@@ -18,25 +16,25 @@ Próximas aportaciones: 200 € el día 1 de cada mes. Siguiente fase al superar
 |---|---|---|---|
 | ⚡ Táctico (paper) | 0 € | NORMAL | Momentum con tendencia diaria (media sesión) (observacion) |
 | 🧱 Estructural | 0 € | NORMAL | Tendencia en cripto + control de volatilidad (aprobada) |
-| 🧭 Núcleo (VT) | 1.107 € | - | Índice mundial, objetivo 51% de la cartera |
+| 🧭 Núcleo (VT) | 1.104 € | - | Índice mundial, objetivo 51% de la cartera |
 
 ## Posiciones
 
 | Activo | Importe | Entrada | Stop | Resultado | Desde |
 |---|---|---|---|---|---|
-| ⚡ XLRE | 0 € | 43.71 | 43.77 | +3,4 % | 2026-12-17 |
-| ⚡ XLC | 0 € | 111.25 | 113.10 | +6,1 % | 2026-12-18 |
-| ⚡ AMZN | 0 € | 265.36 | 258.64 | +3,4 % | 2026-12-18 |
-| ⚡ AVGO | 0 € | 357.29 | 354.90 | +11,5 % | 2026-12-16 |
-| ⚡ MA | 0 € | 644.74 | 657.26 | +6,2 % | 2026-12-16 |
+| ⚡ XLRE | 0 € | 43.71 | 43.94 | +3,4 % | 2026-12-17 |
+| ⚡ XLC | 0 € | 111.25 | 113.10 | +5,1 % | 2026-12-18 |
+| ⚡ AMZN | 0 € | 265.36 | 260.03 | +3,3 % | 2026-12-18 |
+| ⚡ AVGO | 0 € | 357.29 | 363.56 | +13,1 % | 2026-12-16 |
+| ⚡ MA | 0 € | 644.74 | 657.85 | +5,8 % | 2026-12-16 |
 
 ## Cuenta paper (Alpaca)
 
-Capital gestionado 1,181 $ · posiciones 1,185 $ · actualizado 2026-12-28 17:11 UTC
+Capital gestionado 1,181 $ · posiciones 1,187 $ · actualizado 2026-12-29 04:12 UTC
 
 | Activo | Real | Objetivo | Diferencia |
 |---|---|---|---|
-| VT | +100,3 % | +100,0 % | +0,3 % |
+| VT | +100,5 % | +100,0 % | +0,5 % |
 
 ## Estrategias en vivo (último auditor)
 

@@ -1,27 +1,27 @@
-# Estado de los datos · 2026-12-28
+# Estado de los datos · 2026-12-29
 
 | Estado | Ticker | Activo | Clase | Desde | Hasta | Días | Último cierre | Var. día | Fuente |
 |---|---|---|---|---|---|---|---|---|---|
-| ✅ | SPY | S&P 500 | equity | 1993-01-29 | 2026-12-24 | 8535 | 740.2300 | +0.79% | yahoo |
-| ✅ | QQQ | Nasdaq 100 | equity | 1999-03-10 | 2026-12-24 | 6993 | 680.8400 | +0.53% | yahoo |
-| ✅ | VGK | Europa | equity | 2005-03-10 | 2026-12-24 | 5484 | 85.6100 | +1.15% | yahoo |
-| ✅ | EWJ | Japón | equity | 1996-03-18 | 2026-12-24 | 7744 | 89.8700 | +0.03% | yahoo |
-| ✅ | EEM | Emergentes | equity | 2003-04-14 | 2026-12-24 | 5964 | 57.1100 | +0.30% | yahoo |
-| ✅ | IEF | Tesoro EEUU 7-10 años | bonds | 2002-07-30 | 2026-12-24 | 6142 | 90.7300 | -0.02% | yahoo |
-| ✅ | TLT | Tesoro EEUU 20+ años | bonds | 2002-07-30 | 2026-12-24 | 6142 | 79.6700 | -0.28% | yahoo |
-| ✅ | GLD | Oro | commodities | 2004-11-18 | 2026-12-24 | 5560 | 332.4400 | +0.34% | yahoo |
-| ✅ | SLV | Plata | commodities | 2006-04-28 | 2026-12-24 | 5198 | 38.3000 | +1.16% | yahoo |
-| ✅ | USO | Petróleo (ETF) | commodities | 2006-04-10 | 2026-12-24 | 5211 | 136.0200 | -1.05% | yahoo |
-| ✅ | DBC | Cesta de materias primas | commodities | 2006-02-06 | 2026-12-24 | 5255 | 28.3000 | -0.49% | yahoo |
+| ✅ | SPY | S&P 500 | equity | 1993-01-29 | 2026-12-28 | 8536 | 738.5800 | -0.22% | yahoo |
+| ✅ | QQQ | Nasdaq 100 | equity | 1999-03-10 | 2026-12-28 | 6994 | 678.6700 | -0.32% | yahoo |
+| ✅ | VGK | Europa | equity | 2005-03-10 | 2026-12-28 | 5485 | 85.2200 | -0.46% | yahoo |
+| ✅ | EWJ | Japón | equity | 1996-03-18 | 2026-12-28 | 7745 | 89.5000 | -0.41% | yahoo |
+| ✅ | EEM | Emergentes | equity | 2003-04-14 | 2026-12-28 | 5965 | 56.7700 | -0.60% | yahoo |
+| ✅ | IEF | Tesoro EEUU 7-10 años | bonds | 2002-07-30 | 2026-12-28 | 6143 | 90.7200 | -0.01% | yahoo |
+| ✅ | TLT | Tesoro EEUU 20+ años | bonds | 2002-07-30 | 2026-12-28 | 6143 | 79.6700 | +0.00% | yahoo |
+| ✅ | GLD | Oro | commodities | 2004-11-18 | 2026-12-28 | 5561 | 329.0200 | -1.03% | yahoo |
+| ✅ | SLV | Plata | commodities | 2006-04-28 | 2026-12-28 | 5199 | 37.7200 | -1.51% | yahoo |
+| ✅ | USO | Petróleo (ETF) | commodities | 2006-04-10 | 2026-12-28 | 5212 | 135.5000 | -0.38% | yahoo |
+| ✅ | DBC | Cesta de materias primas | commodities | 2006-02-06 | 2026-12-28 | 5256 | 28.0700 | -0.81% | yahoo |
 | ✅ | BTC-USD | Bitcoin | crypto | 2014-09-17 | 2026-12-27 | 4485 | 49,236.9883 | -0.12% | yahoo |
 | ✅ | ETH-USD | Ethereum | crypto | 2017-11-09 | 2026-12-27 | 3336 | 1,577.5526 | -0.03% | yahoo |
 | ✅ | SOL-USD | Solana | crypto | 2020-04-10 | 2026-12-27 | 2453 | 59.7468 | -0.30% | yahoo |
-| ✅ | EURUSD=X | EUR/USD | forex | 2003-12-01 | 2026-12-24 | 5985 | 1.0675 | -0.26% | yahoo |
-| ✅ | GBPUSD=X | GBP/USD | forex | 2003-12-01 | 2026-12-26 | 5998 | 1.2796 | +0.36% | yahoo |
-| ✅ | JPY=X | USD/JPY | forex | 1996-10-30 | 2026-12-24 | 7819 | 161.8090 | +0.12% | yahoo |
-| ✅ | AUDUSD=X | AUD/USD | forex | 2006-05-16 | 2026-12-26 | 5362 | 0.6526 | +0.35% | yahoo |
-| ✅ | CHF=X | USD/CHF | forex | 2003-09-17 | 2026-12-24 | 6051 | 0.8654 | +0.07% | yahoo |
-| ✅ | BIL | Letras del Tesoro 1-3 meses (liquidez) | cash | 2007-05-30 | 2026-12-24 | 4926 | 91.3200 | +0.04% | yahoo |
+| ✅ | EURUSD=X | EUR/USD | forex | 2003-12-01 | 2026-12-28 | 5986 | 1.0698 | +0.22% | yahoo |
+| ✅ | GBPUSD=X | GBP/USD | forex | 2003-12-01 | 2026-12-28 | 5998 | 1.2786 | +0.28% | yahoo |
+| ✅ | JPY=X | USD/JPY | forex | 1996-10-30 | 2026-12-28 | 7820 | 161.9070 | +0.06% | yahoo |
+| ✅ | AUDUSD=X | AUD/USD | forex | 2006-05-16 | 2026-12-28 | 5362 | 0.6510 | +0.10% | yahoo |
+| ✅ | CHF=X | USD/CHF | forex | 2003-09-17 | 2026-12-28 | 6052 | 0.8625 | -0.34% | yahoo |
+| ✅ | BIL | Letras del Tesoro 1-3 meses (liquidez) | cash | 2007-05-30 | 2026-12-28 | 4927 | 91.3400 | +0.02% | yahoo |
 
 ## Avisos de los últimos 30 días
 
@@ -44,5 +44,4 @@ Informativo: incidencias antiguas (cierres de mercado, saltos reales, huecos de 
 
 ## Descargas no guardadas
 
-- **GBPUSD=X**: se mantienen los datos anteriores (la descarga termina antes (2026-12-24) que lo guardado (2026-12-26))
-- **AUDUSD=X**: se mantienen los datos anteriores (la descarga termina antes (2026-12-24) que lo guardado (2026-12-26))
+Ninguna: todas las descargas se guardaron.
