@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-28T23:19+00:00",
+  "actualizado": "2026-12-29T04:55+00:00",
   "modo": "paper",
   "reparto_fase": 0.0,
   "unidades": {
@@ -100,7 +100,7 @@
     "tac_momentum_tendencia__acciones|XLC|2026-12-11 18:00:00|2026-12-14 14:00:00",
     "tac_momentum_tendencia__acciones|XLRE|2026-11-24 18:00:00|2026-12-16 14:00:00"
   ],
-  "ultima_vela": "2026-12-28 22:00:00",
+  "ultima_vela": "2026-12-29 03:00:00",
   "valor_total_eur": 0.0,
   "historial": [
     [
@@ -241,6 +241,10 @@
     ],
     [
       "2026-12-28",
+      0.0
+    ],
+    [
+      "2026-12-29",
       0.0
     ]
   ]
