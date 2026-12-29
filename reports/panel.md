@@ -1,4 +1,6 @@
-# Panel del sistema · 29/12/2026 04:12 UTC
+# Panel del sistema · 29/12/2026 15:23 UTC
+
+> 🚨 **Vigilante:** Escáner táctico: sin ejecutarse desde hace 8 h (último: 29/12 04:55 UTC) · Ejecución en Alpaca: sin ejecutarse desde hace 8 h (último: 29/12 04:56 UTC)
 
 ## Cartera
 
@@ -30,11 +32,11 @@ Próximas aportaciones: 200 € el día 1 de cada mes. Siguiente fase al superar
 
 ## Cuenta paper (Alpaca)
 
-Capital gestionado 1,181 $ · posiciones 1,187 $ · actualizado 2026-12-29 04:12 UTC
+Capital gestionado 1,181 $ · posiciones 1,185 $ · actualizado 2026-12-29 15:23 UTC
 
 | Activo | Real | Objetivo | Diferencia |
 |---|---|---|---|
-| VT | +100,5 % | +100,0 % | +0,5 % |
+| VT | +100,4 % | +100,0 % | +0,4 % |
 
 ## Estrategias en vivo (último auditor)
 
