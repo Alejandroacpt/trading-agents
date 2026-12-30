@@ -13,9 +13,9 @@
 | ✅ | SLV | Plata | commodities | 2006-04-28 | 2026-12-29 | 5200 | 37.0800 | -1.70% | yahoo |
 | ✅ | USO | Petróleo (ETF) | commodities | 2006-04-10 | 2026-12-29 | 5213 | 133.1300 | -1.75% | yahoo |
 | ✅ | DBC | Cesta de materias primas | commodities | 2006-02-06 | 2026-12-29 | 5257 | 27.8000 | -0.96% | yahoo |
-| ✅ | BTC-USD | Bitcoin | crypto | 2014-09-17 | 2026-12-28 | 4486 | 48,965.0312 | -0.55% | yahoo |
-| ✅ | ETH-USD | Ethereum | crypto | 2017-11-09 | 2026-12-28 | 3337 | 1,572.8896 | -0.30% | yahoo |
-| ✅ | SOL-USD | Solana | crypto | 2020-04-10 | 2026-12-28 | 2454 | 60.0131 | +0.45% | yahoo |
+| ✅ | BTC-USD | Bitcoin | crypto | 2014-09-17 | 2026-12-29 | 4487 | 48,033.0781 | -1.90% | yahoo |
+| ✅ | ETH-USD | Ethereum | crypto | 2017-11-09 | 2026-12-29 | 3338 | 1,536.2314 | -2.33% | yahoo |
+| ✅ | SOL-USD | Solana | crypto | 2020-04-10 | 2026-12-29 | 2455 | 59.2790 | -1.22% | yahoo |
 | ✅ | EURUSD=X | EUR/USD | forex | 2003-12-01 | 2026-12-29 | 5987 | 1.0676 | -0.21% | yahoo |
 | ✅ | GBPUSD=X | GBP/USD | forex | 2003-12-01 | 2026-12-29 | 5999 | 1.2778 | -0.06% | yahoo |
 | ✅ | JPY=X | USD/JPY | forex | 1996-10-30 | 2026-12-29 | 7821 | 162.5830 | +0.42% | yahoo |
