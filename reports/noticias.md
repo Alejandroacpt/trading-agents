@@ -1,21 +1,21 @@
 # Agente de noticias · resultados (modo prueba)
 
-_Actualizado: 2026-12-31 02:33 UTC · prueba del 2026-12-11 al 2027-02-05 (8 semanas). No opera: solo se miden sus predicciones._
+_Actualizado: 2026-12-31 14:52 UTC · prueba del 2026-12-11 al 2027-02-05 (8 semanas). No opera: solo se miden sus predicciones._
 
 Entrada a la apertura del día de la predicción; resultado con el signo de la dirección y 0,10 % de coste. «Exceso» = frente al SPY en el mismo tramo.
 
-Predicciones: 37 · con datos: 37
+Predicciones: 39 · con datos: 39
 
 | Horizonte | N | % aciertos (exceso > 0) | Exceso medio | Rentabilidad media |
 |---|---|---|---|---|
-| 1 sesión(es) | 37 | 43% | -0.03% | -0.33% |
-| 5 sesión(es) | 32 | 41% | +0.73% | +2.12% |
+| 1 sesión(es) | 39 | 44% | +0.03% | -0.25% |
+| 5 sesión(es) | 33 | 39% | +0.30% | +1.70% |
 
 **Por confianza (exceso a 5 sesiones):**
 
 | Confianza | N | % aciertos | Exceso medio |
 |---|---|---|---|
-| 2 | 27 | 37% | +0.13% |
+| 2 | 28 | 36% | -0.35% |
 | 3 | 5 | 60% | +3.98% |
 
 **Criterio para darle dinero (fijado antes de empezar):** al final de la prueba, con al menos 60 predicciones completas, exceso medio a 5 sesiones > +0,5 % después de costes y más del 55 % de aciertos. Si no, se descarta o se replantea.
@@ -25,11 +25,13 @@ Predicciones: 37 · con datos: 37
 
 | Fecha | Acción | Dirección | Confianza | 1 s | 5 s | Motivo |
 |---|---|---|---|---|---|---|
+| 2026-12-31 | FCX | sube | 1 | +2.7% | - | Freeport vende su producción de EEUU a precio Comex y aporta ~70% del cobre refinado del p |
+| 2026-12-31 | SCCO | baja | 2 | -0.3% | - | El arancel beneficia a quien vende cobre dentro de EEUU a precio Comex; Southern Copper pr |
 | 2026-12-30 | OKTA | baja | 1 | -3.1% | - | Subida por simpatía sin noticia propia (~9% en dos sesiones) y Mizuho avisa de posiciones  |
 | 2026-12-30 | ASML | sube | 2 | -0.3% | - | El pedido equivale a ~27% de un año de ventas de máquinas DUV y compensa buena parte del g |
 | 2026-12-28 | CRWV | baja | 2 | -5.0% | - | OpenAI es uno de sus grandes clientes (contratos de hasta 22.400 M$) y un giro hacia conte |
 | 2026-12-28 | ORCL | baja | 2 | -0.3% | - | Oracle es el proveedor más expuesto (contrato de ~300.000 M$ con OpenAI y centros de datos |
-| 2026-12-24 | MP | baja | 2 | -9.7% | - | MP subió ~11-13% el lunes solo por la apuesta a represalias chinas con tierras raras; la p |
+| 2026-12-24 | MP | baja | 2 | -9.7% | -13.3% | MP subió ~11-13% el lunes solo por la apuesta a represalias chinas con tierras raras; la p |
 | 2026-12-23 | KBH | baja | 2 | -1.0% | -1.5% | Fallo en BPA e ingresos y caída fuerte del margen guiado, con la dirección diciendo que lo |
 | 2026-12-22 | BRO | baja | 2 | +1.1% | -0.2% | Rebaja con tesis concreta en un corredor que cotiza por su crecimiento, en una nota sector |
 | 2026-12-22 | HIG | sube | 2 | -0.1% | +0.1% | Tesis concreta (sus reservas ya reflejan más frecuencia en accidentes laborales y su negoc |
@@ -38,5 +40,3 @@ Predicciones: 37 · con datos: 37
 | 2026-12-22 | PAYX | baja | 2 | +1.1% | -2.1% | La batida es de baja calidad (intereses y PEO) y el recorte cae justo en el negocio princi |
 | 2026-12-21 | SMG | sube | 2 | -1.1% | -3.9% | Banco grande ve la caída (-12% en el año vs S&P +7%) desligada de la caja: flujo de caja l |
 | 2026-12-21 | DG | sube | 2 | -3.0% | -0.2% | Encuestas propias muestran trasvase de gasto en alimentación hacia DG y entrada de cliente |
-| 2026-12-21 | NBIS | baja | 2 | +6.6% | +12.7% | Rebaja con tesis concreta (retrasos en Vineland y en colocation; la batida del 3T vino de  |
-| 2026-12-21 | VST | sube | 2 | +1.6% | +0.2% | El sábado solo se hablaba de interés; hoy el contrato de la planta existente está firmado: |

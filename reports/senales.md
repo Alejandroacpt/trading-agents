@@ -1,4 +1,4 @@
-# Señales y cartera · 2026-12-31T02:33+00:00 UTC
+# Señales y cartera · 2026-12-31T14:52+00:00 UTC
 
 **Cartera virtual:** 0 € (inicio 2026-11-23 con -3 €) · máximo 0 € · kill-switch **NORMAL**
 
@@ -22,35 +22,35 @@
 
 | Activo | Fecha | Cierre | Día | En cartera de |
 |---|---|---|---|---|
-| SPY S&P 500 | 2026-12-29 | 736,27 | -0.3% | — |
-| QQQ Nasdaq 100 | 2026-12-29 | 674,72 | -0.6% | — |
-| VGK Europa | 2026-12-29 | 84,73 | -0.6% | — |
-| EWJ Japón | 2026-12-29 | 89,66 | +0.2% | — |
-| EEM Emergentes | 2026-12-29 | 56,73 | -0.1% | — |
+| SPY S&P 500 | 2026-12-30 | 729,61 | -0.9% | — |
+| QQQ Nasdaq 100 | 2026-12-30 | 669,63 | -0.8% | — |
+| VGK Europa | 2026-12-30 | 84,26 | -0.6% | — |
+| EWJ Japón | 2026-12-30 | 89,78 | +0.1% | — |
+| EEM Emergentes | 2026-12-30 | 56,37 | -0.6% | — |
 
 ### Bonos
 
 | Activo | Fecha | Cierre | Día | En cartera de |
 |---|---|---|---|---|
-| IEF Tesoro EEUU 7-10 años | 2026-12-29 | 90,51 | -0.2% | — |
-| TLT Tesoro EEUU 20+ años | 2026-12-29 | 79,45 | -0.3% | — |
+| IEF Tesoro EEUU 7-10 años | 2026-12-30 | 90,54 | +0.0% | — |
+| TLT Tesoro EEUU 20+ años | 2026-12-30 | 79,17 | -0.4% | — |
 
 ### Materias primas
 
 | Activo | Fecha | Cierre | Día | En cartera de |
 |---|---|---|---|---|
-| GLD Oro | 2026-12-29 | 324,24 | -1.5% | — |
-| SLV Plata | 2026-12-29 | 37,08 | -1.7% | — |
-| USO Petróleo (ETF) | 2026-12-29 | 133,13 | -1.7% | — |
-| DBC Cesta de materias primas | 2026-12-29 | 27,80 | -1.0% | — |
+| GLD Oro | 2026-12-30 | 322,23 | -0.6% | — |
+| SLV Plata | 2026-12-30 | 36,42 | -1.8% | — |
+| USO Petróleo (ETF) | 2026-12-30 | 130,31 | -2.1% | — |
+| DBC Cesta de materias primas | 2026-12-30 | 27,51 | -1.0% | — |
 
 ### Cripto
 
 | Activo | Fecha | Cierre | Día | En cartera de |
 |---|---|---|---|---|
-| BTC-USD Bitcoin | 2026-12-29 | 48.033 | -1.9% | — |
-| ETH-USD Ethereum | 2026-12-29 | 1.536 | -2.3% | — |
-| SOL-USD Solana | 2026-12-29 | 59,28 | -1.2% | — |
+| BTC-USD Bitcoin | 2026-12-30 | 49.938 | +4.0% | — |
+| ETH-USD Ethereum | 2026-12-30 | 1.595 | +3.8% | — |
+| SOL-USD Solana | 2026-12-30 | 60,37 | +1.8% | — |
 
 ### Forex
 

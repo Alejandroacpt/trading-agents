@@ -1,4 +1,4 @@
-# Panel del sistema · 31/12/2026 02:33 UTC
+# Panel del sistema · 31/12/2026 14:52 UTC
 
 ## Cartera
 
@@ -25,16 +25,16 @@ Próximas aportaciones: 200 € el día 1 de cada mes. Siguiente fase al superar
 | ⚡ XLRE | 0 € | 43.71 | 43.94 | +1,3 % | 2026-12-17 |
 | ⚡ XLC | 0 € | 111.25 | 113.10 | +2,9 % | 2026-12-18 |
 | ⚡ AMZN | 0 € | 265.36 | 262.63 | +2,4 % | 2026-12-18 |
-| ⚡ AVGO | 0 € | 357.29 | 364.80 | +10,3 % | 2026-12-16 |
+| ⚡ AVGO | 0 € | 357.29 | 364.08 | +10,1 % | 2026-12-16 |
 | ⚡ MA | 0 € | 644.74 | 661.10 | +4,9 % | 2026-12-16 |
 
 ## Cuenta paper (Alpaca)
 
-Capital gestionado 1,161 $ · posiciones 1,175 $ · actualizado 2026-12-31 02:33 UTC
+Capital gestionado 1,161 $ · posiciones 1,171 $ · actualizado 2026-12-31 14:52 UTC
 
 | Activo | Real | Objetivo | Diferencia |
 |---|---|---|---|
-| VT | +101,2 % | +100,0 % | +1,2 % |
+| VT | +100,8 % | +100,0 % | +0,8 % |
 
 ## Estrategias en vivo (último auditor)
 
