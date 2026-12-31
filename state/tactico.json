@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-31T03:52+00:00",
+  "actualizado": "2026-12-31T12:42+00:00",
   "modo": "paper",
   "reparto_fase": 0.0,
   "unidades": {
@@ -18,10 +18,10 @@
   "estrategias": {
     "tac_momentum_tendencia__acciones": {
       "valor_eur": 0.0,
-      "liquidativo": 0.994117,
+      "liquidativo": 0.993815,
       "operaciones": 11,
       "kill_switch": "NORMAL",
-      "caida_motor": -0.018
+      "caida_motor": -0.0183
     }
   },
   "posiciones": {
@@ -31,7 +31,7 @@
       "entrada": "2026-12-17 18:00:00",
       "precio_entrada": 43.71,
       "stop": 43.94428571428571,
-      "peso": 0.24610227291968714,
+      "peso": 0.24617699059519688,
       "cierre": 44.29,
       "estrategia": "tac_momentum_tendencia__acciones",
       "importe_eur": 0.0,
@@ -43,7 +43,7 @@
       "entrada": "2026-12-18 14:00:00",
       "precio_entrada": 111.25,
       "stop": 113.1,
-      "peso": 0.2507511734739767,
+      "peso": 0.2508273025750656,
       "cierre": 114.52,
       "estrategia": "tac_momentum_tendencia__acciones",
       "importe_eur": 0.0,
@@ -55,7 +55,7 @@
       "entrada": "2026-12-18 18:00:00",
       "precio_entrada": 265.36,
       "stop": 262.6285714285714,
-      "peso": 0.08496568568429011,
+      "peso": 0.08499148162049625,
       "cierre": 271.7,
       "estrategia": "tac_momentum_tendencia__acciones",
       "importe_eur": 0.0,
@@ -66,9 +66,9 @@
       "lado": "largo",
       "entrada": "2026-12-16 18:00:00",
       "precio_entrada": 357.29,
-      "stop": 364.79999999999995,
-      "peso": 0.16612224520562308,
-      "cierre": 394.08,
+      "stop": 364.08000000000004,
+      "peso": 0.1658690764446917,
+      "cierre": 393.36,
       "estrategia": "tac_momentum_tendencia__acciones",
       "importe_eur": 0.0,
       "unidades_base": 0.0
@@ -79,7 +79,7 @@
       "entrada": "2026-12-16 18:00:00",
       "precio_entrada": 644.74,
       "stop": 661.1042857142855,
-      "peso": 0.252058622716423,
+      "peso": 0.25213514876454973,
       "cierre": 676.62,
       "estrategia": "tac_momentum_tendencia__acciones",
       "importe_eur": 0.0,
@@ -100,7 +100,7 @@
     "tac_momentum_tendencia__acciones|XLC|2026-12-11 18:00:00|2026-12-14 14:00:00",
     "tac_momentum_tendencia__acciones|XLRE|2026-11-24 18:00:00|2026-12-16 14:00:00"
   ],
-  "ultima_vela": "2026-12-31 02:00:00",
+  "ultima_vela": "2026-12-31 11:00:00",
   "valor_total_eur": 0.0,
   "historial": [
     [
