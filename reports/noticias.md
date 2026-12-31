@@ -1,6 +1,6 @@
 # Agente de noticias · resultados (modo prueba)
 
-_Actualizado: 2026-12-30 14:41 UTC · prueba del 2026-12-11 al 2027-02-05 (8 semanas). No opera: solo se miden sus predicciones._
+_Actualizado: 2026-12-31 02:33 UTC · prueba del 2026-12-11 al 2027-02-05 (8 semanas). No opera: solo se miden sus predicciones._
 
 Entrada a la apertura del día de la predicción; resultado con el signo de la dirección y 0,10 % de coste. «Exceso» = frente al SPY en el mismo tramo.
 
@@ -8,14 +8,14 @@ Predicciones: 37 · con datos: 37
 
 | Horizonte | N | % aciertos (exceso > 0) | Exceso medio | Rentabilidad media |
 |---|---|---|---|---|
-| 1 sesión(es) | 37 | 43% | -0.11% | -0.40% |
-| 5 sesión(es) | 32 | 41% | +0.74% | +2.10% |
+| 1 sesión(es) | 37 | 43% | -0.03% | -0.33% |
+| 5 sesión(es) | 32 | 41% | +0.73% | +2.12% |
 
 **Por confianza (exceso a 5 sesiones):**
 
 | Confianza | N | % aciertos | Exceso medio |
 |---|---|---|---|
-| 2 | 27 | 37% | +0.14% |
+| 2 | 27 | 37% | +0.13% |
 | 3 | 5 | 60% | +3.98% |
 
 **Criterio para darle dinero (fijado antes de empezar):** al final de la prueba, con al menos 60 predicciones completas, exceso medio a 5 sesiones > +0,5 % después de costes y más del 55 % de aciertos. Si no, se descarta o se replantea.
@@ -25,12 +25,12 @@ Predicciones: 37 · con datos: 37
 
 | Fecha | Acción | Dirección | Confianza | 1 s | 5 s | Motivo |
 |---|---|---|---|---|---|---|
-| 2026-12-30 | OKTA | baja | 1 | -5.8% | - | Subida por simpatía sin noticia propia (~9% en dos sesiones) y Mizuho avisa de posiciones  |
-| 2026-12-30 | ASML | sube | 2 | -0.4% | - | El pedido equivale a ~27% de un año de ventas de máquinas DUV y compensa buena parte del g |
+| 2026-12-30 | OKTA | baja | 1 | -3.1% | - | Subida por simpatía sin noticia propia (~9% en dos sesiones) y Mizuho avisa de posiciones  |
+| 2026-12-30 | ASML | sube | 2 | -0.3% | - | El pedido equivale a ~27% de un año de ventas de máquinas DUV y compensa buena parte del g |
 | 2026-12-28 | CRWV | baja | 2 | -5.0% | - | OpenAI es uno de sus grandes clientes (contratos de hasta 22.400 M$) y un giro hacia conte |
 | 2026-12-28 | ORCL | baja | 2 | -0.3% | - | Oracle es el proveedor más expuesto (contrato de ~300.000 M$ con OpenAI y centros de datos |
 | 2026-12-24 | MP | baja | 2 | -9.7% | - | MP subió ~11-13% el lunes solo por la apuesta a represalias chinas con tierras raras; la p |
-| 2026-12-23 | KBH | baja | 2 | -1.0% | -1.3% | Fallo en BPA e ingresos y caída fuerte del margen guiado, con la dirección diciendo que lo |
+| 2026-12-23 | KBH | baja | 2 | -1.0% | -1.5% | Fallo en BPA e ingresos y caída fuerte del margen guiado, con la dirección diciendo que lo |
 | 2026-12-22 | BRO | baja | 2 | +1.1% | -0.2% | Rebaja con tesis concreta en un corredor que cotiza por su crecimiento, en una nota sector |
 | 2026-12-22 | HIG | sube | 2 | -0.1% | +0.1% | Tesis concreta (sus reservas ya reflejan más frecuencia en accidentes laborales y su negoc |
 | 2026-12-22 | RBLX | baja | 2 | +2.4% | -1.2% | Demanda federal (no solo estatal) con multas por infracción y el CEO señalado, publicada t |

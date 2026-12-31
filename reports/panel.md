@@ -1,10 +1,10 @@
-# Panel del sistema · 30/12/2026 14:41 UTC
+# Panel del sistema · 31/12/2026 02:33 UTC
 
 ## Cartera
 
 | Cartera total | Aportado | Resultado | Caída desde máximo | Fase |
 |---|---|---|---|---|
-| **1.101 €** | 1.100 € | 1 € (+0,0 %) | -0,6 % | agresiva: 51% núcleo / 0% táctico / 49% estructural |
+| **1.093 €** | 1.100 € | -7 € (-0,7 %) | -1,3 % | agresiva: 51% núcleo / 0% táctico / 49% estructural |
 
 ![Cartera](panel/cartera.png)
 
@@ -16,25 +16,25 @@ Próximas aportaciones: 200 € el día 1 de cada mes. Siguiente fase al superar
 |---|---|---|---|
 | ⚡ Táctico (paper) | 0 € | NORMAL | Momentum con tendencia diaria (media sesión) (observacion) |
 | 🧱 Estructural | 0 € | NORMAL | Tendencia en cripto + control de volatilidad (aprobada) |
-| 🧭 Núcleo (VT) | 1.101 € | - | Índice mundial, objetivo 51% de la cartera |
+| 🧭 Núcleo (VT) | 1.093 € | - | Índice mundial, objetivo 51% de la cartera |
 
 ## Posiciones
 
 | Activo | Importe | Entrada | Stop | Resultado | Desde |
 |---|---|---|---|---|---|
-| ⚡ XLRE | 0 € | 43.71 | 43.94 | +2,7 % | 2026-12-17 |
-| ⚡ XLC | 0 € | 111.25 | 113.10 | +4,3 % | 2026-12-18 |
-| ⚡ AMZN | 0 € | 265.36 | 262.63 | +3,3 % | 2026-12-18 |
-| ⚡ AVGO | 0 € | 357.29 | 364.80 | +11,4 % | 2026-12-16 |
-| ⚡ MA | 0 € | 644.74 | 661.10 | +6,0 % | 2026-12-16 |
+| ⚡ XLRE | 0 € | 43.71 | 43.94 | +1,3 % | 2026-12-17 |
+| ⚡ XLC | 0 € | 111.25 | 113.10 | +2,9 % | 2026-12-18 |
+| ⚡ AMZN | 0 € | 265.36 | 262.63 | +2,4 % | 2026-12-18 |
+| ⚡ AVGO | 0 € | 357.29 | 364.80 | +10,3 % | 2026-12-16 |
+| ⚡ MA | 0 € | 644.74 | 661.10 | +4,9 % | 2026-12-16 |
 
 ## Cuenta paper (Alpaca)
 
-Capital gestionado 1,175 $ · posiciones 1,185 $ · actualizado 2026-12-30 14:41 UTC
+Capital gestionado 1,161 $ · posiciones 1,175 $ · actualizado 2026-12-31 02:33 UTC
 
 | Activo | Real | Objetivo | Diferencia |
 |---|---|---|---|
-| VT | +100,9 % | +100,0 % | +0,9 % |
+| VT | +101,2 % | +100,0 % | +1,2 % |
 
 ## Estrategias en vivo (último auditor)
 

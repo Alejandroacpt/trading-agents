@@ -1,4 +1,4 @@
-# Estado de los datos · 2026-12-30
+# Estado de los datos · 2026-12-31
 
 | Estado | Ticker | Activo | Clase | Desde | Hasta | Días | Último cierre | Var. día | Fuente |
 |---|---|---|---|---|---|---|---|---|---|
@@ -16,11 +16,11 @@
 | ✅ | BTC-USD | Bitcoin | crypto | 2014-09-17 | 2026-12-29 | 4487 | 48,033.0781 | -1.90% | yahoo |
 | ✅ | ETH-USD | Ethereum | crypto | 2017-11-09 | 2026-12-29 | 3338 | 1,536.2314 | -2.33% | yahoo |
 | ✅ | SOL-USD | Solana | crypto | 2020-04-10 | 2026-12-29 | 2455 | 59.2790 | -1.22% | yahoo |
-| ✅ | EURUSD=X | EUR/USD | forex | 2003-12-01 | 2026-12-29 | 5987 | 1.0676 | -0.21% | yahoo |
-| ✅ | GBPUSD=X | GBP/USD | forex | 2003-12-01 | 2026-12-29 | 5999 | 1.2778 | -0.06% | yahoo |
-| ✅ | JPY=X | USD/JPY | forex | 1996-10-30 | 2026-12-29 | 7821 | 162.5830 | +0.42% | yahoo |
-| ✅ | AUDUSD=X | AUD/USD | forex | 2006-05-16 | 2026-12-29 | 5363 | 0.6515 | +0.07% | yahoo |
-| ✅ | CHF=X | USD/CHF | forex | 2003-09-17 | 2026-12-29 | 6053 | 0.8647 | +0.26% | yahoo |
+| ✅ | EURUSD=X | EUR/USD | forex | 2003-12-01 | 2026-12-30 | 5988 | 1.0629 | -0.44% | yahoo |
+| ✅ | GBPUSD=X | GBP/USD | forex | 2003-12-01 | 2026-12-30 | 6000 | 1.2732 | -0.36% | yahoo |
+| ✅ | JPY=X | USD/JPY | forex | 1996-10-30 | 2026-12-30 | 7822 | 162.7360 | +0.09% | yahoo |
+| ✅ | AUDUSD=X | AUD/USD | forex | 2006-05-16 | 2026-12-30 | 5364 | 0.6495 | -0.30% | yahoo |
+| ✅ | CHF=X | USD/CHF | forex | 2003-09-17 | 2026-12-30 | 6054 | 0.8679 | +0.37% | yahoo |
 | ✅ | BIL | Letras del Tesoro 1-3 meses (liquidez) | cash | 2007-05-30 | 2026-12-29 | 4928 | 91.3500 | +0.01% | yahoo |
 
 ## Avisos de los últimos 30 días
