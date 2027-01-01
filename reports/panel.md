@@ -1,6 +1,6 @@
-# Panel del sistema · 01/01/2027 02:42 UTC
+# Panel del sistema · 01/01/2027 15:19 UTC
 
-> 🚨 **Vigilante:** Escáner táctico: sin ejecutarse desde hace 5 h (último: 31/12 20:29 UTC) · Ejecución en Alpaca: sin ejecutarse desde hace 5 h (último: 31/12 20:29 UTC)
+> 🚨 **Vigilante:** Escáner táctico: sin ejecutarse desde hace 9 h (último: 01/01 04:00 UTC) · Ejecución en Alpaca: sin ejecutarse desde hace 9 h (último: 01/01 04:00 UTC)
 
 ## Cartera
 
@@ -30,7 +30,7 @@ Próximas aportaciones: 200 € el día 1 de cada mes. Siguiente fase al superar
 
 ## Cuenta paper (Alpaca)
 
-Capital gestionado 1,362 $ · posiciones 1,169 $ · actualizado 2027-01-01 02:42 UTC
+Capital gestionado 1,362 $ · posiciones 1,169 $ · actualizado 2027-01-01 15:19 UTC
 
 | Activo | Real | Objetivo | Diferencia |
 |---|---|---|---|
@@ -54,7 +54,7 @@ Capital gestionado 1,362 $ · posiciones 1,169 $ · actualizado 2027-01-01 02:42
 | 2026-12-10 23:28 | VT | comprar | 551 $ | filled |
 | 2026-12-12 21:28 | XLRE | cerrar | 304 $ | filled |
 | 2026-12-12 23:05 | VT | comprar | 310 $ | filled |
-| 2027-01-01 02:42 | VT | comprar | 193 $ | accepted |
+| 2027-01-01 02:42 | VT | comprar | 193 $ | canceled |
 
 ## Investigación
 
