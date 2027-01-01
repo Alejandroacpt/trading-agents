@@ -75,3 +75,4 @@ fecha_utc,tipo,activo,accion,importe,moneda,peso_antes,peso_despues,precio_ref,e
 2026-12-10T23:28+00:00,orden,VT,comprar,551.11,USD,,,145.93,filled,15565c3f-46e8-4063-9815-8b0c95fedb9e,146.043851,3.773524174,0.00078,,modo paper,2026-12-11T14:32:45
 2026-12-12T21:28+00:00,orden,XLRE,cerrar,304.32,USD,,,43.93,filled,82247068-3233-4cb2-9ce8-41a1c43eced0,43.92,6.98458584,0.00023,,modo paper,2026-12-14T14:30:08
 2026-12-12T23:05+00:00,orden,VT,comprar,310.08,USD,,,146.53,filled,456820b7-9147-4dca-90cf-d8b8bcd77a8e,146.69,2.113777353,0.00109,,modo paper,2026-12-14T14:31:44
+2027-01-01T02:42+00:00,orden,VT,comprar,193.4,USD,,,,accepted,3f279708-c2a4-4c26-af02-6fc227fe26ba,,,,,modo paper,

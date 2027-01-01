@@ -1,7 +1,7 @@
 {
   "modo": "paper",
   "fuente_capital": "presupuesto",
-  "capital_gestionado_usd": 1161.43,
+  "capital_gestionado_usd": 1362.48,
   "equity_cuenta_usd": 99969.84,
   "valor_posiciones_usd": 1169.08,
   "posiciones": {
@@ -18,8 +18,8 @@
       "unrealized_plpc": 0.01305
     }
   },
-  "eurusd": 1.062925,
-  "actualizado": "2027-01-01T01:52+00:00",
+  "eurusd": 1.059715,
+  "actualizado": "2027-01-01T02:42+00:00",
   "historial": [
     [
       "2026-11-24",
@@ -180,7 +180,7 @@
   ],
   "incluye_tactico": true,
   "stops": {},
-  "aportacion_invertida": "2026-12-01",
+  "aportacion_invertida": "2027-01-01",
   "objetivo": {
     "VT": 1.0
   }
