@@ -128,6 +128,17 @@ Nuevo: familia diaria `extremos_n_dias` («Double 7s» de Connors) y parámetro 
 con QQQ x3 (−89 %: sin stop no sale en los desplomes) y retroceso en tendencia en ETFs x3 (Sharpe 0,44). 🟡 OBSERVACIÓN sin
 propuesta: reversión semanal en acciones (comprar las 3 más castigadas de la semana; test 8,5 % anual frente al 14,5 % del
 SPY, Sharpe 0,61, correlación 0,46; falla DSR y SPY). Fichas `research/fichas/2026-12-26-*`.
+**Sábado 2 ene 2027 (semana 28 dic-3 ene: 4 de 10 cribados, 3 de 3 validaciones).** Radar del 1 ene: la candidata «cambio de
+mes» en SPY (mercado de investigación) se validó entera y se **rechazó** (test 6,7 % anual frente al 13,4 % del SPY); las de
+materias primas y forex ya las valida el laboratorio (Donchian y multi-horizonte 🟡, carry ❌; no se proponen, mismo motivo
+que el 5 dic). Nuevo: familias tácticas con cálculo en velas diarias `tendencia_industrias` (Zarattini y Antonacci 2024,
+Donchian/Keltner 20/40) y `acciones_en_movimiento` («Stocks on the Move» de Clenow 2015). Cribado: industrias en `acciones`
+✅ (Sharpe 1,24, correlación 0,73) → **rechazada** en la validación (test −2,2 % anual); Clenow en `acciones` ✅ (0,69, 0,48)
+→ **rechazada** (test 0,9 % anual, caída −29 %); industrias en `apalancados` ❌ (Sharpe 0,19); industrias en `sectores` ✅
+(Sharpe 0,63, 7 % anual, correlación 0,68) **pendiente de validar** la semana del 4-10 ene (rejilla ya fijada en su ficha).
+Fichas `research/fichas/2027-01-02-*`. Lección: el momentum/tendencia en acciones de EEUU funcionó muy bien en 2021-2023 en
+cualquier versión, pero desde jul-2024 solo la estrategia en vivo conserva ventaja; las variantes nuevas se parecen a ella
+(0,5-0,7) sin mejorarla.
 
 Prioridad actual:
 

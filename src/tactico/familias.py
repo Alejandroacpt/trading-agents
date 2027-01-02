@@ -417,6 +417,129 @@ def ruptura_asiatica(ohlc: dict, rr: float = 1.0, fin_asia: int = 7, fin_entrada
     return out
 
 
+# ----------------------------------------------------------------------
+# Investigador 2 ene 2027: familias que calculan sobre VELAS DIARIAS
+# (cierre del día = cierre de la última vela del día) y dan la señal en la
+# última vela de cada día, así la orden se ejecuta en la apertura siguiente.
+# ----------------------------------------------------------------------
+
+def _diario(df: pd.DataFrame) -> pd.DataFrame:
+    """Velas diarias a partir de las velas del activo (solo días completos que haya)."""
+    g = df.groupby(df.index.normalize())
+    d = pd.DataFrame({"high": g["high"].max(), "low": g["low"].min(), "close": g["close"].last()})
+    d["ultima"] = g.apply(lambda x: x.index[-1])      # hora de la última vela de cada día
+    return d
+
+
+def _en_ultima_vela(df: pd.DataFrame, d: pd.DataFrame, serie: pd.Series, relleno=False) -> pd.Series:
+    """Coloca un valor diario en la ÚLTIMA vela de su día (el resto de velas, `relleno`)."""
+    out = pd.Series(relleno, index=df.index, dtype=type(relleno) if not isinstance(relleno, float) else float)
+    pos = pd.Series(serie.to_numpy(), index=pd.DatetimeIndex(d["ultima"].to_numpy()))
+    pos = pos[pos.index.isin(df.index)]
+    out.loc[pos.index] = pos.to_numpy()
+    return out
+
+
+def tendencia_industrias(ohlc: dict, entrada: int = 20, salida: int = 40, k: float = 2.0) -> dict:
+    """Tendencia por industrias de Zarattini y Antonacci (2024), «A Century of
+    Profitable Industry Trends»: solo compras, con velas diarias.
+    - Banda superior = la MENOR de: máximo cierre de `entrada` días (Donchian) y
+      media exponencial de `entrada` días + k × rango medio diario (Keltner).
+      Compra cuando el cierre del día llega a la banda superior de AYER.
+    - Stop que solo sube = el MAYOR de: mínimo cierre de `salida` días y media
+      exponencial de `salida` días − k × rango medio. Vende cuando el cierre del
+      día cae al stop o por debajo.
+    - Tamaño: el del sistema (riesgo por operación con la distancia al stop),
+      no el objetivo de volatilidad con hasta 2x de la fuente (aquí no se apalanca)."""
+    out = {}
+    for a, df in ohlc.items():
+        d = _diario(df)
+        c, rango = d["close"], d["high"] - d["low"]
+        sup = np.minimum(c.rolling(entrada).max(), ema(c, entrada) + k * rango.rolling(entrada).mean()).shift(1)
+        inf = np.maximum(c.rolling(salida).min(), ema(c, salida) - k * rango.rolling(salida).mean()).shift(1)
+        dentro, stop_t = False, np.nan
+        e_d, x_d, dist = [], [], []
+        for ci, si, ii in zip(c.to_numpy(), sup.to_numpy(), inf.to_numpy()):
+            e = x = False
+            if dentro:
+                stop_t = max(stop_t, ii) if ii == ii else stop_t
+                if ci <= stop_t:
+                    dentro, x = False, True
+                elif si == si and ci >= si:
+                    e = True      # sigue por encima: si el simulador no entró (cupo lleno), puede hacerlo ahora
+            elif si == si and ii == ii and ci >= si and ci > ii:
+                dentro, stop_t, e = True, ii, True
+            e_d.append(e); x_d.append(x); dist.append(ci - stop_t if dentro else np.nan)
+        e_d = pd.Series(e_d, index=d.index); x_d = pd.Series(x_d, index=d.index)
+        dist = pd.Series(dist, index=d.index)
+        out[a] = _tabla(df, _en_ultima_vela(df, d, e_d), _en_ultima_vela(df, d, x_d),
+                        _en_ultima_vela(df, d, dist, np.nan))
+    return out
+
+
+def _pendiente_r2(log_c: np.ndarray) -> tuple[float, float]:
+    """Pendiente (por día) y R² de la regresión lineal del logaritmo del precio."""
+    x = np.arange(len(log_c), dtype=float)
+    x_m, y_m = x.mean(), log_c.mean()
+    sxx = ((x - x_m) ** 2).sum()
+    b = ((x - x_m) * (log_c - y_m)).sum() / sxx
+    res = log_c - (y_m + b * (x - x_m))
+    stt = ((log_c - y_m) ** 2).sum()
+    return b, (1 - (res ** 2).sum() / stt) if stt > 0 else 0.0
+
+
+def acciones_en_movimiento(ohlc: dict, dias: int = 90, fraccion: float = 0.2, media: int = 100,
+                           hueco: float = 0.15, indice: str = "SPY", media_indice: int = 200) -> dict:
+    """«Stocks on the Move» de Clenow (2015): momentum por regresión exponencial.
+    Cada miércoles, al cierre, se ordenan los activos (menos el índice) por la
+    pendiente anualizada de la regresión del logaritmo del precio de `dias` días
+    multiplicada por su R². Se compra entre el `fraccion` mejor si el activo está
+    por encima de su media de `media` días y no ha tenido un movimiento diario de
+    más del 15 % en esos días, y solo si el índice está por encima de su media de
+    200 días. Se vende en el rebalanceo si sale del `fraccion` mejor, pierde la
+    media de `media` días o tiene un hueco. Stop 3 ATR(20) diario (el sistema exige
+    stop; el tamaño por riesgo sustituye a la paridad de ATR de la fuente)."""
+    diarios = {a: _diario(df) for a, df in ohlc.items()}
+    cierres = pd.DataFrame({a: d["close"] for a, d in diarios.items()})
+    activos = [a for a in cierres if a != indice]
+    log_c = np.log(cierres[activos])
+    puntos = pd.DataFrame(np.nan, index=cierres.index, columns=activos)
+    miercoles = cierres.index[cierres.index.dayofweek == 2]
+    for a in activos:
+        s = log_c[a].to_numpy()
+        for t in np.where(cierres.index.isin(miercoles))[0]:
+            v = s[t - dias + 1:t + 1] if t >= dias - 1 else None
+            if v is not None and not np.isnan(v).any():
+                b, r2 = _pendiente_r2(v)
+                puntos.iloc[t, activos.index(a)] = ((np.exp(b) ** 252) - 1) * r2
+    n_mejores = max(1, int(np.ceil(fraccion * len(activos))))
+    puesto = puntos.rank(axis=1, ascending=False, method="first")
+    sobre_media = cierres[activos] > cierres[activos].rolling(media).mean()
+    con_hueco = cierres[activos].pct_change().abs().rolling(dias).max() > hueco
+    if indice in cierres:
+        mercado_ok = cierres[indice] > cierres[indice].rolling(media_indice).mean()
+    else:
+        mercado_ok = pd.Series(True, index=cierres.index)
+    reb = pd.Series(cierres.index.isin(miercoles), index=cierres.index)
+    out = {}
+    for a, df in ohlc.items():
+        d = diarios[a]
+        if a == indice:
+            falso = pd.Series(False, index=d.index)
+            out[a] = _tabla(df, _en_ultima_vela(df, d, falso), _en_ultima_vela(df, d, falso),
+                            pd.Series(np.nan, index=df.index))
+            continue
+        bueno = (puesto[a] <= n_mejores) & sobre_media[a] & ~con_hueco[a]
+        e_d = (reb & bueno & mercado_ok.reindex(d.index).fillna(False)).reindex(d.index).fillna(False)
+        x_d = (reb & ~bueno).reindex(d.index).fillna(False)
+        cp = d["close"].shift(1)
+        tr = pd.concat([d["high"] - d["low"], (d["high"] - cp).abs(), (d["low"] - cp).abs()], axis=1).max(axis=1)
+        dist = 3 * tr.rolling(20).mean()
+        out[a] = _tabla(df, _en_ultima_vela(df, d, e_d.astype(bool)), _en_ultima_vela(df, d, x_d.astype(bool)),
+                        _en_ultima_vela(df, d, dist, np.nan))
+    return out
+
+
 FAMILIAS_TACTICAS = {
     "ruptura_horaria": {
         "nombre": "Ruptura horaria (canal de N velas)",
@@ -571,5 +694,28 @@ FAMILIAS_TACTICAS = {
         "publicacion": "2015-01-01",
         "parametros": {"rr": 1.0},
         "rejilla": [{"rr": r} for r in (0.5, 1.0, 2.0)],
+    },
+    # --- investigador 2 ene 2027 (rejillas fijadas en las fichas ANTES de ver resultados) ---
+    "tendencia_industrias": {
+        "nombre": "Tendencia por industrias Donchian/Keltner (diaria)",
+        "funcion": tendencia_industrias,
+        "velas": "4h",
+        "mercados": ["sectores", "acciones", "apalancados"],
+        "laboratorio": False,   # solo cribado; si pasa, se valida con la rejilla de la ficha
+        "referencia": "Zarattini y Antonacci (2024), A Century of Profitable Industry Trends, SSRN 4857230",
+        "publicacion": "2024-06-07",
+        "parametros": {"entrada": 20, "salida": 40, "k": 2.0},
+        "rejilla": [{"entrada": e, "salida": 2 * e, "k": 2.0} for e in (10, 20, 40)],
+    },
+    "acciones_en_movimiento": {
+        "nombre": "Stocks on the Move de Clenow (semanal)",
+        "funcion": acciones_en_movimiento,
+        "velas": "4h",
+        "mercados": ["acciones"],
+        "laboratorio": False,
+        "referencia": "Clenow (2015), Stocks on the Move: Beating the Market with Hedge Fund Momentum Strategies",
+        "publicacion": "2015-03-01",
+        "parametros": {"dias": 90},
+        "rejilla": [{"dias": d} for d in (60, 90, 125)],
     },
 }
