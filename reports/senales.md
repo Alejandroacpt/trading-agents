@@ -1,4 +1,4 @@
-# Señales y cartera · 2027-01-01T15:18+00:00 UTC
+# Señales y cartera · 2027-01-02T02:40+00:00 UTC
 
 **Cartera virtual:** 0 € (inicio 2026-11-23 con -3 €) · máximo 0 € · kill-switch **NORMAL**
 

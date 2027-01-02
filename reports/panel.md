@@ -1,6 +1,4 @@
-# Panel del sistema · 01/01/2027 15:19 UTC
-
-> 🚨 **Vigilante:** Escáner táctico: sin ejecutarse desde hace 9 h (último: 01/01 04:00 UTC) · Ejecución en Alpaca: sin ejecutarse desde hace 9 h (último: 01/01 04:00 UTC)
+# Panel del sistema · 02/01/2027 02:40 UTC
 
 ## Cartera
 
@@ -30,7 +28,7 @@ Próximas aportaciones: 200 € el día 1 de cada mes. Siguiente fase al superar
 
 ## Cuenta paper (Alpaca)
 
-Capital gestionado 1,362 $ · posiciones 1,169 $ · actualizado 2027-01-01 15:19 UTC
+Capital gestionado 1,362 $ · posiciones 1,169 $ · actualizado 2027-01-02 02:40 UTC
 
 | Activo | Real | Objetivo | Diferencia |
 |---|---|---|---|

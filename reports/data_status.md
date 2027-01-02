@@ -1,4 +1,4 @@
-# Estado de los datos · 2027-01-01
+# Estado de los datos · 2027-01-02
 
 | Estado | Ticker | Activo | Clase | Desde | Hasta | Días | Último cierre | Var. día | Fuente |
 |---|---|---|---|---|---|---|---|---|---|
