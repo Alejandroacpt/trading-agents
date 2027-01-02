@@ -190,6 +190,7 @@ def registrar(resultado: dict, idea: str, fuente: str = "", url: str = "", ruta:
     if len(df):
         df = df[[(f, m, str(p)) != clave for f, m, p in zip(df["familia"], df["mercado"], df["parametros"])]]
     df = pd.concat([df, pd.DataFrame([fila], columns=COLUMNAS)], ignore_index=True)
+    df["operaciones"] = pd.to_numeric(df["operaciones"], errors="coerce").astype("Int64")   # 527, no 527.0
     ruta.parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(ruta, index=False)
     return len(df)
