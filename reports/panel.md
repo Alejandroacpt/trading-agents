@@ -1,4 +1,4 @@
-# Panel del sistema · 02/01/2027 02:40 UTC
+# Panel del sistema · 02/01/2027 14:00 UTC
 
 ## Cartera
 
@@ -28,7 +28,7 @@ Próximas aportaciones: 200 € el día 1 de cada mes. Siguiente fase al superar
 
 ## Cuenta paper (Alpaca)
 
-Capital gestionado 1,362 $ · posiciones 1,169 $ · actualizado 2027-01-02 02:40 UTC
+Capital gestionado 1,362 $ · posiciones 1,169 $ · actualizado 2027-01-02 14:00 UTC
 
 | Activo | Real | Objetivo | Diferencia |
 |---|---|---|---|
@@ -56,8 +56,8 @@ Capital gestionado 1,362 $ · posiciones 1,169 $ · actualizado 2027-01-02 02:40
 
 ## Investigación
 
-- Pruebas acumuladas (listón del Sharpe deflactado): **284**
-- Ideas cribadas: 42 · pasaron el cribado: 8
-- Últimas fichas: [patrones_graficos](../research/fichas/patrones_graficos.md), [2026-12-26-reversion-semanal-acciones](../research/fichas/2026-12-26-reversion-semanal-acciones.md), [2026-12-26-retroceso-apalancados](../research/fichas/2026-12-26-retroceso-apalancados.md), [2026-12-26-double-7s-spy](../research/fichas/2026-12-26-double-7s-spy.md), [2026-12-26-double-7s-qqq-x3](../research/fichas/2026-12-26-double-7s-qqq-x3.md)
+- Pruebas acumuladas (listón del Sharpe deflactado): **297**
+- Ideas cribadas: 46 · pasaron el cribado: 11
+- Últimas fichas: [patrones_graficos](../research/fichas/patrones_graficos.md), [2027-01-02-radar-cambio-de-mes](../research/fichas/2027-01-02-radar-cambio-de-mes.md), [2027-01-02-industrias-zarattini-sectores](../research/fichas/2027-01-02-industrias-zarattini-sectores.md), [2027-01-02-industrias-zarattini-apalancados](../research/fichas/2027-01-02-industrias-zarattini-apalancados.md), [2027-01-02-industrias-zarattini-acciones](../research/fichas/2027-01-02-industrias-zarattini-acciones.md)
 - Informes: [laboratorio](laboratorio/ultimo.md) · [laboratorio táctico](laboratorio/tactico.md) · [auditor](auditor/ultimo.md) · [señales](senales.md)
 
